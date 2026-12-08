@@ -1506,7 +1506,7 @@ body.view-home{ --app-w:100%; }
    ============================================================ */
 .mascots{
   position:fixed; left:0; right:0;
-  bottom:calc(var(--tabbar-h) + var(--safe-b) - 12px);
+  bottom:calc(var(--tabbar-h) + var(--safe-b) - 8px);
   z-index:30;
   width:100%;
   max-width:min(var(--app-w), 820px);
