@@ -221,21 +221,21 @@
       /* --- 紹介ホームページ --- */
       homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '治療も、美容も、癒しも。\n釜山で、ひとつの滞在で。',
-      homeHeroLead: '金海国際空港から車で約29分。梁山の静かなホテルを拠点に、釜山の提携歯科・皮膚科クリニックでのカウンセリングとご宿泊をまとめて予約。日本語・中文・English・한국어でご相談いただけます。',
+      homeHeroLead: '金海空港から約29分。梁山の静かなホテルを拠点に、釜山の提携歯科・皮膚科とご宿泊をまとめてご予約。',
       homeCtaMain: '予約をはじめる',
       homeCtaSub: '3つのケアを見る',
       homeCtaNote: '6ステップ・約1分',
-      homeTrust1: '空港29分', homeTrust2: '提携クリニック2院', homeTrust3: '4言語対応', homeTrust4: 'ホテル⇔クリニック送迎',
+      homeTrust1: '空港29分', homeTrust2: '提携2院', homeTrust3: '4言語対応', homeTrust4: 'ホテル⇔クリニック送迎',
       badgeAirport: '空港',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: '3つのケア、ひとつのスケジュール',
-      homeCareLead: '歯科審美、顔面美容、ヒーリングステイ。必要な分だけ組み合わせて、ひとつの滞在で。',
+      homeCareLead: '必要な分だけ選んで、ひとつの滞在に。',
       homeCareDental: '歯科 審美・インプラント',
-      homeCareDentalDesc: 'カウンセリングから治療計画まで。審美補綴・インプラント・ホワイトニングを日本語で。',
+      homeCareDentalDesc: 'カウンセリングから治療計画まで、母語で。',
       homeCareBeauty: '顔面美容・皮膚ケア',
-      homeCareBeautyDesc: 'レーザー・フィラーなどの美容相談。ダウンタイムを考えたスケジュールで。',
+      homeCareBeautyDesc: 'レーザー・フィラー相談、ダウンタイムも考えて。',
       homeCareStay: 'ヒーリングステイ',
-      homeCareStayDesc: '治療なしでも。静かな客室と梁山の穏やかな一日。',
+      homeCareStayDesc: '治療なしでも。静かな客室でゆっくり。',
       homeCareBtn: 'このケアで予約',
       homeCareNote: '診療内容・料金は提携クリニックと確定します。',
       homeRouteEyebrow: 'ROUTE',
@@ -390,7 +390,7 @@
       /* --- 介绍首页 --- */
       homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '治疗、美容、疗愈，\n在釜山一次安排。',
-      homeHeroLead: '距金海国际机场约29分钟车程。以梁山静谧酒店为据点，一站式预订釜山合作牙科、皮肤科咨询与住宿。提供中文、日语、英语、韩语咨询。',
+      homeHeroLead: '距金海机场约29分钟。以梁山静谧酒店为据点，一并预订釜山合作牙科、皮肤科与住宿。四种语言服务。',
       homeCtaMain: '开始预订',
       homeCtaSub: '查看三大护理',
       homeCtaNote: '6个步骤 · 约1分钟',
@@ -398,13 +398,13 @@
       badgeAirport: '机场',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: '三大护理，一个行程',
-      homeCareLead: '牙科美学、面部美容、疗愈住宿。按需组合，一次住宿全部安排。',
+      homeCareLead: '按需选择，一次住宿完成。',
       homeCareDental: '牙科 美学·种植',
-      homeCareDentalDesc: '从咨询到治疗计划。美学修复、种植、美白，中文咨询。',
+      homeCareDentalDesc: '从咨询到治疗计划，用母语沟通。',
       homeCareBeauty: '面部美容·皮肤护理',
-      homeCareBeautyDesc: '激光、填充等美容咨询。按恢复期安排行程。',
+      homeCareBeautyDesc: '激光、填充咨询，兼顾恢复期。',
       homeCareStay: '疗愈住宿',
-      homeCareStayDesc: '无需治疗也可以。安静客房与梁山闲适的一天。',
+      homeCareStayDesc: '无需治疗，安静客房好好休息。',
       homeCareBtn: '以此护理预订',
       homeCareNote: '诊疗范围与费用由合作诊所确认。',
       homeRouteEyebrow: 'ROUTE',
@@ -558,22 +558,22 @@
 
       /* --- Landing page --- */
       homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
-      homeHeroTitle: 'Treatment, beauty and rest.\nOne stay in Busan.',
-      homeHeroLead: '29 minutes by car from Gimhae International Airport. Base yourself at a quiet hotel in Yangsan and book partner dental and skin clinics in Busan together with your stay — in Korean, Japanese, Chinese or English.',
+      homeHeroTitle: 'Treatment, beauty\n& rest in Busan.',
+      homeHeroLead: '29 min from Gimhae Airport. Stay in quiet Yangsan and book partner dental and skin care in Busan.',
       homeCtaMain: 'Start booking',
       homeCtaSub: 'See the three cares',
       homeCtaNote: '6 steps · about 1 minute',
-      homeTrust1: '29 min from airport', homeTrust2: '2 partner clinics', homeTrust3: '4 languages', homeTrust4: 'Hotel ↔ clinic transfer',
+      homeTrust1: '29 min airport', homeTrust2: '2 clinics', homeTrust3: '4 languages', homeTrust4: 'Hotel ↔ clinic transfer',
       badgeAirport: 'airport',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: 'Three cares, one schedule',
-      homeCareLead: 'Dental aesthetics, facial beauty and a healing stay — combined into a single trip.',
+      homeCareLead: 'Pick only what you need, in one stay.',
       homeCareDental: 'Dental aesthetics & implants',
-      homeCareDentalDesc: 'From consultation to treatment planning: aesthetic restorations, implants and whitening in English.',
+      homeCareDentalDesc: 'From consultation to treatment plan, in your language.',
       homeCareBeauty: 'Facial aesthetics & skin',
-      homeCareBeautyDesc: 'Laser and filler consultations, planned around your downtime.',
+      homeCareBeautyDesc: 'Laser and filler advice, planned around downtime.',
       homeCareStay: 'Healing stay',
-      homeCareStayDesc: 'No treatment needed. A quiet room and a calm day in Yangsan.',
+      homeCareStayDesc: 'No treatment needed. A quiet room to rest.',
       homeCareBtn: 'Book this care',
       homeCareNote: 'Treatment scope and fees are confirmed with the partner clinic.',
       homeRouteEyebrow: 'ROUTE',
@@ -728,21 +728,21 @@
       /* --- 소개 홈페이지 --- */
       homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '치료도, 미용도, 힐링도\n부산에서 한 번에',
-      homeHeroLead: '김해공항에서 29분. 양산의 조용한 호텔을 거점으로 부산 제휴 치과·피부 클리닉 상담과 숙박을 한 번에 예약하세요. 한국어·일본어·중국어·영어로 상담합니다.',
+      homeHeroLead: '김해공항에서 29분, 양산의 조용한 호텔에서. 부산 제휴 치과·피부 상담과 숙박을 한 번에.',
       homeCtaMain: '예약 시작하기',
       homeCtaSub: '3대 케어 보기',
       homeCtaNote: '6단계 · 약 1분',
-      homeTrust1: '공항 29분', homeTrust2: '제휴 클리닉 2곳', homeTrust3: '4개 국어 상담', homeTrust4: '호텔⇔클리닉 픽업',
+      homeTrust1: '공항 29분', homeTrust2: '클리닉 2곳', homeTrust3: '4개 국어 상담', homeTrust4: '호텔⇔클리닉 픽업',
       badgeAirport: '공항',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: '세 가지 케어, 하나의 일정',
-      homeCareLead: '치과 심미, 안면 미용, 힐링 스테이. 필요한 만큼 조합해 한 번의 숙박으로 마무리하세요.',
+      homeCareLead: '필요한 만큼만 골라 담아, 한 번의 숙박으로.',
       homeCareDental: '치과 심미·임플란트',
-      homeCareDentalDesc: '상담부터 치료 계획까지. 심미 보철·임플란트·미백을 원어 상담으로.',
+      homeCareDentalDesc: '상담부터 치료 계획까지, 편한 언어로.',
       homeCareBeauty: '안면 미용·피부',
-      homeCareBeautyDesc: '레이저·필러 등 미용 시술 상담. 회복 기간을 고려한 일정으로.',
+      homeCareBeautyDesc: '레이저·필러 상담, 회복 일정까지 맞춰서.',
       homeCareStay: '힐링 스테이',
-      homeCareStayDesc: '치료 없이도. 조용한 객실과 양산의 정갈한 하루.',
+      homeCareStayDesc: '치료 없이도. 조용한 객실에서 푹.',
       homeCareBtn: '이 케어로 예약',
       homeCareNote: '상담·시술 범위는 제휴 클리닉과 확정합니다.',
       homeRouteEyebrow: 'ROUTE',
@@ -1175,6 +1175,7 @@
     }
     root.hidden = !on;
     root.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on && typeof dockMascots === 'function') dockMascots();
   }
 
   function onMascotTap(id) {
@@ -1209,9 +1210,13 @@
 
   /* ---------------- Render: landing page ---------------- */
   function viewHome() {
-    var careCard = function (id, icon, title, desc, num) {
+    var artOf = function (id) {
+      return (window.SOOMascots && window.SOOMascots.art) ? window.SOOMascots.art(id) : '';
+    };
+    var careCard = function (id, icon, title, desc, num, mochi) {
+      var face = artOf(mochi) || icon;
       return '<article class="care-card" data-care="' + id + '">' +
-        '<div class="cc-top"><span class="cc-icon ' + id + '">' + icon + '</span><span class="cc-kicker">' + num + '</span></div>' +
+        '<div class="cc-top"><span class="cc-icon ' + id + '">' + face + '</span><span class="cc-kicker">' + num + '</span></div>' +
         '<h3 class="cc-title">' + esc(title) + '</h3>' +
         '<p class="cc-desc">' + esc(desc) + '</p>' +
         '<button type="button" class="cc-btn" data-act="carebook" data-care="' + id + '">' + esc(t('homeCareBtn')) + ' ' + ICON.arrow + '</button>' +
@@ -1221,11 +1226,11 @@
     var art =
       '<div class="hh-art" aria-hidden="true">' +
         '<div class="hh-blob"></div>' +
-        '<div class="hh-card hh-c1"><span class="hh-ico">' + ICON.tooth + '</span><b>' + esc(t('homeCareDental')) + '</b></div>' +
-        '<div class="hh-card hh-c2"><span class="hh-ico">' + ICON.sparkle + '</span><b>' + esc(t('homeCareBeauty')) + '</b></div>' +
-        '<div class="hh-card hh-c3"><span class="hh-ico">' + ICON.leaf + '</span><b>' + esc(t('homeCareStay')) + '</b></div>' +
-        '<div class="hh-route"><span></span><span></span><span></span></div>' +
-        '<div class="hh-badge"><b>29′</b><span>' + esc(t('badgeAirport')) + '</span></div>' +
+        '<span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span>' +
+        '<span class="hh-spark hh-s1">✦</span><span class="hh-spark hh-s2">✦</span><span class="hh-spark hh-s3">✦</span>' +
+        (artOf('cat') ? '<span class="hh-mo hh-mo1">' + artOf('cat') + '</span>' : '') +
+        (artOf('cloud') ? '<span class="hh-mo hh-mo2">' + artOf('cloud') + '</span>' : '') +
+        (artOf('pink') ? '<span class="hh-mo hh-mo3">' + artOf('pink') + '</span>' : '') +
       '</div>';
 
     var html = '';
@@ -1245,27 +1250,19 @@
         '<button type="button" class="btn btn-primary btn-hero" data-act="startbook">' + esc(t('homeCtaMain')) + ' ' + ICON.arrow + '</button>' +
         '<button type="button" class="btn btn-ghost btn-hero2" data-act="scroll" data-target="care">' + esc(t('homeCtaSub')) + '</button>' +
       '</div>' +
-      '<p class="hh-note">' + esc(t('homeCtaNote')) + ' · ' + esc(t('homeTrust4')) + '</p>' +
+      '<p class="hh-note">' + esc(t('homeCtaNote')) + '</p>' +
       '</div>' + art +
       '</section>';
 
-    /* 2. Trust strip */
-    html += '<section class="home-strip" aria-label="SooCare">' +
-      '<div><b>29′</b><span>' + esc(t('homeTrust1')) + '</span></div>' +
-      '<div><b>2</b><span>' + esc(t('homeTrust2')) + '</span></div>' +
-      '<div><b>4</b><span>' + esc(t('homeTrust3')) + '</span></div>' +
-      '<div><b>82</b><span>' + esc(t('chipRooms')) + '</span></div>' +
-      '</section>';
-
-    /* 3. Three cares */
+    /* 2. Three cares */
     html += '<section class="home-sec" id="care">' +
       '<header class="sec-head"><p class="sec-eyebrow">' + esc(t('homeCareEyebrow')) + '</p>' +
       '<h2 class="sec-title">' + esc(t('homeCareTitle')) + '</h2>' +
       '<p class="sec-lead">' + esc(t('homeCareLead')) + '</p></header>' +
       '<div class="care-grid">' +
-        careCard('dental', ICON.tooth, t('homeCareDental'), t('homeCareDentalDesc'), '01') +
-        careCard('beauty', ICON.sparkle, t('homeCareBeauty'), t('homeCareBeautyDesc'), '02') +
-        careCard('stay', ICON.leaf, t('homeCareStay'), t('homeCareStayDesc'), '03') +
+        careCard('dental', ICON.tooth, t('homeCareDental'), t('homeCareDentalDesc'), '01', 'tooth') +
+        careCard('beauty', ICON.sparkle, t('homeCareBeauty'), t('homeCareBeautyDesc'), '02', 'drop') +
+        careCard('stay', ICON.leaf, t('homeCareStay'), t('homeCareStayDesc'), '03', 'cloud') +
       '</div>' +
       '<p class="sec-note">' + ICON.info + ' ' + esc(t('homeCareNote')) + '</p>' +
       '</section>';
@@ -2426,6 +2423,14 @@
   } catch (e3) {}
 
   render();
+
+  /* 마스코트: 스크롤하면 살짝 숨고(머리만 꼬꼬), 위로 오면 다시 나온다. */
+  function dockMascots() {
+    var mroot = document.getElementById('mascots');
+    if (mroot) mroot.classList.toggle('is-low', (window.scrollY || 0) > 130);
+  }
+  window.addEventListener('scroll', dockMascots, { passive: true });
+  dockMascots();
 
   /* 마스코트: assets/mascots.js — 여기서 한 번만 불러오면 끝. */
   if (window.SOOMascots) {

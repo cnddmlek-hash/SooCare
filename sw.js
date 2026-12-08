@@ -1,11 +1,12 @@
 /* Service worker — SooCare app shell cache
    캐시 이름을 바꾸면(bump) 새 버전이 즉시 배포됩니다. */
-const CACHE = 'soocare-v1';
+const CACHE = 'soocare-v2';
 const ASSETS = [
   './',
   './index.html',
   './assets/style.css',
   './assets/mascots.js',
+  './assets/sakura.svg',
   './app.js',
   './manifest.json',
   './icons/icon.svg',

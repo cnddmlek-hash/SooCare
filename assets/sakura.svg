@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" width="600" height="1000" aria-hidden="true">
+  <defs>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="wash" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <g id="bl">
+      <ellipse cx="0" cy="-7.6" rx="5.6" ry="8.6" fill="#f7c3d4"/>
+      <ellipse cx="0" cy="-7.6" rx="5.6" ry="8.6" fill="#fbd2df" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-7.6" rx="5.6" ry="8.6" fill="#f9c9d8" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-7.6" rx="5.6" ry="8.6" fill="#fbd2df" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-7.6" rx="5.6" ry="8.6" fill="#f7c3d4" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="3.1" fill="#fff1d8"/>
+      <circle cx="-1" cy="-1" r="1" fill="#f3b98a" opacity=".7"/>
+    </g>
+    <g id="bud">
+      <ellipse cx="0" cy="0" rx="4.2" ry="6" fill="#f8c7d6"/>
+      <path d="M0 6c0 4 0 7 .4 10" stroke="#b98c84" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- watercolor washes -->
+  <ellipse cx="470" cy="150" rx="170" ry="120" fill="#ffd9e4" opacity=".34" filter="url(#wash)"/>
+  <ellipse cx="340" cy="240" rx="120" ry="90" fill="#ffe3ec" opacity=".3" filter="url(#wash)"/>
+  <ellipse cx="70" cy="740" rx="150" ry="120" fill="#ffd9e4" opacity=".3" filter="url(#wash)"/>
+
+  <g filter="url(#soft)">
+    <!-- upper right branch -->
+    <g stroke="#b98c84" fill="none" stroke-linecap="round">
+      <path d="M640 26C566 52 522 74 470 104c-54 31-76 62-116 78" stroke-width="6" opacity=".8"/>
+      <path d="M470 104c-26-26-42-48-54-84" stroke-width="3.4" opacity=".75"/>
+      <path d="M414 140c-22-18-46-28-70-30" stroke-width="2.8" opacity=".7"/>
+      <path d="M470 104c18 20 24 42 26 66" stroke-width="2.6" opacity=".7"/>
+      <path d="M356 182c-14 18-20 38-22 60" stroke-width="2.2" opacity=".65"/>
+      <path d="M520 78c4-26 2-44-4-64" stroke-width="2.4" opacity=".65"/>
+    </g>
+    <use href="#bl" transform="translate(556 58) scale(1.15)"/>
+    <use href="#bl" transform="translate(516 92) scale(.9)"/>
+    <use href="#bl" transform="translate(470 104) scale(1.05)"/>
+    <use href="#bl" transform="translate(428 78) scale(.8)"/>
+    <use href="#bl" transform="translate(414 140) scale(1)"/>
+    <use href="#bl" transform="translate(470 168) scale(.85)"/>
+    <use href="#bl" transform="translate(344 178) scale(1.1)"/>
+    <use href="#bl" transform="translate(300 212) scale(.85)"/>
+    <use href="#bl" transform="translate(352 242) scale(.7)"/>
+    <use href="#bl" transform="translate(496 44) scale(.7)"/>
+    <use href="#bud" transform="translate(398 108) rotate(-18)"/>
+    <use href="#bud" transform="translate(444 186) rotate(24)"/>
+    <use href="#bud" transform="translate(526 140) rotate(12)"/>
+    <use href="#bud" transform="translate(318 246) rotate(-30)"/>
+
+    <!-- lower left branch -->
+    <g stroke="#b98c84" fill="none" stroke-linecap="round">
+      <path d="M-24 790c62-6 104-28 146-62 44-36 70-74 112-96" stroke-width="6" opacity=".78"/>
+      <path d="M122 728c-4-30-14-52-32-72" stroke-width="3" opacity=".7"/>
+      <path d="M170 668c-2-34-14-58-34-80" stroke-width="2.6" opacity=".65"/>
+      <path d="M234 632c22-6 44-6 66 2" stroke-width="2.4" opacity=".6"/>
+      <path d="M96 754c-18 12-34 30-42 48" stroke-width="2.2" opacity=".6"/>
+    </g>
+    <use href="#bl" transform="translate(126 712) scale(1.05)"/>
+    <use href="#bl" transform="translate(92 742) scale(.85)"/>
+    <use href="#bl" transform="translate(176 660) scale(.95)"/>
+    <use href="#bl" transform="translate(136 648) scale(.72)"/>
+    <use href="#bl" transform="translate(234 632) scale(1.1)"/>
+    <use href="#bl" transform="translate(288 636) scale(.78)"/>
+    <use href="#bl" transform="translate(196 704) scale(.68)"/>
+    <use href="#bud" transform="translate(88 702) rotate(-24)"/>
+    <use href="#bud" transform="translate(210 754) rotate(18)"/>
+    <use href="#bud" transform="translate(310 620) rotate(-8)"/>
+
+    <!-- a few drifting petals -->
+    <g fill="#f9c9d8">
+      <ellipse cx="360" cy="320" rx="6" ry="3.4" transform="rotate(-24 360 320)"/>
+      <ellipse cx="300" cy="380" rx="5.4" ry="3" transform="rotate(32 300 380)"/>
+      <ellipse cx="410" cy="420" rx="6.4" ry="3.6" transform="rotate(-12 410 420)"/>
+      <ellipse cx="250" cy="470" rx="5" ry="2.8" transform="rotate(18 250 470)"/>
+      <ellipse cx="330" cy="540" rx="5.6" ry="3.2" transform="rotate(-38 330 540)"/>
+      <ellipse cx="180" cy="500" rx="4.6" ry="2.6" transform="rotate(40 180 500)"/>
+      <ellipse cx="220" cy="838" rx="6" ry="3.4" transform="rotate(-20 220 838)"/>
+      <ellipse cx="360" cy="780" rx="5" ry="2.8" transform="rotate(26 360 780)"/>
+    </g>
+  </g>
+</svg>
