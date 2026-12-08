@@ -1550,7 +1550,7 @@ body.view-home{ --app-w:100%; }
   background:linear-gradient(to top, #fff7f2 0%, rgba(255,247,242,.94) 58%, rgba(255,247,242,0) 100%);
   pointer-events:none; z-index:-1;
 }
-.mascots.is-low{ transform:translateY(30px); }
+.mascots.is-low{ transform:translateY(38px); }
 .mascots.is-low .mascot-bubble{ opacity:0 !important; }
 .mascots.is-low .mascot-hide{ opacity:0; pointer-events:none; }
 @media (min-width: 700px){
@@ -1559,7 +1559,7 @@ body.view-home{ --app-w:100%; }
 @media (min-width: 900px){
   .mascots{ max-width:min(100%, 620px); transform:translateY(24px); }
   .mascots .mascot-bubble{ display:none; }
-  .mascots.is-low{ transform:translateY(30px); }
+  .mascots.is-low{ transform:translateY(38px); }
 }
 .mascots[hidden]{ display:none !important; }
 .mascot{
