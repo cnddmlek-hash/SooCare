@@ -1,0 +1,26 @@
+{
+  "name": "SooCare — Busan Dental, Beauty & Stay",
+  "short_name": "SooCare",
+  "description": "SooCare(수케어) — 부산 제휴 치과·피부 클리닉 상담과 양산 호텔 스테이를 한 번에 예약. Busan Dental, Beauty & Stay. 日本語・中文・English・한국어.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "portrait",
+  "background_color": "#f7fbfa",
+  "theme_color": "#f7fbfa",
+  "categories": ["travel", "medical", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "예약하기 / Book", "short_name": "예약", "url": "./#book" },
+    { "name": "예약확인 / My booking", "short_name": "예약확인", "url": "./#my" }
+  ]
+}
