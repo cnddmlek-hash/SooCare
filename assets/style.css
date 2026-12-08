@@ -92,7 +92,7 @@ a{ color:inherit; }
   background:rgba(255,250,246,.9);
   backdrop-filter:saturate(180%) blur(16px);
   -webkit-backdrop-filter:saturate(180%) blur(16px);
-  border-bottom:1px solid rgba(239,127,107,.08);
+  border-bottom:1px solid rgba(21,154,144,.10);
 }
 
 .brand{ display:flex; align-items:center; gap:9px; text-decoration:none; min-width:0; }
@@ -151,7 +151,7 @@ a{ color:inherit; }
   background:rgba(255,253,251,.97);
   backdrop-filter:saturate(180%) blur(18px);
   -webkit-backdrop-filter:saturate(180%) blur(18px);
-  border-top:1px solid rgba(239,127,107,.1);
+  border-top:1px solid rgba(21,154,144,.10);
   padding-bottom:var(--safe-b);
   box-shadow:0 -8px 30px -22px rgba(190,120,100,.5);
 }
@@ -284,7 +284,7 @@ a{ color:inherit; }
 }
 .stepper-item:first-child::before{ display:none; }
 .stepper-item.is-done::before,
-.stepper-item.is-on::before{ background:#f8c6b6; }
+.stepper-item.is-on::before{ background:#bfe4de; }
 .st-num{
   width:24px; height:24px;
   border-radius:50%;
@@ -309,7 +309,7 @@ a{ color:inherit; }
   background:var(--brand);
   border-color:var(--brand);
   color:#fff;
-  box-shadow:0 0 0 4px rgba(239,127,107,.16);
+  box-shadow:0 0 0 4px rgba(21,154,144,.14);
   transform:scale(1.06);
 }
 .stepper-item.is-on .st-label{ color:var(--brand-deep); }
@@ -514,7 +514,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{ opacity:.5; cursor:pointe
 .care.is-selected{
   border-color:var(--brand-2);
   background:#fbfefd;
-  box-shadow:0 0 0 4px rgba(247,164,143,.14);
+  box-shadow:0 0 0 4px rgba(21,154,144,.12);
 }
 .care-icon{
   flex:0 0 auto;
@@ -561,7 +561,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{ opacity:.5; cursor:pointe
   padding:3px 8px;
   white-space:nowrap;
 }
-.care.is-selected .tag{ background:#fff0ea; color:#b66a5b; border-color:#ffdcd0; }
+.care.is-selected .tag{ background:#eaf8f5; color:var(--brand-deep); border-color:#cfeae4; }
 
 /* ---------------- Transfer flow ---------------- */
 .flow{
@@ -667,7 +667,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{ opacity:.5; cursor:pointe
 .room.is-selected{
   border-color:var(--brand-2);
   background:#fbfefd;
-  box-shadow:0 0 0 4px rgba(247,164,143,.14);
+  box-shadow:0 0 0 4px rgba(21,154,144,.12);
 }
 .room.is-off{ opacity:.52; cursor:not-allowed; background:#fdfaf8; }
 .room-media{
@@ -869,7 +869,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{ opacity:.5; cursor:pointe
   background:rgba(255,248,243,.94);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
-  border-top:1px solid rgba(239,127,107,.1);
+  border-top:1px solid rgba(21,154,144,.10);
   box-shadow:0 -10px 24px -22px rgba(150,90,70,.6);
 }
 .btn{
