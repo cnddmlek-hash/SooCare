@@ -86,47 +86,54 @@ var SITE_KEYS = ['clinicName', 'clinicWhere', 'clinicHours'];
 /* ---------------- Entry points ---------------- */
 
 function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var action = String(p.action || 'ping').trim();
+  var callback = p.callback || '';
   try {
-    var p = (e && e.parameter) || {};
-    var action = p.action || 'ping';
-
     if (action === 'ping') {
       var sheet0 = getSheet_();
       return json_({
         ok: true,
-        mode: 'sheet',
+        result: {
+          app: 'SooCare',
+          api: 2,
+          mode: 'sheet',
+          sheet: sheet0.getName(),
+          count: Math.max(0, sheet0.getLastRow() - 1),
+          time: new Date().toISOString()
+        },
         app: 'SooCare',
         api: 2,
-        sheet: sheet0.getName(),
+        mode: 'sheet',
         count: Math.max(0, sheet0.getLastRow() - 1),
         time: new Date().toISOString()
-      });
+      }, callback);
     }
 
     if (action === 'site') {
-      return json_({ ok: true, site: readSite_() });
+      return json_({ ok: true, site: readSite_() }, callback);
     }
 
     /* --- 이 아래는 토큰 필요 --- */
-    if (!checkToken_(p.token)) return json_({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' });
+    if (!checkToken_(p.token)) return json_(err_('unauthorized', '로그인이 필요합니다.'), callback);
 
     var sheet = getSheet_();
 
     if (action === 'list') {
-      return json_({ ok: true, bookings: listBookings_(sheet), time: new Date().toISOString() });
+      return json_({ ok: true, bookings: listBookings_(sheet), time: new Date().toISOString() }, callback);
     }
 
     if (action === 'stats') {
-      return json_({ ok: true, stats: stats_(sheet, p.from || '', p.to || '') });
+      return json_({ ok: true, stats: stats_(sheet, p.from || '', p.to || '') }, callback);
     }
 
     if (action === 'settings') {
-      return json_({ ok: true, site: readSite_() });
+      return json_({ ok: true, site: readSite_() }, callback);
     }
 
-    return json_({ ok: false, error: 'unknown action: ' + action });
+    return json_(err_('unknown_action', 'unknown action: ' + action), callback);
   } catch (err) {
-    return json_({ ok: false, error: String(err && err.message ? err.message : err) });
+    return json_(err_('exception', messageOf_(err)), callback);
   }
 }
 
@@ -136,7 +143,7 @@ function doPost(e) {
     var raw = (e && e.postData && e.postData.contents) || '{}';
     body = JSON.parse(raw);
   } catch (parseErr) {
-    return json_({ ok: false, error: 'invalid json' });
+    return json_(err_('bad_request', '요청 본문을 해석하지 못했습니다.'));
   }
 
   try {
@@ -163,7 +170,7 @@ function doPost(e) {
 
     /* --- 이 아래는 토큰 필요 --- */
     if (!checkToken_(body.token)) {
-      return json_({ ok: false, code: 'unauthorized', error: '로그인이 필요합니다.' });
+      return json_(err_('unauthorized', '로그인이 필요합니다.'));
     }
 
     var sheet = getSheet_();
@@ -187,10 +194,41 @@ function doPost(e) {
       return json_(appendBooking_(sheet, makeTestBooking_()));
     }
 
-    return json_({ ok: false, error: 'unknown action: ' + action });
+    return json_(err_('unknown_action', 'unknown action: ' + action));
   } catch (err) {
-    return json_({ ok: false, error: String(err && err.message ? err.message : err) });
+    return json_(err_('exception', messageOf_(err)));
   }
+}
+
+/* 시트 위에 뜨는 메뉴 — 수메디팜 CRM 과 같은 요령 (필수 시트 자동 생성) */
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu('SooCare')
+      .addItem('필수 시트 자동 생성/점검', 'setupSooCare')
+      .addSeparator()
+      .addItem('연결 확인(ping)', 'testPing')
+      .addToUi();
+  } catch (err) { /* 웹 앱 실행 시에는 UI 가 없어 무시 */ }
+}
+
+/**
+ * [예약]·[설정] 시트와 머리글을 준비한다. 기존 데이터는 그대로 둔다.
+ * 메뉴 「SooCare → 필수 시트 자동 생성/점검」 과 같은 일을 한다.
+ */
+function setupSooCare() {
+  var sheet = getSheet_();
+  getSettingsSheet_();
+  var msg = '시트 준비 완료 — ' + sheet.getName() + ' ' + HEADERS.length + '\uC5F4 / ' + SETTINGS_SHEET;
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
+  return msg;
+}
+
+function testPing() {
+  var sheet = getSheet_();
+  var out = 'ok · ' + sheet.getName() + ' · 예약 ' + Math.max(0, sheet.getLastRow() - 1) + '건';
+  try { SpreadsheetApp.getUi().alert(out); } catch (e) {}
+  return out;
 }
 
 /* ---------------- 로그인 / 토큰 ---------------- */
@@ -201,16 +239,14 @@ function login_(pin) {
 
   var lockUntil = Number(props.getProperty('ADMIN_LOCK_UNTIL') || 0);
   if (lockUntil > now) {
-    return {
-      ok: false, code: 'locked',
-      retryAfter: Math.ceil((lockUntil - now) / 1000),
-      error: '시도 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.'
-    };
+    var locked = err_('locked', '시도 횟수를 초과했습니다. 잠시 후 다시 시도해 주세요.');
+    locked.retryAfter = Math.ceil((lockUntil - now) / 1000);
+    return locked;
   }
 
   var expected = String(props.getProperty('ADMIN_PIN') || '').trim();
   if (!expected) {
-    return { ok: false, code: 'no_pin', error: 'ADMIN_PIN이 설정되지 않았습니다. Apps Script 프로젝트 설정 > 스크립트 속성에 추가해 주세요.' };
+    return err_('no_pin', 'ADMIN_PIN이 설정되지 않았습니다. Apps Script 프로젝트 설정 > 스크립트 속성에 추가해 주세요.');
   }
 
   var given = String(pin == null ? '' : pin).trim();
@@ -221,19 +257,15 @@ function login_(pin) {
       props.setProperty('ADMIN_FAIL_COUNT', '0');
       props.setProperty('ADMIN_LOCK_UNTIL', String(now + LOCK_MS));
       Utilities.sleep(1200);
-      return {
-        ok: false, code: 'locked',
-        retryAfter: Math.ceil(LOCK_MS / 1000),
-        error: 'PIN을 ' + MAX_PIN_FAILS + '회 틀렸습니다. ' + Math.ceil(LOCK_MS / 1000) + '초 후 다시 시도해 주세요.'
-      };
+      var lockRes = err_('locked', 'PIN을 ' + MAX_PIN_FAILS + '회 틀렸습니다. ' + Math.ceil(LOCK_MS / 1000) + '초 후 다시 시도해 주세요.');
+      lockRes.retryAfter = Math.ceil(LOCK_MS / 1000);
+      return lockRes;
     }
     props.setProperty('ADMIN_FAIL_COUNT', String(fails));
     Utilities.sleep(Math.min(1500, 300 * fails));
-    return {
-      ok: false, code: 'bad_pin',
-      remaining: MAX_PIN_FAILS - fails,
-      error: 'PIN이 맞지 않습니다. (' + (MAX_PIN_FAILS - fails) + '회 남음)'
-    };
+    var bad = err_('bad_pin', 'PIN이 맞지 않습니다. (' + (MAX_PIN_FAILS - fails) + '회 남음)');
+    bad.remaining = MAX_PIN_FAILS - fails;
+    return bad;
   }
 
   props.setProperty('ADMIN_FAIL_COUNT', '0');
@@ -335,7 +367,7 @@ function nowStamp_() {
 /* ---------------- 예약 접수 (공개 계약 유지) ---------------- */
 
 function appendBooking_(sheet, b) {
-  if (!b || !b.no) return { ok: false, error: 'booking.no is required' };
+  if (!b || !b.no) return err_('bad_request', 'booking.no is required');
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -397,12 +429,12 @@ function appendBooking_(sheet, b) {
 
 /* 손님의 취소 요청 — 신규/확인 상태에서만 '취소요청'으로 */
 function requestCancel_(sheet, no) {
-  if (!no) return { ok: false, error: 'no is required' };
+  if (!no) return err_('bad_request', 'no is required');
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var row = findRow_(sheet, no);
-    if (row < 1) return { ok: false, error: 'booking not found: ' + no };
+    if (row < 1) return err_('not_found', 'booking not found: ' + no);
     var cur = String(sheet.getRange(row, C.status).getValue() || '');
     if (cur !== '신규' && cur !== '확인' && cur !== '확정') {
       return { ok: true, no: no, status: STATUS_IN[cur] || cur, changed: false };
@@ -487,14 +519,14 @@ function fmtDateCell_(v) {
 /* ---------------- 관리자: 상태 변경 / 수정 / 삭제 / 재예약 ---------------- */
 
 function setStatus_(sheet, no, status, by) {
-  if (!no) return { ok: false, error: 'no is required' };
-  if (!STATUS_OUT[status]) return { ok: false, error: 'unknown status: ' + status };
+  if (!no) return err_('bad_request', 'no is required');
+  if (!STATUS_OUT[status]) return err_('bad_status', 'unknown status: ' + status);
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var row = findRow_(sheet, no);
-    if (row < 1) return { ok: false, error: 'booking not found: ' + no };
+    if (row < 1) return err_('not_found', 'booking not found: ' + no);
 
     var cur = STATUS_IN[String(sheet.getRange(row, C.status).getValue() || '신규')] || 'new';
     sheet.getRange(row, C.status).setValue(STATUS_OUT[status]);
@@ -508,14 +540,14 @@ function setStatus_(sheet, no, status, by) {
 }
 
 function updateBooking_(sheet, no, patch) {
-  if (!no) return { ok: false, error: 'no is required' };
-  if (!patch || typeof patch !== 'object') return { ok: false, error: 'patch is required' };
+  if (!no) return err_('bad_request', 'no is required');
+  if (!patch || typeof patch !== 'object') return err_('bad_request', 'patch is required');
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var row = findRow_(sheet, no);
-    if (row < 1) return { ok: false, error: 'booking not found: ' + no };
+    if (row < 1) return err_('not_found', 'booking not found: ' + no);
 
     var cur = rowToBooking_(sheet.getRange(row, 1, 1, HEADERS.length).getValues()[0]);
     var changed = [];
@@ -567,7 +599,7 @@ function updateBooking_(sheet, no, patch) {
     }
 
     if ('status' in patch) {
-      if (!STATUS_OUT[patch.status]) return { ok: false, error: 'unknown status: ' + patch.status };
+      if (!STATUS_OUT[patch.status]) return err_('bad_status', 'unknown status: ' + patch.status);
       put(C.status, STATUS_OUT[patch.status], '상태', STATUS_OUT[cur.status]);
     }
 
@@ -599,21 +631,21 @@ function updateBooking_(sheet, no, patch) {
 }
 
 function deleteBooking_(sheet, no, confirm) {
-  if (!no) return { ok: false, error: 'no is required' };
+  if (!no) return err_('bad_request', 'no is required');
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var row = findRow_(sheet, no);
-    if (row < 1) return { ok: false, error: 'booking not found: ' + no };
+    if (row < 1) return err_('not_found', 'booking not found: ' + no);
 
     var isTest = String(sheet.getRange(row, C.test).getValue() || '').toUpperCase() === 'Y' ||
                  String(no).indexOf('SC-TEST') === 0;
     if (!isTest) {
-      return { ok: false, code: 'not_test', error: '실제 예약은 삭제할 수 없습니다. 대신 상태를 「취소」로 남겨 주세요.' };
+      return err_('not_test', '실제 예약은 삭제할 수 없습니다. 대신 상태를 「취소」로 남겨 주세요.');
     }
     if (confirm !== true) {
-      return { ok: false, code: 'need_confirm', error: '삭제 확인이 필요합니다.' };
+      return err_('need_confirm', '삭제 확인이 필요합니다.');
     }
 
     sheet.deleteRow(row);
@@ -625,13 +657,13 @@ function deleteBooking_(sheet, no, confirm) {
 }
 
 function rebook_(sheet, no, patch) {
-  if (!no) return { ok: false, error: 'no is required' };
+  if (!no) return err_('bad_request', 'no is required');
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var row = findRow_(sheet, no);
-    if (row < 1) return { ok: false, error: 'booking not found: ' + no };
+    if (row < 1) return err_('not_found', 'booking not found: ' + no);
 
     var src = rowToBooking_(sheet.getRange(row, 1, 1, HEADERS.length).getValues()[0]);
     var p = patch || {};
@@ -818,7 +850,7 @@ function readSite_() {
 }
 
 function writeSite_(site) {
-  if (!site || typeof site !== 'object') return { ok: false, error: 'site is required' };
+  if (!site || typeof site !== 'object') return err_('bad_request', 'site is required');
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -890,10 +922,25 @@ function intOrThrow_(v, min, max) {
   return n;
 }
 
-function json_(obj) {
+function json_(obj, callback) {
+  var text = JSON.stringify(obj);
+  if (callback) {
+    text = String(callback).replace(/[^A-Za-z0-9_$.]/g, '') + '(' + text + ');';
+  }
   return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+    .createTextOutput(text)
+    .setMimeType(callback ? ContentService.MimeType.JAVASCRIPT : ContentService.MimeType.JSON);
+}
+
+/* 실패 응답 — 수메디팜 CRM 과 같은 모양: {ok:false, code, message, error} */
+function err_(code, message) {
+  return { ok: false, code: code, message: message, error: message };
+}
+
+function messageOf_(err) {
+  if (!err) return 'unknown error';
+  if (typeof err === 'string') return err;
+  return String(err.message || err);
 }
 
 /* ---------------- 에디터에서 빠른 확인용 ---------------- */
