@@ -650,14 +650,15 @@
   }
 
   function showBubble(id, text, holdMs, isCare) {
-    if (st.solo) return;            // 예약 화면에서는 말풍선·액션 버튼 없음
+    if (st.solo && !isCare) return;   // 예약 화면의 탭 말풍선은 띄우지 않는다(케어 안내만)
     var node = st.nodes[id];
     if (!node) return;
     var m = byId(id) || {};
     hideAllBubbles();
 
     node.bubbleText.textContent = text || pickText(m);
-    var cta = m.action && m.action.cta ? pick(m.action.cta) : '';
+    /* 예약 화면(한 마리 모드)에서는 화면 이동을 유도하는 CTA 를 달지 않는다 */
+    var cta = (!st.solo && m.action && m.action.cta) ? pick(m.action.cta) : '';
     if (cta) {
       node.bubbleBtn.hidden = false;
       node.bubbleBtn.textContent = cta;
@@ -1552,7 +1553,7 @@
     /* 뷰별 케어 안내 — 담당 비서가 지금 화면에 맞춰 조용히 건넨다.
        key: 'home' | 'book:1'~'book:6' | 'my:0' | 'my:1' | 'info' | 'done' */
     care: function (key, opts) {
-      if (st.hidden || !st.mounted || st.solo) return false;
+      if (st.hidden || !st.mounted) return false;
       if (nowMs() < (st.introHoldUntil || 0)) return false;   // 첫 인사 중에는 방해하지 않는다
       var m = byId(st.leader);
       if (!m) return false;
