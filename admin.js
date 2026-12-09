@@ -881,12 +881,24 @@
   }
 
   /* ---------------- 이벤트 ---------------- */
-  document.addEventListener('click', function (e) {
-    var el = e.target;
-    while (el && el !== document.body && !el.dataset) el = el.parentNode;
-    if (!el || el === document.body) return;
+  var ACT_KEYS = ['tab', 'filter', 'period', 'open', 'quick', 'rebook', 'status', 'act'];
+  function closestAction(node) {
+    var el = node;
+    while (el && el !== document.body) {
+      if (el.dataset) {
+        for (var i = 0; i < ACT_KEYS.length; i++) {
+          if (el.dataset[ACT_KEYS[i]]) return el;
+        }
+      }
+      el = el.parentNode;
+    }
+    return null;
+  }
 
-    var d = el.dataset || {};
+  document.addEventListener('click', function (e) {
+    var hit = closestAction(e.target);
+    if (!hit) return;
+    var d = hit.dataset;
 
     if (d.tab) {
       S.tab = d.tab;
