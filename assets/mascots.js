@@ -28,7 +28,7 @@
       id: 'cat',
       imgSrc: '',
       color: '#e8b184',
-      tone: '#fff0dc',
+      tone: '#fff4e6',
       size: 56,
       start: [0.62, 0.68],
       speed: 46,
@@ -49,7 +49,7 @@
       id: 'panda',
       imgSrc: '',
       color: '#f3cad3',
-      tone: '#eef7f0',
+      tone: '#f2faf5',
       size: 54,
       start: [0.09, 0.33],
       speed: 42,
@@ -69,8 +69,8 @@
     {
       id: 'tooth',
       imgSrc: '',
-      color: '#f07167',
-      tone: '#e6faf3',
+      color: '#dd8a80',
+      tone: '#ecfcf7',
       size: 56,
       start: [0.30, 0.55],
       speed: 44,
@@ -91,7 +91,7 @@
       id: 'peach',
       imgSrc: '',
       color: '#f7b49b',
-      tone: '#ffe7de',
+      tone: '#fff1ea',
       size: 54,
       start: [0.80, 0.44],
       speed: 45,
@@ -112,7 +112,7 @@
       id: 'pillow',
       imgSrc: '',
       color: '#e2d6bd',
-      tone: '#ffefe3',
+      tone: '#fff5ee',
       size: 58,
       start: [0.16, 0.79],
       speed: 43,
@@ -583,6 +583,24 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function dist(x1, y1, x2, y2) { return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)); }
+
+  /* 화면 폭에 따른 캐릭터 배율 — 모바일은 1, 넓은 화면에서는 키운다.
+     MASCOTS 의 size(모바일 기준 px)에 이 배율을 곱해 실제 크기로 쓴다.
+     700~1099px 구간은 1.32 → 1.72 로 부드럽게 이어지고, 1100px 이상은 1.72 로 고정. */
+  function sizeScale() {
+    var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    if (vw >= 1100) return 1.72;
+    if (vw >= 700) return 1.32 + (vw - 700) * (1.72 - 1.32) / 400;
+    return 1;
+  }
+  function applySize() {
+    var s = sizeScale();
+    for (var i = 0; i < MASCOTS.length; i++) {
+      var m = MASCOTS[i];
+      if (!m._base) m._base = m.size;
+      m.size = Math.max(8, Math.round(m._base * s));
+    }
+  }
 
   function bounds() {
     var vw = window.innerWidth || document.documentElement.clientWidth || 360;
@@ -1453,6 +1471,7 @@
       } catch (e) { st.reduced = false; }
 
       st.bounds = bounds();
+      applySize();
       initPositions();
       injectStyle();
       build();
@@ -1474,9 +1493,12 @@
       } catch (e) {}
 
       window.addEventListener('resize', function () {
+        applySize();
         st.bounds = bounds();
         for (var id in st.pos) {
           var m = byId(id), p = st.pos[id], b = st.bounds;
+          var node = st.nodes[id];
+          if (node && node.wrap) node.wrap.style.setProperty('--sz', m.size + 'px');
           p.x = clamp(p.x, b.l, Math.max(b.l, b.r - m.size));
           p.y = clamp(p.y, b.t, Math.max(b.t, b.b - m.size));
           p.tx = clamp(p.tx, b.l, Math.max(b.l, b.r - m.size));
