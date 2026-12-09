@@ -66,6 +66,13 @@ var C = {
   updatedAt: 24, history: 25, test: 26
 };
 
+/* 텍스트로 고정할 열 구간(1부터, 양끝 포함)
+   - 1–7  : 예약번호·접수일시·언어·케어·객실·체크인·체크아웃
+   - 11–21: 픽업·조식·예약자 정보·도착예정·요청사항
+   - 23–26: 상태·수정일시·이력·시험용
+   (8–10 박수·성인·아동, 22 예상금액은 숫자라 제외) */
+var TEXT_BANDS = [[1, 7], [11, 21], [23, 26]];
+
 var AIRPORT_OUT = { none: '없음', round: '왕복', pickup: '도착', drop: '출발' };
 var AIRPORT_IN  = { '없음': 'none', '왕복': 'round', '도착': 'pickup', '출발': 'drop' };
 var CLINIC_OUT  = { none: '없음', round: '왕복', one: '편도' };
@@ -364,6 +371,38 @@ function nowStamp_() {
   return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
 }
 
+/* ---------------- 시트에 RAW 로 쓰기 ----------------
+ * appendRow() 는 값을 USER_ENTERED 로 넣기 때문에
+ *   '+81 90 1234 5678'  → 수식으로 해석돼 #ERROR!
+ *   '18:00'             → 시간값(1899-12-30 …)
+ *   '2026-12-20 22:30'  → 날짜/시간값
+ * 처럼 셀이 깨진다. 예약 행은 setValues(RAW) 로만 쓰고,
+ * 텍스트 열은 표시 형식도 '@'(일반 텍스트)로 고정해 둔다.
+ */
+function isTextCol_(col) {
+  for (var i = 0; i < TEXT_BANDS.length; i++) {
+    if (col >= TEXT_BANDS[i][0] && col <= TEXT_BANDS[i][1]) return true;
+  }
+  return false;
+}
+
+/** 한 행을 RAW 로 덧붙이고 그 행 번호를 돌려준다. (수식·날짜·시간 해석 없음) */
+function writeRowRaw_(sheet, values) {
+  var rowIndex = sheet.getLastRow() + 1;
+  sheet.getRange(rowIndex, 1, 1, values.length).setValues([values]);
+  return rowIndex;
+}
+
+/** 예약 행 전용 — 텍스트 열을 '@' 로 고정한 뒤 RAW 로 기록한다. */
+function writeBookingRow_(sheet, values) {
+  var rowIndex = sheet.getLastRow() + 1;
+  for (var i = 0; i < TEXT_BANDS.length; i++) {
+    sheet.getRange(rowIndex, TEXT_BANDS[i][0], 1, TEXT_BANDS[i][1] - TEXT_BANDS[i][0] + 1).setNumberFormat('@');
+  }
+  sheet.getRange(rowIndex, 1, 1, values.length).setValues([values]);
+  return rowIndex;
+}
+
 /* ---------------- 예약 접수 (공개 계약 유지) ---------------- */
 
 function appendBooking_(sheet, b) {
@@ -418,7 +457,7 @@ function appendBooking_(sheet, b) {
       b.test === true ? 'Y' : ''
     ];
 
-    sheet.appendRow(row);
+    writeBookingRow_(sheet, row);
     SpreadsheetApp.flush();
 
     return { ok: true, no: b.no, mode: 'sheet' };
@@ -501,7 +540,7 @@ function rowToBooking_(r) {
       msgId: String(r[C.msgId - 1] || ''),
       email: String(r[C.email - 1] || ''),
       phone: String(r[C.phone - 1] || ''),
-      arrival: String(r[C.arrival - 1] || ''),
+      arrival: fmtTimeCell_(r[C.arrival - 1]),
       requests: String(r[C.requests - 1] || '')
     },
     status: STATUS_IN[String(r[C.status - 1] || '신규')] || 'new',
@@ -513,6 +552,13 @@ function rowToBooking_(r) {
 function fmtDateCell_(v) {
   if (!v) return '';
   if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd');
+  return String(v);
+}
+
+/* appendRow 시절 '18:00' 이 시간값(Date)으로 저장된 기존 행을 'HH:mm' 로 되살린다. */
+function fmtTimeCell_(v) {
+  if (!v) return '';
+  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Seoul', 'HH:mm');
   return String(v);
 }
 
@@ -557,7 +603,9 @@ function updateBooking_(sheet, no, patch) {
     function put(col, value, label, before) {
       var next = value == null ? '' : String(value);
       if (String(before == null ? '' : before) === next) return;
-      sheet.getRange(row, col).setValue(value == null ? '' : value);
+      var cell = sheet.getRange(row, col);
+      if (isTextCol_(col)) cell.setNumberFormat('@');   // '+81 …'·'18:00' 이 수식/시간으로 바뀌지 않게
+      cell.setValue(value == null ? '' : value);
       changed.push(label);
     }
 
@@ -869,7 +917,7 @@ function writeSite_(site) {
       var ko = cut_(src.ko, 400);
       var line = [key, ko, cut_(src.ja, 400), cut_(src.zh, 400), cut_(src.en, 400)];
       if (rowOf[key]) sheet.getRange(rowOf[key], 1, 1, 5).setValues([line]);
-      else sheet.appendRow(line);
+      else writeRowRaw_(sheet, line);
     });
 
     SpreadsheetApp.flush();
