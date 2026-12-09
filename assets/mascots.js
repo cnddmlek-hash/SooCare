@@ -259,28 +259,37 @@
     return arr.length ? arr[Math.floor(Math.random() * arr.length)] : '';
   }
 
+  /* 말풍선이 떠 있는 동안은 그 마스코트가 멈춰 서서 버튼을 누를 수 있게 한다. */
+  var hold = { id: null };
+  function releaseHold() {
+    if (hold.id && st.pos[hold.id]) st.pos[hold.id].rest = 0;
+    hold.id = null;
+  }
+
   function hideBubble(id) {
     clearTimeout(st.bubbleTimer);
     var node = st.nodes[id];
     if (node && node.bubble) node.bubble.classList.remove('is-on');
     if (node && node.wrap) node.wrap.classList.remove('is-talking');
+    if (!hold.id || hold.id === id) releaseHold();
   }
   function hideAllBubbles() {
     for (var id in st.nodes) {
       if (st.nodes[id].bubble) st.nodes[id].bubble.classList.remove('is-on');
       if (st.nodes[id].wrap) st.nodes[id].wrap.classList.remove('is-talking');
     }
+    releaseHold();
   }
 
   /* 자동 말풍선은 제목·버튼을 덮는 자리에서는 잠시 미룬다. */
-  function showBubbleSafe(id, text) {
+  function showBubbleSafe(id, text, holdMs) {
     var node = st.nodes[id];
     if (node && node.wrap.classList.contains('is-dim')) return false;
-    showBubble(id, text);
+    showBubble(id, text, holdMs);
     return true;
   }
 
-  function showBubble(id, text) {
+  function showBubble(id, text, holdMs) {
     var node = st.nodes[id];
     if (!node) return;
     var m = byId(id) || {};
@@ -297,11 +306,13 @@
     }
     node.wrap.classList.add('is-talking');
     node.bubble.classList.add('is-on');
+    if (st.pos[id]) { hold.id = id; st.pos[id].rest = 1e9; }
     clearTimeout(st.bubbleTimer);
     st.bubbleTimer = setTimeout(function () {
       node.bubble.classList.remove('is-on');
       node.wrap.classList.remove('is-talking');
-    }, 6200);
+      releaseHold();
+    }, holdMs || 6200);
   }
 
   /* ---------------- DOM ---------------- */
@@ -792,7 +803,7 @@
           if (st.nodes[id].bubble && st.nodes[id].bubble.classList.contains('is-on')) busy = true;
         }
         if (!busy) {
-          if (!showBubbleSafe(m.id, pickText(m))) {
+          if (!showBubbleSafe(m.id, pickText(m), 4800)) {
             clearTimeout(st.cycleTimer);
             st.cycleTimer = setTimeout(cycle, 4000);
             return;
@@ -883,7 +894,7 @@
           st.introTimer = setTimeout(function () {
             if (!st.hidden && st.active && st.mounted) {
               var m = byId(st.leader);
-              if (m) showBubbleSafe(m.id, pickText(m));
+              if (m) showBubbleSafe(m.id, pickText(m), 5600);
             }
           }, 1500);
         }
