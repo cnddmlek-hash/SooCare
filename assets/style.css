@@ -1824,5 +1824,9 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
 .mb-x:hover{ color:var(--brand-deep); }
 
 @media (min-width: 700px){
-  .assistant{ left:16px; bottom:calc(var(--tabbar-h) + var(--safe-b) + 34px); }
+  /* 데스크톱에서는 앱 카드의 왼쪽 모서리에 맞춰 세운다 */
+  .assistant{
+    left:max(16px, calc(50% - (var(--app-w) / 2) + 14px));
+    bottom:calc(var(--tabbar-h) + var(--safe-b) + 34px);
+  }
 }
