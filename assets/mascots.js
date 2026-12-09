@@ -92,7 +92,7 @@
       imgSrc: '',
       color: '#f7b49b',
       tone: '#ffe7de',
-      size: 52,
+      size: 54,
       start: [0.80, 0.44],
       speed: 45,
       rest: [1300, 2600],
@@ -254,8 +254,9 @@
      눈 두 개를 CSS(.mo-eye)로 깜빡이던 예전 방식은 표정 전환으로 대신한다. */
   var INK = '#4a423d';
   var PAPER = '#fffdf8';
-  var FILL = { cat: '#fffdf8', panda: '#fffdf8', tooth: '#fffefb', peach: '#ffe6d8', pillow: '#fdfaf1' };
+  var FILL = { cat: '#fffdf8', panda: '#fffdf8', tooth: '#fffefb', peach: '#ffdcc9', pillow: '#fdfaf1' };
   var CHEEK = '#f6c1cb';
+  var CHEEK_BY = { peach: '#f0917f' };    // 복숭이는 살구빛 볼
   var CRAYON_FILTER = true;   // false 로 두면 필터 없이 선만으로 그린다
   var EXPR = ['idle', 'walk', 'happy', 'sleep', 'wink', 'shy'];
   var fidSeq = 0;
@@ -303,9 +304,9 @@
     return '<path d="' + wob(d, hash(key), 0.16) + '" fill="none" stroke="' + (color || '#c3b2a0') +
       '" stroke-width="' + (sw || 1.05) + '" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.1 2.4"/>';
   }
-  function cheek(cx, cy, rx, ry, key) {
+  function cheek(cx, cy, rx, ry, key, base) {
     return '<ellipse cx="' + fmt(cx + 0.1) + '" cy="' + fmt(cy) + '" rx="' + fmt(rx) + '" ry="' + fmt(ry) +
-      '" transform="rotate(' + (hash(key) % 13 - 6) + ' ' + fmt(cx) + ' ' + fmt(cy) + ')" fill="' + CHEEK + '" opacity=".92"/>';
+      '" transform="rotate(' + (hash(key) % 13 - 6) + ' ' + fmt(cx) + ' ' + fmt(cy) + ')" fill="' + (base || CHEEK) + '" opacity=".92"/>';
   }
   function dot(x, y, r, color) {
     return '<circle cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="' + fmt(r) + '" fill="' + (color || INK) + '"/>';
@@ -350,8 +351,8 @@
     var cs = (expr === 'happy' || expr === 'wink') ? 1.15 : (expr === 'shy' ? 1.32 : 1);
     var ei = EYE_INK[id] || INK;      // 눈선 색
     var ew = EYE_W[id] || 1;          // 눈선 굵기 배율
-    s += cheek(g.cheeks[0][0], g.cheeks[0][1], g.cw * cs, g.ch * cs, key + 'c1');
-    s += cheek(g.cheeks[1][0], g.cheeks[1][1], g.cw * cs, g.ch * cs, key + 'c2');
+    s += cheek(g.cheeks[0][0], g.cheeks[0][1], g.cw * cs, g.ch * cs, key + 'c1', CHEEK_BY[id]);
+    s += cheek(g.cheeks[1][0], g.cheeks[1][1], g.cw * cs, g.ch * cs, key + 'c2', CHEEK_BY[id]);
 
     if (expr === 'walk') {
       s += stroke('M' + fmt(ex1 - 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex1 - 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex1 - 4.5) + ' ' + fmt(ey + 1.7), key + 'e1', 1.65 * ew, ei);
@@ -454,7 +455,7 @@
     tooth:
       'M31.7 13.9C26.1 9.5 17.9 9.1 13.3 14.2C8.7 19.3 9.7 26.9 12.3 34.8C14 39.7 15.1 46.7 18.7 47.6C21.8 48.5 22.5 41.8 24.6 38.3C25.9 36 27.6 34.6 32 34.6C36.4 34.6 38.1 36 39.4 38.3C41.5 41.8 42.2 48.5 45.3 47.6C48.9 46.7 50 39.7 51.7 34.8C54.3 26.9 55.3 19.3 50.7 14.2C46.1 9.1 37.9 9.5 32.3 13.9Z',
     peach:
-      'M32.0 17.4C29.6 13.2 25.6 11.4 22.2 12.8C16.2 15.2 11.6 21.6 11.4 30.2C11.2 40.0 18.4 51.0 27.4 52.6C30.6 53.1 33.4 53.1 36.6 52.6C45.6 51.0 52.8 40.0 52.6 30.2C52.4 21.6 47.8 15.2 41.8 12.8C38.4 11.4 34.4 13.2 32.0 17.4Z',
+      'M32.0 18.6C29.4 13.8 25.2 11.6 21.8 13.0C16.0 15.4 11.6 21.8 11.4 30.2C11.2 40.0 18.4 51.0 27.4 52.6C30.6 53.1 33.4 53.1 36.6 52.6C45.6 51.0 52.8 40.0 52.6 30.2C52.4 21.8 48.0 15.4 42.2 13.0C38.8 11.6 34.6 13.8 32.0 18.6Z',
     pillow:
       'M14.8 12.5C22.0 10.9 26.8 15.2 32.2 15.3C37.6 15.2 42.4 10.9 49.4 12.5C51.7 14.0 52.9 16.4 53.0 18.9L53.2 45.6C53.2 48.4 51.2 50.6 48.4 50.8C44.6 51.9 38.4 52.1 32.2 52.1C26.0 52.0 19.6 51.8 15.8 50.9C13.2 51.0 10.9 48.9 10.9 46.2L10.8 18.6C10.8 16.2 12.2 13.9 14.8 12.5Z'
   };
@@ -468,12 +469,12 @@
       s += '<circle cx="15.6" cy="15.4" r="3.6" fill="#6b625c" stroke="none"/>';
       s += '<circle cx="48.8" cy="15.4" r="3.6" fill="#6b625c" stroke="none"/>';
     } else if (id === 'peach' && layer === 'behind') {
-      // 꼭지 + 작은 연두 잎사귀
-      s += stroke('M32.0 17.9C32.4 15.4 32.6 13.6 32.2 11.9', key + 'stem', 1.55, '#8fae62');
-      s += '<path d="' + wob('M32.4 12.6C34.2 8.8 38.6 8.4 40.6 10.6C39.0 13.8 35.0 14.6 32.4 12.6Z', hash(key + 'leaf1'), 0.22) +
-        '" fill="#cbe6a3" stroke="#8fae62" stroke-width="1.4" stroke-linejoin="round"/>';
-      s += '<path d="' + wob('M32.0 13.4C30.4 10.4 27.4 10.0 25.6 11.6C26.9 14.1 29.9 14.7 32.0 13.4Z', hash(key + 'leaf2'), 0.22) +
-        '" fill="#d9ecb6" stroke="#8fae62" stroke-width="1.2" stroke-linejoin="round"/>';
+      // 꼭지 + 연두 잎사귀 (작게 그리면 묻혀서 넉넉하게)
+      s += stroke('M32.0 18.9C32.5 16.2 32.7 14.2 32.3 12.4', key + 'stem', 1.7, '#7fa04f');
+      s += '<path d="' + wob('M32.6 13.2C34.8 8.4 40.2 7.8 42.8 10.4C40.8 14.4 35.8 15.6 32.6 13.2Z', hash(key + 'leaf1'), 0.24) +
+        '" fill="#aad46f" stroke="#7fa04f" stroke-width="1.5" stroke-linejoin="round"/>';
+      s += '<path d="' + wob('M31.8 14.0C29.8 10.4 26.2 9.9 24.0 11.9C25.6 15.0 29.3 15.8 31.8 14.0Z', hash(key + 'leaf2'), 0.24) +
+        '" fill="#c3e28d" stroke="#7fa04f" stroke-width="1.3" stroke-linejoin="round"/>';
     } else if (id === 'cat' && layer === 'front') {
       // 회색 반점(왼쪽 귀 + 이마) + 크레용 결
       s += fillShape('M14.3 10.6C16.8 13.8 20.6 15.8 24.8 16.8C27.8 17.6 30.4 18.2 32.4 17.8C33.4 20.4 31.8 23.8 28.4 25.4C24.8 27.0 20.4 26.2 17.2 23.6C14.4 21.4 12.6 17.2 12.4 13.6C12.2 11.8 13.0 10.6 14.3 10.6Z', key + 'patch', '#cdc6bf');
@@ -491,8 +492,8 @@
       s += '<ellipse cx="38.6" cy="35.4" rx="5.6" ry="6.4" transform="rotate(-14 38.6 35.4)" fill="' + INK + '" stroke="none"/>';
     } else if (id === 'peach' && layer === 'front') {
       // 촉촉한 과즙 광택 + 가운데 잔 골
-      s += '<path d="' + wob('M22.4 24.6C24.2 21.8 27.0 20.0 29.8 19.2C30.7 19.0 31.4 20.0 30.8 20.8C28.6 23.2 26.4 26.0 25.2 28.8C24.8 29.9 23.1 29.6 23.0 28.4C22.9 27.1 23.4 25.8 22.4 24.6Z', hash(key + 'shine'), 0.18) + '" fill="#ffffff" opacity=".82" stroke="none"/>';
-      s += stroke('M32.1 19.6C31.5 24.8 31.4 29.6 31.9 33.4', key + 'seam', 1.1, '#f3bda8', 0.12);
+      s += '<path d="' + wob('M22.6 25.0C24.4 22.0 27.2 20.2 30.0 19.4C30.9 19.1 31.6 20.1 31.0 20.9C28.8 23.4 26.6 26.2 25.4 29.0C25.0 30.1 23.3 29.8 23.2 28.6C23.1 27.3 23.6 26.2 22.6 25.0Z', hash(key + 'shine'), 0.18) + '" fill="#ffffff" opacity=".72" stroke="none"/>';
+      s += stroke('M32.1 20.6C31.5 25.4 31.4 30.0 31.9 33.6', key + 'seam', 1.3, '#e8a189', 0.12);
     } else if (id === 'pillow' && layer === 'front') {
       // 베갯잇 가장자리를 따라 얇은 스티치 두 줄 (윗변 눌린 곡선 + 아랫변)
       s += stitch('M16.2 16.4C22.6 15.0 27.2 18.8 32.2 18.9C37.2 18.8 41.8 15.0 48.2 16.4', key + 'st1');
