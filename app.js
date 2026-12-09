@@ -257,6 +257,10 @@
       heroLead: '金海国際空港から車で約29分。梁山の静かなホテルを拠点に、釜山の提携歯科・皮膚科でのカウンセリングとご滞在を、まとめてご予約いただけます。',
       chipAirport: '空港29分', chipDongnae: '東萊35分', chipNampo: '南浦42分', chipRooms: '全82室',
 
+      clinicName: 'ウリミ歯科',
+      clinicWhere: '釜山 東莱区 忠烈大路248 仁村ビル3階 · 空港→医院31分 · 医院→ホテル35分',
+      clinicHours: '診療時間 · 予約確定後にご案内',
+
       st1: '日程', st2: 'ケア', st3: '客室', st4: 'オプション', st5: 'お客様情報', st6: '確認',
 
       s1Title: 'ご宿泊日と人数',
@@ -425,6 +429,10 @@
       heroTitle: '治疗、美容与疗愈，\n一次住宿全部安排。',
       heroLead: '距金海国际机场约29分钟车程。以梁山静谧的酒店为据点，可一并预约釜山合作牙科、皮肤科的咨询与住宿。',
       chipAirport: '距机场29分', chipDongnae: '东莱35分', chipNampo: '南浦42分', chipRooms: '共82间',
+
+      clinicName: '我们美牙科',
+      clinicWhere: '釜山 东莱区 忠烈大路248 仁村大厦3层 · 机场→医院31分 · 医院→酒店35分',
+      clinicHours: '诊疗时间 · 预约确认后告知',
 
       st1: '日期', st2: '护理', st3: '客房', st4: '选项', st5: '住客信息', st6: '确认',
 
@@ -595,6 +603,10 @@
       heroLead: 'About 29 minutes by car from Gimhae International Airport. Based at a quiet hotel in Yangsan, book a consultation at a partner dental or skin clinic in Busan together with your stay.',
       chipAirport: '29 min from airport', chipDongnae: 'Dongnae 35 min', chipNampo: 'Nampo 42 min', chipRooms: '82 rooms',
 
+      clinicName: 'Woorimi Dental',
+      clinicWhere: '3F Inchon Bldg, 248 Chungnyeol-daero, Dongnae-gu, Busan · airport→clinic 31 min · clinic→hotel 35 min',
+      clinicHours: 'Opening hours · confirmed with your booking',
+
       st1: 'Dates', st2: 'Care', st3: 'Room', st4: 'Options', st5: 'Guest', st6: 'Review',
 
       s1Title: 'Stay dates & guests',
@@ -763,6 +775,10 @@
       heroTitle: '치료도, 미용도, 힐링도.\n한 번의 숙박으로.',
       heroLead: '김해공항에서 차로 약 29분. 양산의 조용한 호텔을 거점으로 부산 제휴 치과·피부과 상담과 숙박을 한 번에 예약하실 수 있습니다.',
       chipAirport: '공항 29분', chipDongnae: '동래 35분', chipNampo: '남포 42분', chipRooms: '전체 82실',
+
+      clinicName: '우리미치과',
+      clinicWhere: '부산 동래구 충렬대로 248 인촌빌딩 3층 · 공항→병원 31분 · 병원→호텔 35분',
+      clinicHours: '진료시간 · 예약 확정 후 안내',
 
       st1: '일정', st2: '케어', st3: '객실', st4: '옵션', st5: '예약자', st6: '확인',
 
@@ -1470,12 +1486,22 @@
         '</div></section>';
     }
     html += renderStepper();
+    if (state.step === 1) html += renderClinicCard();
     html += '<div class="step" data-step="' + state.step + '">' + stepBody() + '</div>';
     html += renderActions();
     if (state.step >= 3) {
       html += '<p class="hint" style="text-align:center;padding:2px 24px 8px;color:#c0a6a2">' + esc(t('yenNote')) + '</p>';
     }
     return html;
+  }
+
+  /* 예약 1단계 상단 — 제휴 치과 3줄 안내 (문서 확인 값만) */
+  function renderClinicCard() {
+    return '<aside class="clinic-card" aria-label="' + esc(t('clinicName')) + '">' +
+      '<p class="clinic-name">' + esc(t('clinicName')) + '</p>' +
+      '<p class="clinic-line">' + esc(t('clinicWhere')) + '</p>' +
+      '<p class="clinic-line is-muted">' + esc(t('clinicHours')) + '</p>' +
+      '</aside>';
   }
 
   function renderStepper() {
