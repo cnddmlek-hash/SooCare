@@ -356,6 +356,12 @@
   function loadAll() {
     S.busy = true;
     S.error = '';
+    if (!endpoint()) {
+      S.busy = false;
+      S.error = '서버 주소가 아직 없습니다. 저장소의 config.js 에 Apps Script /exec 주소를 넣고 커밋하면 연결됩니다.';
+      render();
+      return;
+    }
     render();
     Promise.all([loadBookings(), checkConnection()]).then(function () {
       S.busy = false;
