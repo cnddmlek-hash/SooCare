@@ -1748,3 +1748,81 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   clip-path:circle(0px at 50% 50%);
   will-change:clip-path;
 }
+
+/* ============================================================
+   담당 비서 — 칩 / 교체 패널 / 케어 말풍선 닫기
+   마스코트 레이어(.mascots) 안에서 움직이지 않고 왼쪽 아래에 선다.
+   ============================================================ */
+.assistant{
+  position:absolute; left:10px;
+  bottom:calc(var(--tabbar-h) + var(--safe-b) + 10px);
+  z-index:9; pointer-events:none;
+}
+.ab-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 9px 6px 8px; border-radius:999px;
+  border:1px solid rgba(240,113,103,.20);
+  background:rgba(255,255,255,.95);
+  box-shadow:0 10px 24px -18px rgba(190,120,100,.95);
+  color:var(--ink-2); cursor:pointer; pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease, box-shadow .2s ease;
+}
+.ab-chip:active{ transform:scale(.97); }
+.ab-chip:focus-visible{ outline:2px solid var(--brand); outline-offset:2px; }
+.ab-crown{ width:15px; height:13px; flex:0 0 15px; display:block; filter:drop-shadow(0 2px 2px rgba(190,130,40,.28)); }
+.ab-crown svg{ width:100%; height:100%; display:block; }
+.ab-txt{ display:flex; flex-direction:column; line-height:1.12; text-align:left; }
+.ab-label{ font-size:8px; font-weight:800; letter-spacing:.02em; color:var(--brand-deep); }
+.ab-name{ font-size:10.5px; font-weight:800; color:var(--ink); }
+.ab-change{
+  margin-left:2px; padding-left:7px; border-left:1px solid var(--line);
+  font-size:9px; font-weight:800; color:#b5948c;
+}
+.assistant.is-open .ab-chip{ box-shadow:0 14px 28px -16px rgba(190,120,100,.9); }
+
+.ab-panel{
+  position:absolute; left:0; bottom:calc(100% + 8px);
+  width:190px; max-height:min(58vh, 330px); overflow:auto;
+  padding:8px; border-radius:18px;
+  background:#fffdfb; border:1px solid var(--line);
+  box-shadow:0 22px 44px -26px rgba(150,90,70,.75);
+  pointer-events:auto;
+  animation:scPanelIn .18s ease-out;
+}
+.ab-panel[hidden]{ display:none !important; }
+@keyframes scPanelIn{ from{ opacity:0; transform:translateY(6px) scale(.98); } to{ opacity:1; transform:none; } }
+.ab-title{
+  margin:2px 6px 7px; font-size:9.5px; font-weight:800; color:var(--muted);
+  letter-spacing:.01em;
+}
+.ab-item{
+  display:flex; align-items:center; gap:8px; width:100%;
+  padding:5px 7px; margin:1px 0; border:0; border-radius:12px;
+  background:transparent; cursor:pointer; text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+.ab-item.is-on{ background:linear-gradient(180deg,#fff2ec,#ffe7de); }
+.ab-item:active{ transform:scale(.985); }
+.ab-art{ width:26px; height:26px; flex:0 0 26px; display:block; }
+.ab-art svg{ width:100%; height:100%; display:block; }
+.ab-item-name{ flex:1; font-size:11px; font-weight:800; color:var(--ink-2); }
+.ab-item.is-on .ab-item-name{ color:var(--brand-deep); }
+.ab-tick{ font-size:10px; font-weight:800; color:var(--brand); }
+
+/* 케어 안내 말풍선의 닫기(접기) 버튼 */
+.mb-x{
+  position:absolute; top:-7px; right:-7px;
+  width:17px; height:17px; padding:0; border-radius:50%;
+  border:1px solid rgba(240,113,103,.22); background:#fff;
+  color:#b5948c; font-size:11px; line-height:1; font-weight:800;
+  display:grid; place-items:center; cursor:pointer; pointer-events:auto;
+  box-shadow:0 4px 10px -6px rgba(190,120,100,.9);
+  -webkit-tap-highlight-color:transparent;
+}
+.mb-x[hidden]{ display:none !important; }
+.mb-x:hover{ color:var(--brand-deep); }
+
+@media (min-width: 700px){
+  .assistant{ left:16px; bottom:calc(var(--tabbar-h) + var(--safe-b) + 34px); }
+}

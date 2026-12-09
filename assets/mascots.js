@@ -131,6 +131,119 @@
     }
   ];
 
+  /* ================= 담당 비서 문구 =================
+     칩·패널·첫 방문 안내·뷰별 케어 한마디 (ko/ja/zh/en) */
+  var TXT = {
+    badge: { ko: '담당 비서', ja: '専属アシスタント', zh: '专属助理', en: 'My Assistant' },
+    change: { ko: '변경', ja: '変更', zh: '更换', en: 'Change' },
+    close: { ko: '닫기', ja: '閉じる', zh: '关闭', en: 'Close' },
+    pickTitle: { ko: '누가 챙겨 드릴까요?', ja: '誰に担当してもらいますか？', zh: '让谁来照顾您？', en: 'Who looks after you?' },
+    onboard: {
+      ko: '안녕하세요! 오늘부터 제가 담당 비서예요. 다른 친구나 아래 칩을 누르면 담당 비서가 바뀌어요.',
+      ja: 'こんにちは！今日から私が担当アシスタントです。他の子や下のチップを押すと担当が変わります。',
+      zh: '你好！从今天起由我来当您的专属助理。点其他小家伙或下面的小标签就能更换。',
+      en: 'Hi! I’m your assistant from today. Tap another friend or the chip below to switch.'
+    }
+  };
+
+  /* 뷰별 전담 케어 한마디 — 담당 비서가 지금 화면에 맞춰 건네는 말 */
+  var CARE = {
+    home: {
+      pink: {
+        ko: '오늘 컨디션부터 챙겨 드릴게요. 궁금한 진료를 눌러 보세요',
+        ja: '今日の体調から一緒に確認しましょう。気になる診療を押してみてね',
+        zh: '先从今天的身体状态看起吧，点一下感兴趣的诊疗',
+        en: 'Let’s start with how you feel today — tap the care you’re curious about'
+      },
+      cat: {
+        ko: '치과 일정은 제가 챙길게요. 가볍게 예약부터 시작해요',
+        ja: '歯科の予定は私が管理します。まずは気軽に予約から',
+        zh: '牙科日程交给我，先轻松地预约一下吧',
+        en: 'I’ll keep your dental schedule — start with an easy booking'
+      },
+      tooth: {
+        ko: '치아 상태 먼저 확인해 볼까요? 상담은 3분이면 돼요',
+        ja: 'まず歯の状態を確認しましょう。相談は3分で大丈夫',
+        zh: '先看看牙齿状态吧，咨询只要3分钟',
+        en: 'Shall we check your teeth first? A consult takes 3 minutes'
+      },
+      drop: {
+        ko: '피부 컨디션 좋은 날로 시술 일정을 잡아 드릴게요',
+        ja: '肌の調子がいい日に施術を合わせますね',
+        zh: '帮您把护理排在皮肤状态好的日子',
+        en: 'I’ll line up your treatment on a good skin day'
+      },
+      pillow: {
+        ko: '숙소부터 잡으면 마음이 편해요. 제가 도와드릴게요',
+        ja: '宿から決めると安心です。お手伝いしますね',
+        zh: '先定好住宿会安心些，我来帮您',
+        en: 'Once the stay is set the rest feels easy — let me help'
+      }
+    },
+    book: {
+      1: {
+        ko: '일정과 인원만 정하면 나머지는 제가 챙겨요. 체크인 날짜부터 볼까요?',
+        ja: '日程と人数だけ決めれば、あとは私が。チェックイン日から見ましょうか？',
+        zh: '只要定好日期和人数，其余交给我。先看入住日吧？',
+        en: 'Just set the dates and guests — I’ll handle the rest. Start with check-in?'
+      },
+      2: {
+        ko: '받고 싶은 케어를 고르면 잘 맞는 객실을 골라 드려요',
+        ja: '受けたいケアを選んだら、合う客室を選びますね',
+        zh: '选好想做的护理，我帮您挑合适的客房',
+        en: 'Pick the care you want — I’ll match the right room'
+      },
+      3: {
+        ko: '조용한 층으로 잡아 드릴까요? 인원에 맞춰 골라 드려요',
+        ja: '静かな階にしましょうか？人数に合わせて選びます',
+        zh: '要不要选安静的楼层？按人数帮您挑',
+        en: 'Shall I pick a quiet floor? I’ll match it to your party'
+      },
+      4: {
+        ko: '공항 픽업, 클리닉 이동, 조식까지 여기서 한 번에 챙길 수 있어요',
+        ja: '空港送迎、クリニック移動、朝食までここで一度に手配できます',
+        zh: '机场接送、诊所移动、早餐都能在这里一次搞定',
+        en: 'Airport pickup, clinic transfers and breakfast — all here at once'
+      },
+      5: {
+        ko: '연락처만 남겨 주시면 예약 확인 소식을 제가 보내 드려요',
+        ja: '連絡先だけ入れてもらえば、確認のご連絡は私から送ります',
+        zh: '只要留下联系方式，确认消息由我来发',
+        en: 'Leave your contact and I’ll send the confirmation for you'
+      },
+      6: {
+        ko: '마지막 확인이에요. 날짜·인원·옵션 한 번만 봐 주세요',
+        ja: '最後の確認です。日程・人数・オプションを一度だけ見てください',
+        zh: '最后确认一下，请看一眼日期、人数和选项',
+        en: 'Last check — one look at dates, guests and options'
+      }
+    },
+    myHave: {
+      ko: '예약 확인했어요. 체크인과 시술 전 준비사항, 미리 알려 드릴게요',
+      ja: '予約を確認しました。チェックインと施術前の注意、事前にお知らせしますね',
+      zh: '预约已确认，入住和术前注意事项我会提前告诉您',
+      en: 'Booking confirmed — I’ll remind you of check-in and pre-treatment prep'
+    },
+    myNone: {
+      ko: '아직 예약이 없어요. 지금 바로 잡아 드릴까요?',
+      ja: 'まだ予約がありません。今すぐ取りましょうか？',
+      zh: '还没有预约，现在帮您订好吗？',
+      en: 'No booking yet — shall I set one up now?'
+    },
+    done: {
+      ko: '예약이 접수됐어요. 확정되면 가장 먼저 알려 드릴게요',
+      ja: '予約を受け付けました。確定したら真っ先にお知らせします',
+      zh: '预约已受理，一旦确认我会第一时间通知您',
+      en: 'Your booking is in — I’ll tell you the moment it’s confirmed'
+    },
+    info: {
+      ko: '호텔은 양산 BENIKEA예요. 김해공항에서 29분, 클리닉까지 픽업도 돼요',
+      ja: 'ホテルは梁山のBENIKEA。金海空港から29分、クリニックまでの送迎もできます',
+      zh: '酒店在梁山的BENIKEA，距金海机场29分钟，去诊所也能接送',
+      en: 'The hotel is BENIKEA Yangsan — 29 min from Gimhae Airport, with clinic transfers'
+    }
+  };
+
   /* ---------- 손그림 크레용 그림 (imgSrc 가 없을 때만 사용) ----------
      5마리 × 6표정(idle·walk·happy·sleep·wink·shy)을 모두 인라인 SVG로 그린다.
        · 먹선: 진회색(#4a423d), 둥근 끝(round cap), 좌표를 결정적으로 조금씩
@@ -408,6 +521,7 @@
     leader: 'cat', followOrder: [], idleBase: 0,
     nodes: {}, pos: {}, path: [], expr: {}, solo: false,
     reactIdx: {}, msgIdx: {},
+    picker: false, hadSaved: false, assistNode: null, chipNode: null, panelNode: null,
     raf: null, last: 0, dimAt: 0, boundsAt: 0, reduced: false,
     bubbleTimer: null, cycleTimer: null, introTimer: null, introDone: false
   };
@@ -513,27 +627,29 @@
   function hideBubble(id) {
     clearTimeout(st.bubbleTimer);
     var node = st.nodes[id];
-    if (node && node.bubble) node.bubble.classList.remove('is-on');
+    if (node && node.bubble) { node.bubble.classList.remove('is-on'); node.bubble.classList.remove('is-care'); }
+    if (node && node.bubbleX) node.bubbleX.hidden = true;
     if (node && node.wrap) node.wrap.classList.remove('is-talking');
     if (!hold.id || hold.id === id) releaseHold();
   }
   function hideAllBubbles() {
     for (var id in st.nodes) {
-      if (st.nodes[id].bubble) st.nodes[id].bubble.classList.remove('is-on');
+      if (st.nodes[id].bubble) { st.nodes[id].bubble.classList.remove('is-on'); st.nodes[id].bubble.classList.remove('is-care'); }
+      if (st.nodes[id].bubbleX) st.nodes[id].bubbleX.hidden = true;
       if (st.nodes[id].wrap) st.nodes[id].wrap.classList.remove('is-talking');
     }
     releaseHold();
   }
 
   /* 자동 말풍선은 제목·버튼을 덮는 자리에서는 잠시 미룬다. */
-  function showBubbleSafe(id, text, holdMs) {
+  function showBubbleSafe(id, text, holdMs, isCare) {
     var node = st.nodes[id];
     if (node && node.wrap.classList.contains('is-dim')) return false;
-    showBubble(id, text, holdMs);
+    showBubble(id, text, holdMs, isCare);
     return true;
   }
 
-  function showBubble(id, text, holdMs) {
+  function showBubble(id, text, holdMs, isCare) {
     if (st.solo) return;            // 예약 화면에서는 말풍선·액션 버튼 없음
     var node = st.nodes[id];
     if (!node) return;
@@ -548,6 +664,12 @@
       node.bubbleBtn.setAttribute('data-mid', id);
     } else {
       node.bubbleBtn.hidden = true;
+    }
+    /* 안내(케어) 말풍선은 접을 수 있게 × 버튼을 같이 보여 준다 */
+    node.bubble.classList.toggle('is-care', !!isCare);
+    if (node.bubbleX) {
+      node.bubbleX.hidden = !isCare;
+      node.bubbleX.setAttribute('data-mid', id);
     }
     node.wrap.classList.add('is-talking');
     node.bubble.classList.add('is-on');
@@ -665,6 +787,13 @@
 
       var bubT = document.createElement('span');
       bubT.className = 'mb-t';
+      var bubX = document.createElement('button');
+      bubX.type = 'button';
+      bubX.className = 'mb-x';
+      bubX.setAttribute('data-act', 'mascot-bubble-close');
+      bubX.setAttribute('aria-label', pick(TXT.close));
+      bubX.textContent = '×';
+      bubX.hidden = true;
       var bubB = document.createElement('button');
       bubB.type = 'button';
       bubB.className = 'mb-a';
@@ -673,6 +802,7 @@
       bubB.hidden = true;
 
       bub.appendChild(bubT);
+      bub.appendChild(bubX);
       bub.appendChild(bubB);
 
       wrap.appendChild(btn);
@@ -681,7 +811,7 @@
 
       st.nodes[m.id] = {
         wrap: wrap, mascot: btn, hop: hop, flip: flip, art: face,
-        bubble: bub, bubbleText: bubT, bubbleBtn: bubB
+        bubble: bub, bubbleText: bubT, bubbleBtn: bubB, bubbleX: bubX
       };
     });
 
@@ -693,10 +823,73 @@
       hide.setAttribute('aria-label', '마스코트 숨기기');
       hide.innerHTML = '×';
       st.root.appendChild(hide);
+      buildAssistant();          // 현재 담당 비서 칩 + 교체 패널
+    } else {
+      st.assistNode = null; st.chipNode = null; st.panelNode = null;
     }
 
     updateCrown();
     paint();
+  }
+
+  /* ---------- 담당 비서 칩 + 교체 패널 ---------- */
+  function buildAssistant() {
+    if (!st.root) return;
+    if (st.assistNode && st.assistNode.parentNode) {
+      st.assistNode.parentNode.removeChild(st.assistNode);   // 언어·비서 변경 시 다시 그린다
+    }
+    var m = byId(st.leader) || MASCOTS[0];
+
+    var wrap = document.createElement('div');
+    wrap.className = 'assistant' + (st.picker ? ' is-open' : '');
+
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'ab-chip';
+    chip.setAttribute('data-act', 'assistant-switch');
+    chip.setAttribute('aria-expanded', st.picker ? 'true' : 'false');
+    chip.innerHTML =
+      '<span class="ab-crown" aria-hidden="true">' + CROWN + '</span>' +
+      '<span class="ab-txt"><span class="ab-label">' + pick(TXT.badge) + '</span>' +
+      '<span class="ab-name">' + pick(m.label) + '</span></span>' +
+      '<span class="ab-change">' + pick(TXT.change) + '</span>';
+
+    var panel = document.createElement('div');
+    panel.className = 'ab-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', pick(TXT.badge));
+    panel.hidden = !st.picker;
+
+    var html = '<p class="ab-title">' + pick(TXT.pickTitle) + '</p>';
+    MASCOTS.forEach(function (mm) {
+      var on = mm.id === st.leader;
+      html += '<button type="button" class="ab-item' + (on ? ' is-on' : '') + '" data-act="assistant-pick" data-mid="' + mm.id + '" aria-pressed="' + on + '">' +
+        '<span class="ab-art" aria-hidden="true">' + art(mm.id, 'idle') + '</span>' +
+        '<span class="ab-item-name">' + pick(mm.label) + '</span>' +
+        '<span class="ab-tick" aria-hidden="true">' + (on ? '\u2713' : '') + '</span>' +
+        '</button>';
+    });
+    panel.innerHTML = html;
+
+    wrap.appendChild(chip);
+    wrap.appendChild(panel);
+    st.root.appendChild(wrap);
+    st.assistNode = wrap;
+    st.chipNode = chip;
+    st.panelNode = panel;
+  }
+
+  /* 담당 비서가 바뀌면 칩과 패널의 이름·체크를 다시 그린다. */
+  function refreshAssistant() {
+    if (!st.assistNode) return;
+    buildAssistant();
+  }
+
+  function setPicker(open) {
+    st.picker = !!open;
+    if (st.panelNode) st.panelNode.hidden = !st.picker;
+    if (st.chipNode) st.chipNode.setAttribute('aria-expanded', st.picker ? 'true' : 'false');
+    if (st.assistNode) st.assistNode.classList.toggle('is-open', st.picker);
   }
 
   function updateCrown() {
@@ -1139,6 +1332,7 @@
     st.leader = id;
     try { localStorage.setItem(LS_LEADER, id); } catch (e) {}
     updateCrown();
+    refreshAssistant();
     reform();
     if (!silent) { try { hideAllBubbles(); } catch (e) {} }
   }
@@ -1148,7 +1342,8 @@
   function readLeader() {
     var saved = null;
     try { saved = localStorage.getItem(LS_LEADER); } catch (e) { return; }
-    if (!saved) return;
+    if (!saved) { st.hadSaved = false; return; }
+    st.hadSaved = true;
     var next = canonId(saved);
     if (!byId(next)) { next = 'cat'; if (!byId(next)) return; }
     st.leader = next;
@@ -1178,6 +1373,47 @@
       }
       cycle();
     }, wait);
+  }
+
+  /* 탭: 그 마스코트가 담당 비서가 되고, 누를 때마다 표정·몸짓·대사가 순환한다. */
+  function doTap(id) {
+    var m = byId(id);
+    if (!m) return;
+    var node = st.nodes[id];
+    if (!st.solo) setLeader(id, true);
+    var r = nextReaction(id);
+    if (node) {
+      /* 같은 몸짓을 연달아 눌러도 처음부터 다시 — 클래스 비우고 reflow */
+      node.hop.className = 'mascot-hop';
+      void node.hop.offsetWidth;
+      node.hop.className = 'mascot-hop is-' + r.move;
+      clearTimeout(node.moveTimer);
+      node.moveTimer = setTimeout(function () {
+        node.hop.className = 'mascot-hop';
+      }, r.ms);
+    }
+    var p = st.pos[id];
+    if (p) {
+      p.rest = Math.max(p.rest, st.solo ? Math.max(380, r.ms) : r.ms + 120);
+      p.reactExpr = r.expr;
+      p.reactUntil = nowMs() + r.ms;
+    }
+    setExpr(id, r.expr);
+    if (st.solo) return;          // 예약 화면: 몸짓 + 표정만, 화면 이동 없음
+    showBubble(id, nextText(m));
+  }
+
+  /* 뷰에 맞춘 전담 케어 한마디 */
+  function careText(key, m) {
+    if (!key) return '';
+    if (key === 'home') return pick(CARE.home[m.id] || CARE.home.pink);
+    if (key === 'info') return pick(CARE.info);
+    if (key === 'done') return pick(CARE.done);
+    if (key === 'my:1') return pick(CARE.myHave);
+    if (key === 'my:0') return pick(CARE.myNone);
+    var s = /^book:(\d)$/.exec(key);
+    if (s && CARE.book[s[1]]) return pick(CARE.book[s[1]]);
+    return '';
   }
 
   /* ---------------- 공개 API ---------------- */
@@ -1283,7 +1519,15 @@
           st.introTimer = setTimeout(function () {
             if (!st.hidden && st.active && st.mounted && !st.solo) {
               var m = byId(st.leader);
-              if (m) showBubbleSafe(m.id, pickText(m), 5600);
+              if (!m) return;
+              /* 첫 방문이면 담당 비서가 반기며 선택을 권한다 */
+              if (!st.hadSaved) {
+                st.hadSaved = true;
+                st.introHoldUntil = nowMs() + 7800;
+                showBubbleSafe(m.id, pick(TXT.onboard), 7600, true);
+              } else {
+                showBubbleSafe(m.id, careText('home', m) || pickText(m), 6200, true);
+              }
             }
           }, 1500);
         }
@@ -1294,32 +1538,27 @@
     },
     isActive: function () { return st.active; },
 
-    /* 탭: 그 마스코트가 대장이 되고, 누를 때마다 표정·몸짓·대사가 순환한다. */
-    tap: function (id) {
-      var m = byId(id);
-      if (!m) return;
-      var node = st.nodes[id];
-      if (!st.solo) setLeader(id, true);
-      var r = nextReaction(id);
-      if (node) {
-        /* 같은 몸짓을 연달아 눌러도 처음부터 다시 — 클래스 비우고 reflow */
-        node.hop.className = 'mascot-hop';
-        void node.hop.offsetWidth;
-        node.hop.className = 'mascot-hop is-' + r.move;
-        clearTimeout(node.moveTimer);
-        node.moveTimer = setTimeout(function () {
-          node.hop.className = 'mascot-hop';
-        }, r.ms);
-      }
-      var p = st.pos[id];
-      if (p) {
-        p.rest = Math.max(p.rest, st.solo ? Math.max(380, r.ms) : r.ms + 120);
-        p.reactExpr = r.expr;
-        p.reactUntil = nowMs() + r.ms;
-      }
-      setExpr(id, r.expr);
-      if (st.solo) return;          // 예약 화면: 몸짓 + 표정만, 화면 이동 없음
-      showBubble(id, nextText(m));
+    /* 탭: 그 마스코트가 담당 비서가 되고, 누를 때마다 표정·몸짓·대사가 순환한다. */
+    tap: doTap,
+
+    /* 교체 패널에서 골랐을 때: 패널을 닫고 그 아이를 담당 비서로 */
+    pick: function (id) {
+      setPicker(false);
+      doTap(id);
+    },
+    togglePicker: function () { setPicker(!st.picker); },
+    closePicker: function () { if (st.picker) setPicker(false); },
+
+    /* 뷰별 케어 안내 — 담당 비서가 지금 화면에 맞춰 조용히 건넨다.
+       key: 'home' | 'book:1'~'book:6' | 'my:0' | 'my:1' | 'info' | 'done' */
+    care: function (key, opts) {
+      if (st.hidden || !st.mounted || st.solo) return false;
+      if (nowMs() < (st.introHoldUntil || 0)) return false;   // 첫 인사 중에는 방해하지 않는다
+      var m = byId(st.leader);
+      if (!m) return false;
+      var text = careText(key, m);
+      if (!text) return false;
+      return showBubbleSafe(m.id, text, (opts && opts.ms) || 7200, true);
     },
 
     hideBubble: hideBubble,

@@ -1162,6 +1162,7 @@
     }
 
     updateMascots();
+    scheduleCare();
   }
 
   /* ---------------- Mascots (assets/mascots.js) ---------------- */
@@ -1181,7 +1182,32 @@
     root.setAttribute('aria-hidden', solo ? 'true' : (on ? 'false' : 'true'));
   }
 
-  /* 마스코트를 탭하면 그 아이가 대장이 되고, 표정·몸짓이 돌아가며 말풍선을 띄운다.
+  /* ---------------- 담당 비서의 뷰별 케어 안내 ---------------- */
+  var careTimer = 0;
+  var careShown = '';
+  function careKeyNow() {
+    if (state.view === 'home') return 'home';
+    if (state.view === 'book') return state.completed ? 'done' : 'book:' + state.step;
+    if (state.view === 'my') return 'my:' + ((bookings && bookings.length) ? '1' : '0');
+    if (state.view === 'info') return 'info';
+    return '';
+  }
+  /* 화면이 실제로 바뀌었을 때만 한 번 — 담당 비서가 상황에 맞춰 조용히 건넨다 */
+  function scheduleCare() {
+    var key = careKeyNow();
+    if (!key || key === careShown) return;
+    clearTimeout(careTimer);
+    var say = function (retry) {
+      if (!window.SOOMascots || !window.SOOMascots.care) return;
+      if (careKeyNow() !== key) return;       // 그 사이 화면이 또 바뀌었으면 건너뛴다
+      if (window.SOOMascots.care(key)) { careShown = key; return; }
+      /* 첫 인사 중이거나 말풍선 자리가 가려졌으면 잠시 뒤 한 번만 더 */
+      if (retry) careTimer = setTimeout(function () { say(false); }, 2600);
+    };
+    careTimer = setTimeout(function () { say(true); }, 1100);
+  }
+
+  /* 마스코트를 탭하면 그 아이가 담당 비서가 되고, 표정·몸짓이 돌아가며 말풍선을 띄운다.
      그 캐릭터의 파스텔 톤이 탭한 자리에서 원형으로 번져 페이지 배경이 바뀐다. */
   function onMascotTap(id, ev) {
     var point = null;
@@ -2244,6 +2270,11 @@
   /* ---------------- Events ---------------- */
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
+    /* 담당 비서 교체 패널 밖을 누르면 패널을 접는다 */
+    if (window.SOOMascots && window.SOOMascots.closePicker) {
+      var inside = e.target.closest && e.target.closest('.assistant');
+      if (!inside) window.SOOMascots.closePicker();
+    }
     if (!el) return;
     if (el.tagName === 'A' && el.getAttribute('href') === '#') e.preventDefault();
     var act = el.dataset.act;
@@ -2278,6 +2309,20 @@
 
     if (act === 'mascot') { onMascotTap(el.dataset.mid, e); return; }
     if (act === 'mascot-action') { onMascotAction(el.dataset.mid); return; }
+    if (act === 'mascot-bubble-close') {
+      if (window.SOOMascots && window.SOOMascots.hideBubble) window.SOOMascots.hideBubble(el.dataset.mid);
+      return;
+    }
+    if (act === 'assistant-switch') {
+      if (window.SOOMascots && window.SOOMascots.togglePicker) window.SOOMascots.togglePicker();
+      return;
+    }
+    if (act === 'assistant-pick') {
+      var pickM = window.SOOMascots && window.SOOMascots.get(el.dataset.mid);
+      if (pickM && pickM.tone) paintTone(pickM.tone, e);
+      if (window.SOOMascots && window.SOOMascots.pick) window.SOOMascots.pick(el.dataset.mid);
+      return;
+    }
     if (act === 'mascot-hide') { if (window.SOOMascots) window.SOOMascots.setHidden(true); return; }
     if (act === 'mascot-show') {
       if (window.SOOMascots) window.SOOMascots.setHidden(false);
