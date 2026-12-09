@@ -1517,8 +1517,9 @@
         '</div></section>';
     }
     html += renderStepper();
-    /* 접수처(config.js)가 비어 있으면 입력 전부터 분명히 알린다 */
-    if (!apiUrl()) {
+    /* 접수처(config.js)가 비어 있으면 입력 전부터 분명히 알린다
+       (제출 후 이미 안내 상자가 뜨면 중복으로 띄우지 않는다) */
+    if (!apiUrl() && !state.submitError) {
       html += '<div class="prep-banner" role="status">' +
         '<b>' + esc(t('prepTitle')) + '</b>' +
         '<span>' + esc(t('prepBody')) + '</span></div>';
