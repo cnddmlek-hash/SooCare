@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    ★ 캐릭터를 바꾸고 싶을 때: 아래 MASCOTS 배열에서 그 캐릭터의
      imgSrc 값에 이미지 경로만 넣으면 끝입니다.
-       imgSrc: 'assets/mascots/pink.png'
+       imgSrc: 'assets/mascots/panda.png'
      imgSrc 가 비어 있으면 내장 기본 SVG 모찌가 그려집니다.
      (권장 크기 128×128 PNG 또는 SVG, 투명 배경)
 
@@ -25,27 +25,6 @@
 
   var MASCOTS = [
     {
-      id: 'pink',
-      imgSrc: '',
-      color: '#f5a3b6',
-      tone: '#ffe3ee',
-      size: 40,
-      start: [0.09, 0.33],
-      speed: 42,
-      rest: [1100, 2300],
-      label: { ko: '핑크 모찌', ja: 'ピンクもち', zh: '粉红麻薯', en: 'Pink mochi' },
-      messages: {
-        ko: ['안녕! 같이 예약해요', '여기 여기, 눌러 봐요', '오늘도 반짝반짝 예뻐요'],
-        ja: ['こんにちは！いっしょに予約', 'ここだよ、押してみて', '今日もぴかぴかだね'],
-        zh: ['你好！一起预订吧', '这里这里，点我', '今天也亮闪闪的'],
-        en: ['Hi! Let’s book together', 'Here, tap me', 'Sparkling again today']
-      },
-      action: {
-        type: 'scroll', target: 'care',
-        cta: { ko: '진료 둘러보기', ja: '診療を見る', zh: '看看诊疗', en: 'Explore care' }
-      }
-    },
-    {
       id: 'cat',
       imgSrc: '',
       color: '#e8b184',
@@ -56,14 +35,35 @@
       rest: [1400, 2800],
       label: { ko: '고양이 모찌', ja: 'ねこもち', zh: '猫咪麻薯', en: 'Cat mochi' },
       messages: {
-        ko: ['냐~ 치과 상담은 여기', '귀 쫑긋! 준비됐어요', '한 번 눌러 봐, 냐~'],
-        ja: ['にゃ〜 歯科はこちら', '耳ピン！準備できたよ', '一回押してみて、にゃ〜'],
-        zh: ['喵～牙科在这里', '耳朵竖起，准备好啦', '点我一下喵～'],
-        en: ['Meow — dental is here', 'Ears up, ready!', 'Give me a tap, meow']
+        ko: ['안녕! 오늘 일정 같이 짜요', '숙박·진료·이동, 한 번에 챙겨 드려요', '먼저 예약부터 시작해 볼까요, 냐~'],
+        ja: ['こんにちは！今日の予定を一緒に組みましょう', '宿泊・診療・移動、まとめて手配します', 'まずは予約から始めましょう、にゃ〜'],
+        zh: ['你好！一起安排这次的行程吧', '住宿、诊疗、出行都交给我', '先从预订开始吧喵～'],
+        en: ['Hi! Let’s plan your stay together', 'Stay, care and transfers in one go', 'Let’s start with a booking, meow']
       },
       action: {
-        type: 'book', care: 'dental',
-        cta: { ko: '치과 예약', ja: '歯科を予約', zh: '牙科预约', en: 'Book dental' }
+        type: 'book',
+        cta: { ko: '예약 시작', ja: '予約をはじめる', zh: '开始预订', en: 'Start booking' }
+      }
+    },
+    {
+      id: 'panda',
+      imgSrc: '',
+      color: '#f3cad3',
+      tone: '#eef7f0',
+      size: 54,
+      start: [0.09, 0.33],
+      speed: 42,
+      rest: [1100, 2300],
+      label: { ko: '팬더 모찌', ja: 'パンダもち', zh: '熊猫麻薯', en: 'Panda mochi' },
+      messages: {
+        ko: ['김해공항 도착 시간 알려 주세요', '통역은 제가 옆에서 할게요', '공항부터 호텔까지 모시고 갈게요'],
+        ja: ['金海空港の到着時間を教えてください', '通訳は私がそばで担当します', '空港からホテルまでお連れします'],
+        zh: ['请告诉我金海机场的到达时间', '翻译交给我来负责', '从机场到酒店都由我陪同'],
+        en: ['Tell me your arrival time at Gimhae', 'I’ll interpret for you in four languages', 'I’ll take you from the airport to the hotel']
+      },
+      action: {
+        type: 'scroll', target: 'route',
+        cta: { ko: '픽업·이동 안내', ja: '送迎・移動のご案内', zh: '接送·交通指南', en: 'Pickup & transfers' }
       }
     },
     {
@@ -71,7 +71,7 @@
       imgSrc: '',
       color: '#f07167',
       tone: '#e6faf3',
-      size: 52,
+      size: 56,
       start: [0.30, 0.55],
       speed: 44,
       rest: [900, 2100],
@@ -88,24 +88,24 @@
       }
     },
     {
-      id: 'drop',
+      id: 'peach',
       imgSrc: '',
-      color: '#8fc9e8',
-      tone: '#e2f1ff',
-      size: 50,
+      color: '#f7b49b',
+      tone: '#ffe7de',
+      size: 52,
       start: [0.80, 0.44],
       speed: 45,
       rest: [1300, 2600],
-      label: { ko: '세럼 모찌', ja: 'セラムもち', zh: '精华麻薯', en: 'Serum mochi' },
+      label: { ko: '복숭아 모찌', ja: 'もももち', zh: '水蜜桃麻薯', en: 'Peach mochi' },
       messages: {
-        ko: ['촉촉, 피부 상담 할까요?', '한 방울이면 충분해요', '오늘 피부, 물광 어때요'],
-        ja: ['しっとり、美容はいかが？', '一滴で十分だよ', '今日は水光肌なんてどう？'],
-        zh: ['水润润，要做皮肤咨询吗？', '一滴就够啦', '今天来个水光肌吧'],
-        en: ['Glow glow — skin care?', 'One drop is enough', 'Water-glow skin today?']
+        ko: ['촉촉한 피부로 돌아가요', '피부 상담, 제가 챙겨 드릴게요', '물광 피부, 한 번 눌러 볼까요'],
+        ja: ['しっとりした肌でお帰りに', '肌のご相談、私が担当します', '水光肌、押してみてね'],
+        zh: ['让皮肤水润地回去', '皮肤咨询由我来安排', '水光肌，点我看看吧'],
+        en: ['Go home with dewy skin', 'Skin care is my part — just ask', 'Water-glow skin, tap me']
       },
       action: {
-        type: 'book', care: 'beauty',
-        cta: { ko: '미용 예약', ja: '美容を予約', zh: '美容预约', en: 'Book beauty' }
+        type: 'book', care: 'skin',
+        cta: { ko: '피부 예약', ja: '肌を予約', zh: '皮肤预约', en: 'Book skin' }
       }
     },
     {
@@ -149,17 +149,17 @@
   /* 뷰별 전담 케어 한마디 — 담당 비서가 지금 화면에 맞춰 건네는 말 */
   var CARE = {
     home: {
-      pink: {
-        ko: '오늘 컨디션부터 챙겨 드릴게요. 궁금한 진료를 눌러 보세요',
-        ja: '今日の体調から一緒に確認しましょう。気になる診療を押してみてね',
-        zh: '先从今天的身体状态看起吧，点一下感兴趣的诊疗',
-        en: 'Let’s start with how you feel today — tap the care you’re curious about'
-      },
       cat: {
-        ko: '치과 일정은 제가 챙길게요. 가볍게 예약부터 시작해요',
-        ja: '歯科の予定は私が管理します。まずは気軽に予約から',
-        zh: '牙科日程交给我，先轻松地预约一下吧',
-        en: 'I’ll keep your dental schedule — start with an easy booking'
+        ko: '오늘 일정부터 같이 짜 볼까요? 숙박·진료·이동 모두 제가 챙길게요',
+        ja: '今日の予定から一緒に組みましょう。宿泊・診療・移動まで私が担当します',
+        zh: '先从今天的行程看起吧，住宿、诊疗、出行都交给我',
+        en: 'Shall we plan the whole stay? Lodging, care and transfers are mine'
+      },
+      panda: {
+        ko: '공항 픽업과 통역은 제가 맡아요. 도착편 시간만 알려 주세요',
+        ja: '空港送迎と通訳は私が担当します。到着便の時間だけ教えてください',
+        zh: '机场接送和翻译由我负责，只要告诉我到达时间',
+        en: 'Airport pickup and interpreting are mine — just tell me your flight time'
       },
       tooth: {
         ko: '치아 상태 먼저 확인해 볼까요? 상담은 3분이면 돼요',
@@ -167,7 +167,7 @@
         zh: '先看看牙齿状态吧，咨询只要3分钟',
         en: 'Shall we check your teeth first? A consult takes 3 minutes'
       },
-      drop: {
+      peach: {
         ko: '피부 컨디션 좋은 날로 시술 일정을 잡아 드릴게요',
         ja: '肌の調子がいい日に施術を合わせますね',
         zh: '帮您把护理排在皮肤状态好的日子',
@@ -254,7 +254,7 @@
      눈 두 개를 CSS(.mo-eye)로 깜빡이던 예전 방식은 표정 전환으로 대신한다. */
   var INK = '#4a423d';
   var PAPER = '#fffdf8';
-  var FILL = { pink: '#fff6f8', cat: '#fffdf8', tooth: '#fffefb', drop: '#eaf6ff', pillow: '#fdfaf1' };
+  var FILL = { cat: '#fffdf8', panda: '#fffdf8', tooth: '#fffefb', peach: '#ffe6d8', pillow: '#fdfaf1' };
   var CHEEK = '#f6c1cb';
   var CRAYON_FILTER = true;   // false 로 두면 필터 없이 선만으로 그린다
   var EXPR = ['idle', 'walk', 'happy', 'sleep', 'wink', 'shy'];
@@ -307,8 +307,8 @@
     return '<ellipse cx="' + fmt(cx + 0.1) + '" cy="' + fmt(cy) + '" rx="' + fmt(rx) + '" ry="' + fmt(ry) +
       '" transform="rotate(' + (hash(key) % 13 - 6) + ' ' + fmt(cx) + ' ' + fmt(cy) + ')" fill="' + CHEEK + '" opacity=".92"/>';
   }
-  function dot(x, y, r) {
-    return '<circle cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="' + fmt(r) + '" fill="' + INK + '"/>';
+  function dot(x, y, r, color) {
+    return '<circle cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="' + fmt(r) + '" fill="' + (color || INK) + '"/>';
   }
 
   /* --- decorations (ink doodles) --- */
@@ -338,41 +338,48 @@
     return stroke(d, key, sw || 1.6, INK, 0.06);
   }
 
-  /* --- face per expression --- */
-  function face(g, expr, key) {
+  /* --- face per expression ---
+     눈 색: 팬더는 까만 눈 패치 위에서도 표정이 또렷하게 보이도록 흰 눈선을 쓴다.
+     (입은 모든 캐릭터가 먹선 그대로) */
+  var EYE_INK = { panda: '#fffdf8' };
+  var EYE_W = { panda: 1.3 };
+
+  function face(g, expr, key, id) {
     var s = '';
     var ex1 = g.eyes[0], ex2 = g.eyes[1], ey = g.ey, mx = g.mx, my = g.my;
     var cs = (expr === 'happy' || expr === 'wink') ? 1.15 : (expr === 'shy' ? 1.32 : 1);
+    var ei = EYE_INK[id] || INK;      // 눈선 색
+    var ew = EYE_W[id] || 1;          // 눈선 굵기 배율
     s += cheek(g.cheeks[0][0], g.cheeks[0][1], g.cw * cs, g.ch * cs, key + 'c1');
     s += cheek(g.cheeks[1][0], g.cheeks[1][1], g.cw * cs, g.ch * cs, key + 'c2');
 
     if (expr === 'walk') {
-      s += stroke('M' + fmt(ex1 - 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex1 - 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex1 - 4.5) + ' ' + fmt(ey + 1.7), key + 'e1', 1.65);
-      s += stroke('M' + fmt(ex2 + 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex2 + 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex2 + 4.5) + ' ' + fmt(ey + 1.7), key + 'e2', 1.65);
+      s += stroke('M' + fmt(ex1 - 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex1 - 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex1 - 4.5) + ' ' + fmt(ey + 1.7), key + 'e1', 1.65 * ew, ei);
+      s += stroke('M' + fmt(ex2 + 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex2 + 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex2 + 4.5) + ' ' + fmt(ey + 1.7), key + 'e2', 1.65 * ew, ei);
       s += stroke('M' + fmt(mx - 3.3) + ' ' + fmt(my - 0.7) + 'q1.65 2.3 3.3 0q1.65 2.3 3.3 0', key + 'm', 1.6);
     } else if (expr === 'happy') {
-      s += stroke('M' + fmt(ex1 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e1', 1.7);
-      s += stroke('M' + fmt(ex2 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e2', 1.7);
+      s += stroke('M' + fmt(ex1 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e1', 1.7 * ew, ei);
+      s += stroke('M' + fmt(ex2 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e2', 1.7 * ew, ei);
       s += stroke('M' + fmt(mx - 3.4) + ' ' + fmt(my - 1.1) + 'q3.4 3.7 6.8 0', key + 'm', 1.65);
     } else if (expr === 'wink') {
       /* 한쪽 눈은 웃으며 감고, 다른 쪽은 초롱초롱 — 윙크 */
-      s += stroke('M' + fmt(ex1 - 2.9) + ' ' + fmt(ey + 1.0) + 'q2.9 -3.6 5.8 0', key + 'e1', 1.75);
-      s += dot(ex2, ey, 1.95);
-      s += stroke('M' + fmt(ex2 - 2.4) + ' ' + fmt(ey - 3.6) + 'q2.4 -2.0 4.8 0', key + 'bw', 1.1);
+      s += stroke('M' + fmt(ex1 - 2.9) + ' ' + fmt(ey + 1.0) + 'q2.9 -3.6 5.8 0', key + 'e1', 1.75 * ew, ei);
+      s += dot(ex2, ey, 1.95 * ew, ei);
+      s += stroke('M' + fmt(ex2 - 2.4) + ' ' + fmt(ey - 3.6) + 'q2.4 -2.0 4.8 0', key + 'bw', 1.1 * ew, ei);
       s += stroke('M' + fmt(mx - 2.9) + ' ' + fmt(my - 0.9) + 'q2.9 3.3 5.8 0', key + 'm', 1.7);
       s += stroke('M' + fmt(mx + 1.4) + ' ' + fmt(my + 1.5) + 'q1.1 1.2 0 2.0', key + 'tg', 1.15);
     } else if (expr === 'shy') {
       /* 부끄 — 눈을 살짝 내리깔고 입은 작은 동그라미 */
-      s += stroke('M' + fmt(ex1 - 2.6) + ' ' + fmt(ey - 0.5) + 'q2.6 3.0 5.2 0', key + 'e1', 1.7);
-      s += stroke('M' + fmt(ex2 - 2.6) + ' ' + fmt(ey - 0.5) + 'q2.6 3.0 5.2 0', key + 'e2', 1.7);
+      s += stroke('M' + fmt(ex1 - 2.6) + ' ' + fmt(ey - 0.5) + 'q2.6 3.0 5.2 0', key + 'e1', 1.7 * ew, ei);
+      s += stroke('M' + fmt(ex2 - 2.6) + ' ' + fmt(ey - 0.5) + 'q2.6 3.0 5.2 0', key + 'e2', 1.7 * ew, ei);
       s += '<ellipse cx="' + fmt(mx) + '" cy="' + fmt(my + 0.8) + '" rx="1.55" ry="1.9" fill="' + INK + '"/>';
     } else if (expr === 'sleep') {
-      s += stroke('M' + fmt(ex1 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e1', 1.65);
-      s += stroke('M' + fmt(ex2 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e2', 1.65);
+      s += stroke('M' + fmt(ex1 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e1', 1.65 * ew, ei);
+      s += stroke('M' + fmt(ex2 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e2', 1.65 * ew, ei);
       s += stroke('M' + fmt(mx - 2.0) + ' ' + fmt(my - 0.4) + 'q1 1.5 2 0q1 1.5 2 0', key + 'm', 1.55);
     } else {
-      s += dot(ex1, ey, 1.55);
-      s += dot(ex2, ey, 1.55);
+      s += dot(ex1, ey, 1.55 * ew, ei);
+      s += dot(ex2, ey, 1.55 * ew, ei);
       s += stroke('M' + fmt(mx - 1.7) + ' ' + fmt(my - 1.5) + 'L' + fmt(mx + 1.7) + ' ' + fmt(my + 1.5), key + 'm1', 1.55);
       s += stroke('M' + fmt(mx + 1.7) + ' ' + fmt(my - 1.5) + 'L' + fmt(mx - 1.7) + ' ' + fmt(my + 1.5), key + 'm2', 1.55);
     }
@@ -381,17 +388,17 @@
 
   /* --- decorations by expression (자리: 캐릭터별) --- */
   var DASH = {
-    pink:  [[3.4, 27.4, -14, 4.2], [2.4, 35.4, -4, 5.0], [4.0, 43.4, 10, 3.6]],
     cat:   [[3.2, 30.0, -12, 4.0], [2.2, 37.4, -2, 4.6], [3.8, 44.4, 10, 3.4]],
-    tooth: [[6.0, 26.0, -10, 3.8], [5.0, 33.0, -2, 4.4], [6.4, 40.0, 8, 3.2]],
-    drop:  [[5.8, 26.0, -12, 3.8], [4.8, 33.0, -2, 4.4], [6.2, 40.0, 8, 3.2]],
+    panda: [[4.4, 28.0, -12, 4.0], [3.4, 35.0, -2, 4.6], [4.8, 42.0, 9, 3.4]],
+    tooth: [[5.6, 26.0, -10, 3.8], [4.6, 33.0, -2, 4.4], [6.0, 40.0, 8, 3.2]],
+    peach: [[5.4, 27.0, -12, 4.0], [4.4, 34.0, -2, 4.6], [5.8, 41.0, 8, 3.4]],
     pillow: [[4.6, 30.0, -12, 4.0], [3.4, 37.2, -2, 4.4], [4.8, 44.2, 10, 3.2]]
   };
   var ZZZ = {
-    pink:  [[45.0, 13.6, 3.2], [50.5, 8.0, 2.4]],
     cat:   [[5.2, 13.4, 3.2], [9.8, 7.8, 2.4]],
-    tooth: [[46.6, 15.0, 3.1], [51.6, 9.4, 2.4]],
-    drop:  [[43.0, 14.0, 3.1], [48.4, 8.4, 2.4]],
+    panda: [[45.8, 12.0, 3.2], [50.8, 6.4, 2.4]],
+    tooth: [[49.4, 10.8, 3.0], [53.4, 5.6, 2.3]],
+    peach: [[45.0, 13.0, 3.1], [50.2, 7.4, 2.4]],
     pillow: [[44.2, 9.2, 3.0], [49.8, 4.4, 2.3]]
   };
 
@@ -406,11 +413,11 @@
       s += heart(52.2, 8.2, 2.8, key + 'h');
       s += sparkle(9.6, 18.6, 1.5, key + 'sp', '#f4c65c');
     } else if (expr === 'sleep') {
-      var z = ZZZ[id] || ZZZ.pink;
+      var z = ZZZ[id] || ZZZ.cat;
       s += zee(z[0][0], z[0][1], z[0][2], key + 'z1');
       s += zee(z[1][0], z[1][1], z[1][2], key + 'z2');
     } else if (expr === 'walk') {
-      var d = DASH[id] || DASH.pink;
+      var d = DASH[id] || DASH.cat;
       s += dash(d[0][0], d[0][1], d[0][3], d[0][2], key + 'd1', 1.5);
       s += dash(d[1][0], d[1][1], d[1][3], d[1][2], key + 'd2', 1.5);
       s += dash(d[2][0], d[2][1], d[2][3], d[2][2], key + 'd3', 1.5);
@@ -432,35 +439,41 @@
 
   /* ================= 캐릭터별 그림 ================= */
   var GEO = {
-    pink:  { eyes: [26.4, 38.8], ey: 35.4, mx: 32.4, my: 40.0, cheeks: [[21.0, 40.6], [44.6, 40.6]], cw: 3.2, ch: 2.1 },
     cat:   { eyes: [26.4, 38.4], ey: 32.8, mx: 32.4, my: 37.0, cheeks: [[20.6, 37.8], [44.2, 37.8]], cw: 3.1, ch: 2.1 },
-    tooth: { eyes: [26.8, 37.4], ey: 22.8, mx: 32.0, my: 27.2, cheeks: [[22.4, 26.6], [41.6, 26.6]], cw: 2.7, ch: 1.8 },
-    drop:  { eyes: [26.6, 37.4], ey: 37.2, mx: 32.0, my: 42.4, cheeks: [[21.8, 42.2], [42.4, 42.2]], cw: 2.6, ch: 1.8 },
+    panda: { eyes: [25.4, 38.6], ey: 35.4, mx: 32.0, my: 44.6, cheeks: [[17.0, 44.0], [47.0, 44.0]], cw: 3.0, ch: 2.0 },
+    tooth: { eyes: [25.3, 38.9], ey: 24.8, mx: 32.0, my: 29.9, cheeks: [[19.7, 29.3], [44.3, 29.3]], cw: 3.0, ch: 1.9 },
+    peach: { eyes: [26.2, 38.0], ey: 36.6, mx: 32.0, my: 41.8, cheeks: [[21.0, 42.0], [43.0, 42.0]], cw: 2.9, ch: 2.0 },
     pillow: { eyes: [26.0, 37.2], ey: 37.3, mx: 32.2, my: 41.8, cheeks: [[20.9, 42.6], [43.6, 42.6]], cw: 2.9, ch: 2.0 }
   };
 
   var BODY = {
-    pink:
-      'M32.4 13.4C44.6 13.2 56.0 21.6 56.8 32.8C57.6 44.2 48.2 52.4 36.2 52.8C24.4 53.2 12.4 46.4 11.4 34.6C10.6 23.4 20.2 13.6 32.4 13.4Z',
     cat:
       'M12.2 21.6C11.0 17.2 11.6 12.6 13.2 9.8C13.8 8.9 14.6 9.0 14.9 9.9C17.2 13.2 21.0 15.0 24.8 15.4C28.2 14.2 31.8 14.0 34.8 14.8C38.4 14.6 42.4 12.8 45.0 9.6C45.4 8.8 46.2 9.0 46.6 9.8C48.2 12.6 49.2 16.8 48.4 21.0C52.2 24.6 55.0 29.4 55.4 34.4C56.0 43.4 46.2 49.8 32.8 50.0C19.6 50.2 8.6 44.4 7.4 36.0C6.8 30.4 8.8 25.4 12.2 21.6Z',
+    panda:
+      'M32.2 12.6C45.0 12.4 55.6 20.6 55.9 32.2C56.2 44.4 46.0 52.8 32.2 53.0C18.4 52.8 8.2 44.4 8.5 32.2C8.8 20.6 19.4 12.4 32.2 12.6Z',
     tooth:
-      'M31.8 13.4C27.4 9.6 21 9.2 17.4 13.6C13.8 18 14.6 24.6 16.6 31.4C17.9 35.6 18.8 41.6 21.6 42.4C24 43.2 24.6 37.4 26.2 34.4C27.2 32.4 28.6 31.2 32 31.2C35.4 31.2 36.8 32.4 37.8 34.4C39.4 37.4 40 43.2 42.4 42.4C45.2 41.6 46.1 35.6 47.4 31.4C49.4 24.6 50.2 18 46.6 13.6C43 9.2 36.6 9.6 32.2 13.4Z',
-    drop:
-      'M32 8.6C32 8.6 47 26.6 47.2 36.4C47.4 45.8 40.4 52.6 32 52.6C23.6 52.6 16.6 45.8 16.8 36.4C17 26.6 32 8.6 32 8.6Z',
+      'M31.7 13.9C26.1 9.5 17.9 9.1 13.3 14.2C8.7 19.3 9.7 26.9 12.3 34.8C14 39.7 15.1 46.7 18.7 47.6C21.8 48.5 22.5 41.8 24.6 38.3C25.9 36 27.6 34.6 32 34.6C36.4 34.6 38.1 36 39.4 38.3C41.5 41.8 42.2 48.5 45.3 47.6C48.9 46.7 50 39.7 51.7 34.8C54.3 26.9 55.3 19.3 50.7 14.2C46.1 9.1 37.9 9.5 32.3 13.9Z',
+    peach:
+      'M32.0 17.4C29.6 13.2 25.6 11.4 22.2 12.8C16.2 15.2 11.6 21.6 11.4 30.2C11.2 40.0 18.4 51.0 27.4 52.6C30.6 53.1 33.4 53.1 36.6 52.6C45.6 51.0 52.8 40.0 52.6 30.2C52.4 21.6 47.8 15.2 41.8 12.8C38.4 11.4 34.4 13.2 32.0 17.4Z',
     pillow:
       'M14.8 12.5C22.0 10.9 26.8 15.2 32.2 15.3C37.6 15.2 42.4 10.9 49.4 12.5C51.7 14.0 52.9 16.4 53.0 18.9L53.2 45.6C53.2 48.4 51.2 50.6 48.4 50.8C44.6 51.9 38.4 52.1 32.2 52.1C26.0 52.0 19.6 51.8 15.8 50.9C13.2 51.0 10.9 48.9 10.9 46.2L10.8 18.6C10.8 16.2 12.2 13.9 14.8 12.5Z'
   };
 
   function extra(id, key, layer) {
     var s = '';
-    if (id === 'pink' && layer === 'behind') {
-      // 새싹
-      s += stroke('M31.9 13.8C31.4 11.2 31.2 9.6 31.7 7.9', key + 'stem', 1.55, '#7aab88');
-      s += '<path d="' + wob('M31.7 8.7C33.9 5.7 37.9 6.0 39.3 8.2C37.3 10.8 33.7 10.9 31.7 8.7Z', hash(key + 'leaf1'), 0.22) +
-        '" fill="#b7dfc3" stroke="#7aab88" stroke-width="1.4" stroke-linejoin="round"/>';
-      s += '<path d="' + wob('M31.5 10.0C29.5 7.2 26.5 7.2 25.1 9.2C26.7 11.4 29.6 11.5 31.5 10.0Z', hash(key + 'leaf2'), 0.22) +
-        '" fill="#c8e8d0" stroke="#7aab88" stroke-width="1.3" stroke-linejoin="round"/>';
+    if (id === 'panda' && layer === 'behind') {
+      // 동글동글한 까만 귀 두 개 (얼굴 뒤에 깔린다)
+      s += '<circle cx="15.6" cy="16.0" r="7.6" fill="' + INK + '" stroke="none"/>';
+      s += '<circle cx="48.8" cy="16.0" r="7.6" fill="' + INK + '" stroke="none"/>';
+      s += '<circle cx="15.6" cy="15.4" r="3.6" fill="#6b625c" stroke="none"/>';
+      s += '<circle cx="48.8" cy="15.4" r="3.6" fill="#6b625c" stroke="none"/>';
+    } else if (id === 'peach' && layer === 'behind') {
+      // 꼭지 + 작은 연두 잎사귀
+      s += stroke('M32.0 17.9C32.4 15.4 32.6 13.6 32.2 11.9', key + 'stem', 1.55, '#8fae62');
+      s += '<path d="' + wob('M32.4 12.6C34.2 8.8 38.6 8.4 40.6 10.6C39.0 13.8 35.0 14.6 32.4 12.6Z', hash(key + 'leaf1'), 0.22) +
+        '" fill="#cbe6a3" stroke="#8fae62" stroke-width="1.4" stroke-linejoin="round"/>';
+      s += '<path d="' + wob('M32.0 13.4C30.4 10.4 27.4 10.0 25.6 11.6C26.9 14.1 29.9 14.7 32.0 13.4Z', hash(key + 'leaf2'), 0.22) +
+        '" fill="#d9ecb6" stroke="#8fae62" stroke-width="1.2" stroke-linejoin="round"/>';
     } else if (id === 'cat' && layer === 'front') {
       // 회색 반점(왼쪽 귀 + 이마) + 크레용 결
       s += fillShape('M14.3 10.6C16.8 13.8 20.6 15.8 24.8 16.8C27.8 17.6 30.4 18.2 32.4 17.8C33.4 20.4 31.8 23.8 28.4 25.4C24.8 27.0 20.4 26.2 17.2 23.6C14.4 21.4 12.6 17.2 12.4 13.6C12.2 11.8 13.0 10.6 14.3 10.6Z', key + 'patch', '#cdc6bf');
@@ -470,10 +483,16 @@
       s += stroke('M21.2 21.0C23.4 22.6 25.8 23.4 27.8 23.6', key + 'h4', 0.9, '#c0b8b1', 0.1);
       s += fillShape('M10.6 36.4C12.4 34.8 14.8 35.4 15.4 37.0C14.4 38.8 11.8 38.6 10.6 36.4Z', key + 'smudge', '#d3ccc5');
     } else if (id === 'tooth' && layer === 'front') {
-      s += sparkle(51.8, 21.6, 2.2, key + 'sp', '#f0d391');
-      s += sparkle(11.6, 21.0, 1.6, key + 'sp2', '#f0d391');
-    } else if (id === 'drop' && layer === 'front') {
-      s += '<path d="' + wob('M24.4 30.6C25.6 28.8 27.0 27.4 28.6 26.6C29.4 26.2 30.0 27.0 29.6 27.8C28.2 29.4 27.0 31.2 26.4 33.2C26.0 34.4 24.2 34.2 24.0 33.0C23.8 32.2 24.0 31.4 24.4 30.6Z', hash(key + 'shine'), 0.18) + '" fill="#ffffff" opacity=".85" stroke="none"/>';
+      s += sparkle(56.0, 22.0, 2.2, key + 'sp', '#f0d391');
+      s += sparkle(8.0, 21.2, 1.6, key + 'sp2', '#f0d391');
+    } else if (id === 'panda' && layer === 'front') {
+      // 꼬리표 눈 패치 두 개 — 표정 눈은 흰 눈선으로 이 위에 그린다
+      s += '<ellipse cx="25.4" cy="35.4" rx="5.6" ry="6.4" transform="rotate(14 25.4 35.4)" fill="' + INK + '" stroke="none"/>';
+      s += '<ellipse cx="38.6" cy="35.4" rx="5.6" ry="6.4" transform="rotate(-14 38.6 35.4)" fill="' + INK + '" stroke="none"/>';
+    } else if (id === 'peach' && layer === 'front') {
+      // 촉촉한 과즙 광택 + 가운데 잔 골
+      s += '<path d="' + wob('M22.4 24.6C24.2 21.8 27.0 20.0 29.8 19.2C30.7 19.0 31.4 20.0 30.8 20.8C28.6 23.2 26.4 26.0 25.2 28.8C24.8 29.9 23.1 29.6 23.0 28.4C22.9 27.1 23.4 25.8 22.4 24.6Z', hash(key + 'shine'), 0.18) + '" fill="#ffffff" opacity=".82" stroke="none"/>';
+      s += stroke('M32.1 19.6C31.5 24.8 31.4 29.6 31.9 33.4', key + 'seam', 1.1, '#f3bda8', 0.12);
     } else if (id === 'pillow' && layer === 'front') {
       // 베갯잇 가장자리를 따라 얇은 스티치 두 줄 (윗변 눌린 곡선 + 아랫변)
       s += stitch('M16.2 16.4C22.6 15.0 27.2 18.8 32.2 18.9C37.2 18.8 41.8 15.0 48.2 16.4', key + 'st1');
@@ -483,18 +502,18 @@
   }
 
   function art(id, expr) {
-    id = BODY[id] ? id : 'pink';
+    id = BODY[id] ? id : 'cat';
     expr = EXPR.indexOf(expr) > -1 ? expr : 'idle';
     var g = GEO[id], key = id + ':' + expr;
     var head = shape(BODY[id], key + 'body', FILL[id], 2.92, 0.46);
     var inner = extra(id, key, 'behind') + head + extra(id, key, 'front') +
-      (id === 'cat' ? outline(BODY[id], key + 'body') : '') + face(g, expr, key) + deco(expr, id, key);
+      (id === 'cat' ? outline(BODY[id], key + 'body') : '') + face(g, expr, key, id) + deco(expr, id, key);
     return wrap(inner, id, expr);
   }
 
-  /* 5마리 × 4표정을 미리 만들어 둔다(전환할 때 문자열만 갈아 끼우면 됨). */
+  /* 5마리 × 6표정을 미리 만들어 둔다(전환할 때 문자열만 갈아 끼우면 됨). */
   var ART = {};
-  ['pink', 'cat', 'tooth', 'drop', 'pillow'].forEach(function (id) {
+  ['cat', 'panda', 'tooth', 'peach', 'pillow'].forEach(function (id) {
     ART[id] = {};
     EXPR.forEach(function (e) { ART[id][e] = art(id, e); });
   });
@@ -513,7 +532,7 @@
 
   /* 이전 버전에서 쓰던 마스코트 id → 지금 id
      (저장된 대장 값이 그대로 남아 있어도 지금 캐릭터로 읽힌다) */
-  var ID_ALIAS = { cloud: 'pillow' };
+  var ID_ALIAS = { cloud: 'pillow', drop: 'peach', pink: 'panda' };
   function canonId(id) { return ID_ALIAS[id] || id; }
 
   var st = {
@@ -1407,7 +1426,7 @@
   /* 뷰에 맞춘 전담 케어 한마디 */
   function careText(key, m) {
     if (!key) return '';
-    if (key === 'home') return pick(CARE.home[m.id] || CARE.home.pink);
+    if (key === 'home') return pick(CARE.home[m.id] || CARE.home.cat);
     if (key === 'info') return pick(CARE.info);
     if (key === 'done') return pick(CARE.done);
     if (key === 'my:1') return pick(CARE.myHave);

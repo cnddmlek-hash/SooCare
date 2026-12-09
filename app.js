@@ -1306,12 +1306,15 @@
   }
 
   /* 말풍선 안의 작은 버튼(예약하기 / 둘러보기)을 눌렀을 때만 이동한다. */
+  /* 마스코트가 가리키는 케어 이름 → 예약 플로우의 케어 id */
+  var CARE_ALIAS = { skin: 'beauty' };
+
   function onMascotAction(id) {
     var m = (window.SOOMascots && window.SOOMascots.get(id)) || null;
     if (!m || !m.action) return;
     if (window.SOOMascots && window.SOOMascots.hideBubble) window.SOOMascots.hideBubble(id);
     if (m.action.type === 'book') {
-      if (m.action.care) state.care = m.action.care;
+      if (m.action.care) state.care = CARE_ALIAS[m.action.care] || m.action.care;
       state.completed = null;
       state.view = 'book';
       state.step = 1;
@@ -1387,7 +1390,7 @@
       '<p class="sec-lead">' + esc(t('homeCareLead')) + '</p></header>' +
       '<div class="care-grid">' +
         careCard('dental', ICON.tooth, t('homeCareDental'), t('homeCareDentalDesc'), '01', 'tooth') +
-        careCard('beauty', ICON.sparkle, t('homeCareBeauty'), t('homeCareBeautyDesc'), '02', 'drop') +
+        careCard('beauty', ICON.sparkle, t('homeCareBeauty'), t('homeCareBeautyDesc'), '02', 'peach') +
         careCard('stay', ICON.leaf, t('homeCareStay'), t('homeCareStayDesc'), '03', 'pillow') +
       '</div>' +
       '<p class="sec-note">' + ICON.info + ' ' + esc(t('homeCareNote')) + '</p>' +
