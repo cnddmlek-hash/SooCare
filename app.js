@@ -1269,7 +1269,7 @@
       '<div class="care-grid">' +
         careCard('dental', ICON.tooth, t('homeCareDental'), t('homeCareDentalDesc'), '01', 'tooth') +
         careCard('beauty', ICON.sparkle, t('homeCareBeauty'), t('homeCareBeautyDesc'), '02', 'drop') +
-        careCard('stay', ICON.leaf, t('homeCareStay'), t('homeCareStayDesc'), '03', 'cloud') +
+        careCard('stay', ICON.leaf, t('homeCareStay'), t('homeCareStayDesc'), '03', 'pillow') +
       '</div>' +
       '<p class="sec-note">' + ICON.info + ' ' + esc(t('homeCareNote')) + '</p>' +
       '</section>';

@@ -104,23 +104,23 @@
       }
     },
     {
-      id: 'cloud',
+      id: 'pillow',
       imgSrc: '',
-      color: '#ddc6a0',
+      color: '#e2d6bd',
       size: 58,
       start: [0.16, 0.79],
       speed: 43,
       rest: [1600, 3200],
-      label: { ko: '구름 모찌', ja: 'くももち', zh: '云朵麻薯', en: 'Cloud mochi' },
+      label: { ko: '베개 모찌', ja: 'まくらもち', zh: '枕头麻薯', en: 'Pillow mochi' },
       messages: {
-        ko: ['둥실둥실, 푹 쉬어요', '조용한 객실 보러 갈까요?'],
-        ja: ['ふわふわ、ゆっくり休んで', '静かな客室を見に行こう'],
-        zh: ['飘呀飘，好好休息', '去看看安静的客房吧'],
-        en: ['Float float, rest well', 'Shall we see the quiet rooms?']
+        ko: ['푹신한 베개, 오늘 밤 여기서', '호텔 예약, 제가 도와드릴게요', '포근한 방 준비해 둘게요'],
+        ja: ['ふかふかの枕で、今夜はここで', 'ホテル予約、お手伝いします', 'あたたかいお部屋をご用意しますね'],
+        zh: ['软软的枕头，今晚就住这儿', '酒店预订我来帮您', '给您留一间暖暖的房间'],
+        en: ['Fluffy pillow — stay tonight', 'I can help you book the hotel', 'Cozy room, waiting for you']
       },
       action: {
-        type: 'scroll', target: 'rooms',
-        cta: { ko: '객실 보기', ja: '客室を見る', zh: '看客房', en: 'See rooms' }
+        type: 'book', care: 'stay',
+        cta: { ko: '호텔 예약', ja: 'ホテル予約', zh: '酒店预订', en: 'Book hotel' }
       }
     }
   ];
@@ -135,7 +135,7 @@
      눈 두 개를 CSS(.mo-eye)로 깜빡이던 예전 방식은 표정 전환으로 대신한다. */
   var INK = '#4a423d';
   var PAPER = '#fffdf8';
-  var FILL = { pink: '#fff6f8', cat: '#fffdf8', tooth: '#fffefb', drop: '#eaf6ff', cloud: '#fffdf6' };
+  var FILL = { pink: '#fff6f8', cat: '#fffdf8', tooth: '#fffefb', drop: '#eaf6ff', pillow: '#fdfaf1' };
   var CHEEK = '#f6c1cb';
   var CRAYON_FILTER = true;   // false 로 두면 필터 없이 선만으로 그린다
   var EXPR = ['idle', 'walk', 'happy', 'sleep'];
@@ -178,6 +178,11 @@
   }
   function fillShape(d, key, fill, amp) {
     return '<path d="' + wob(d, hash(key), amp == null ? 0.45 : amp) + '" fill="' + fill + '" stroke="none"/>';
+  }
+  /* 베갯잇 스티치 — 얇은 점선 한 줄 (크레용 톤이므로 좌표만 살짝 흔든다) */
+  function stitch(d, key, sw, color) {
+    return '<path d="' + wob(d, hash(key), 0.16) + '" fill="none" stroke="' + (color || '#c3b2a0') +
+      '" stroke-width="' + (sw || 1.05) + '" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.1 2.4"/>';
   }
   function cheek(cx, cy, rx, ry, key) {
     return '<ellipse cx="' + fmt(cx + 0.1) + '" cy="' + fmt(cy) + '" rx="' + fmt(rx) + '" ry="' + fmt(ry) +
@@ -249,14 +254,14 @@
     cat:   [[3.2, 30.0, -12, 4.0], [2.2, 37.4, -2, 4.6], [3.8, 44.4, 10, 3.4]],
     tooth: [[6.0, 26.0, -10, 3.8], [5.0, 33.0, -2, 4.4], [6.4, 40.0, 8, 3.2]],
     drop:  [[5.8, 26.0, -12, 3.8], [4.8, 33.0, -2, 4.4], [6.2, 40.0, 8, 3.2]],
-    cloud: [[13.0, 8.0, -20, 3.6], [6.0, 12.4, -8, 4.2], [2.8, 18.4, 0, 3.4]]
+    pillow: [[4.6, 30.0, -12, 4.0], [3.4, 37.2, -2, 4.4], [4.8, 44.2, 10, 3.2]]
   };
   var ZZZ = {
     pink:  [[45.0, 13.6, 3.2], [50.5, 8.0, 2.4]],
     cat:   [[5.2, 13.4, 3.2], [9.8, 7.8, 2.4]],
     tooth: [[46.6, 15.0, 3.1], [51.6, 9.4, 2.4]],
     drop:  [[43.0, 14.0, 3.1], [48.4, 8.4, 2.4]],
-    cloud: [[44.0, 9.6, 3.1], [49.4, 4.2, 2.4]]
+    pillow: [[44.2, 9.2, 3.0], [49.8, 4.4, 2.3]]
   };
 
   function deco(expr, id, key) {
@@ -294,7 +299,7 @@
     cat:   { eyes: [26.4, 38.4], ey: 32.8, mx: 32.4, my: 37.0, cheeks: [[20.6, 37.8], [44.2, 37.8]], cw: 3.1, ch: 2.1 },
     tooth: { eyes: [26.8, 37.4], ey: 22.8, mx: 32.0, my: 27.2, cheeks: [[22.4, 26.6], [41.6, 26.6]], cw: 2.7, ch: 1.8 },
     drop:  { eyes: [26.6, 37.4], ey: 37.2, mx: 32.0, my: 42.4, cheeks: [[21.8, 42.2], [42.4, 42.2]], cw: 2.6, ch: 1.8 },
-    cloud: { eyes: [27.2, 37.2], ey: 36.0, mx: 32.2, my: 40.4, cheeks: [[21.8, 40.6], [42.8, 40.6]], cw: 2.9, ch: 2.0 }
+    pillow: { eyes: [26.0, 37.2], ey: 37.3, mx: 32.2, my: 41.8, cheeks: [[20.9, 42.6], [43.6, 42.6]], cw: 2.9, ch: 2.0 }
   };
 
   var BODY = {
@@ -306,8 +311,8 @@
       'M31.8 13.4C27.4 9.6 21 9.2 17.4 13.6C13.8 18 14.6 24.6 16.6 31.4C17.9 35.6 18.8 41.6 21.6 42.4C24 43.2 24.6 37.4 26.2 34.4C27.2 32.4 28.6 31.2 32 31.2C35.4 31.2 36.8 32.4 37.8 34.4C39.4 37.4 40 43.2 42.4 42.4C45.2 41.6 46.1 35.6 47.4 31.4C49.4 24.6 50.2 18 46.6 13.6C43 9.2 36.6 9.6 32.2 13.4Z',
     drop:
       'M32 8.6C32 8.6 47 26.6 47.2 36.4C47.4 45.8 40.4 52.6 32 52.6C23.6 52.6 16.6 45.8 16.8 36.4C17 26.6 32 8.6 32 8.6Z',
-    cloud:
-      'M17.4 47.6C11.6 47.6 7.4 43.2 7.6 37.8C7.8 32.6 11.6 28.6 16.6 28.2C17.8 21.8 23.2 17.4 29.6 17.4C36.4 17.4 41.8 21.8 43 28C48.2 28.4 52 32.4 52 37.4C52 43.2 47.2 47.6 41.4 47.8C33 48.1 24 48 17.4 47.6Z'
+    pillow:
+      'M14.8 12.5C22.0 10.9 26.8 15.2 32.2 15.3C37.6 15.2 42.4 10.9 49.4 12.5C51.7 14.0 52.9 16.4 53.0 18.9L53.2 45.6C53.2 48.4 51.2 50.6 48.4 50.8C44.6 51.9 38.4 52.1 32.2 52.1C26.0 52.0 19.6 51.8 15.8 50.9C13.2 51.0 10.9 48.9 10.9 46.2L10.8 18.6C10.8 16.2 12.2 13.9 14.8 12.5Z'
   };
 
   function extra(id, key, layer) {
@@ -332,9 +337,10 @@
       s += sparkle(11.6, 21.0, 1.6, key + 'sp2', '#f0d391');
     } else if (id === 'drop' && layer === 'front') {
       s += '<path d="' + wob('M24.4 30.6C25.6 28.8 27.0 27.4 28.6 26.6C29.4 26.2 30.0 27.0 29.6 27.8C28.2 29.4 27.0 31.2 26.4 33.2C26.0 34.4 24.2 34.2 24.0 33.0C23.8 32.2 24.0 31.4 24.4 30.6Z', hash(key + 'shine'), 0.18) + '" fill="#ffffff" opacity=".85" stroke="none"/>';
-    } else if (id === 'cloud' && layer === 'front') {
-      s += sparkle(10.4, 21.4, 1.9, key + 'sp', '#e7cf9f');
-      s += sparkle(55.4, 21.0, 1.5, key + 'sp2', '#e7cf9f');
+    } else if (id === 'pillow' && layer === 'front') {
+      // 베갯잇 가장자리를 따라 얇은 스티치 두 줄 (윗변 눌린 곡선 + 아랫변)
+      s += stitch('M16.2 16.4C22.6 15.0 27.2 18.8 32.2 18.9C37.2 18.8 41.8 15.0 48.2 16.4', key + 'st1');
+      s += stitch('M15.4 47.0C19.6 48.0 25.8 48.4 32.2 48.4C38.6 48.4 44.8 47.8 48.6 46.9', key + 'st2');
     }
     return s;
   }
@@ -351,7 +357,7 @@
 
   /* 5마리 × 4표정을 미리 만들어 둔다(전환할 때 문자열만 갈아 끼우면 됨). */
   var ART = {};
-  ['pink', 'cat', 'tooth', 'drop', 'cloud'].forEach(function (id) {
+  ['pink', 'cat', 'tooth', 'drop', 'pillow'].forEach(function (id) {
     ART[id] = {};
     EXPR.forEach(function (e) { ART[id][e] = art(id, e); });
   });
@@ -367,6 +373,11 @@
   };
   var LS_HIDDEN = 'sc_mascots_hidden';
   var LS_LEADER = 'sc_mascot_leader';
+
+  /* 이전 버전에서 쓰던 마스코트 id → 지금 id
+     (저장된 대장 값이 그대로 남아 있어도 지금 캐릭터로 읽힌다) */
+  var ID_ALIAS = { cloud: 'pillow' };
+  function canonId(id) { return ID_ALIAS[id] || id; }
 
   var st = {
     root: null, lang: 'ko', hidden: false, mounted: false, active: false,
@@ -1064,6 +1075,7 @@
   }
 
   function setLeader(id, silent) {
+    id = canonId(id);
     if (!byId(id)) return;
     if (st.leader === id) { updateCrown(); return; }
     st.leader = id;
@@ -1071,6 +1083,18 @@
     updateCrown();
     reform();
     if (!silent) { try { hideAllBubbles(); } catch (e) {} }
+  }
+
+  /* 저장된 대장 읽기 — 옛 id 는 새 id 로 다시 써 두고,
+     알 수 없는 값은 기본 대장으로 되돌려 저장한다. */
+  function readLeader() {
+    var saved = null;
+    try { saved = localStorage.getItem(LS_LEADER); } catch (e) { return; }
+    if (!saved) return;
+    var next = canonId(saved);
+    if (!byId(next)) { next = 'cat'; if (!byId(next)) return; }
+    st.leader = next;
+    if (next !== saved) { try { localStorage.setItem(LS_LEADER, next); } catch (e) {} }
   }
 
   /* ---------------- 자동 말풍선 ---------------- */
@@ -1107,9 +1131,8 @@
       st.mounted = true;
       try {
         st.hidden = localStorage.getItem(LS_HIDDEN) === '1';
-        var saved = localStorage.getItem(LS_LEADER);
-        if (saved && byId(saved)) st.leader = saved;
       } catch (e) {}
+      readLeader();
       try {
         st.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       } catch (e) { st.reduced = false; }
