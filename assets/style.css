@@ -1365,7 +1365,6 @@ body{ background:#f8efe9; background-color:#f8efe9; }
 .done-check{ background:linear-gradient(160deg,#f0a396,#c5615a); box-shadow:0 16px 30px -16px rgba(180,85,75,.8); }
 .done-no{ border-color:#f7d8cf; background:#fffaf6; }
 body.view-home{ --app-w:100%; }
-@media (min-width: 900px){ body.view-home{ --app-w:1080px; } }
 
 /* ============================================================
    Landing page — soft coral & peach
@@ -1508,8 +1507,9 @@ body.view-home{ --app-w:100%; }
   box-shadow:var(--shadow-sm); transition:transform .16s ease;
 }
 .room-tease:hover{ transform:translateY(-2px); }
-.room-tease svg{ width:100%; height:auto; border-radius:16px; display:block; }
-.room-tease span{ display:block; margin-top:6px; line-height:1.3; }
+.rt-art{ display:block; position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:16px; background:linear-gradient(160deg,#fdf0e7,#f7e2d5); }
+.room-tease svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.room-tease span.rt-name{ display:block; margin-top:6px; line-height:1.3; }
 
 .home-band{
   margin:42px 24px 0; padding:38px 24px; text-align:center;
@@ -1777,10 +1777,13 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
    마스코트 레이어(.mascots) 안에서 움직이지 않고 왼쪽 아래에 선다.
    ============================================================ */
 .assistant{
-  position:absolute; left:10px;
+  position:fixed; left:10px;
   bottom:calc(var(--tabbar-h) + var(--safe-b) + 10px);
-  z-index:9; pointer-events:none;
+  z-index:52; pointer-events:none;
+  transition:transform .26s cubic-bezier(.2,.7,.3,1), opacity .2s ease;
 }
+/* 스크롤 뒤 글자와 겹칠 자리밖에 없을 때 — 잠시 비켜 숨는다(글자를 가리지 않게) */
+.assistant.is-over-text{ opacity:0; pointer-events:none; }
 .ab-chip{
   display:inline-flex; align-items:center; gap:6px;
   padding:6px 9px 6px 8px; border-radius:999px;
@@ -1990,15 +1993,18 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
 }
 
 @media (min-width: 900px){
-  /* ---------- 앱 폭: 좌우 여백만 남기고 화면을 채운다 ---------- */
-  :root{ --app-w: min(94vw, 1280px); --tabbar-h:70px; }
-  body.view-home{ --app-w: min(94vw, 1280px); }
+  /* ---------- 앱 폭: 좌우 최소 여백만 남기고 모니터를 꽉 채운다 ----------
+     1280px 상한을 없앴다. 좌우 여백은 clamp(20px, 3vw, 56px) —
+     1920px 에서는 56px 씩, 1600px 에서는 48px 씩만 남는다.
+     %로 계산해 스크롤바가 있는 실제 브라우저에서도 가로 스크롤이 생기지 않게 한다. */
+  :root{ --app-w: calc(100% - 2 * clamp(20px, 3vw, 56px)); --tabbar-h:70px; --pad-x: clamp(18px, 1.9vw, 40px); }
+  body.view-home{ --app-w: calc(100% - 2 * clamp(20px, 3vw, 56px)); }
   .app{ border-radius:34px; }
   .topbar{ border-radius:34px 34px 0 0; }
   .tabbar{ border-radius:0 0 34px 34px; }
 
   /* ---------- 상단바 ---------- */
-  .topbar{ height:64px; padding:0 28px 0 24px; gap:14px; }
+  .topbar{ height:64px; padding:0 calc(var(--pad-x) + 6px) 0 var(--pad-x); gap:14px; }
   .brand{ gap:11px; }
   .brand-name{ font-size:19px; max-width:none; }
   .brand-eyebrow{ font-size:10.5px; letter-spacing:.16em; }
@@ -2011,7 +2017,7 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   .tab.is-on{ color:var(--brand-deep); }
 
   /* ---------- 하단 액션바 ---------- */
-  .actions{ padding:14px 22px 16px; }
+  .actions{ padding:14px var(--pad-x) 16px; }
   .btn{ font-size:16.5px; min-height:58px; }
   .btn-sm{ font-size:14px; min-height:46px; }
   .btn-sub{ font-size:13.5px; }
@@ -2030,7 +2036,7 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   /* ---------- 콘텐츠 여백: 카드가 앱 폭을 그대로 쓴다 ---------- */
   body.view-book #main,
   body.view-my #main,
-  body.view-info #main{ padding:0 22px 12px; }
+  body.view-info #main{ padding:0 var(--pad-x) 12px; }
   body.view-book .hero,
   body.view-book .clinic-card,
   body.view-book .prep-banner,
@@ -2246,6 +2252,148 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   body.view-book .step[data-step="2"] .care-title{ font-size:15px; }
 }
 
+/* ============================================================
+   와이드 모니터(1440px+) — 1280px 상한을 넘어선 폭에 맞춘 균형
+   ------------------------------------------------------------
+   · 홈: 히어로·섹션·카드가 넓어진 만큼 글자와 여백을 키우고,
+     경로(.route-line)는 항목이 늘어나 오른쪽 빈 공간이 남지 않게 한다.
+   · 예약: 객실 카드 3열, 확인 화면·입력 폼은 2단 유지.
+   · 긴 문장은 max-width(ch)로 줄 길이를 묶어 읽기 좋게.
+   ============================================================ */
+@media (min-width: 900px){
+  /* 담당 비서 칩 — 본문 위에 뜨지 않고 탭바 왼쪽 끝에 붙는다(글자·카드 가림 없음).
+     탭바는 왼쪽에 칩 폭만큼 자리를 비우고 네 탭이 나머지를 나눠 쓴다. */
+  .tabbar{ padding-left:0; }
+  body:has(.assistant) .tabbar{ padding-left:156px; }
+  @supports not selector(:has(*)){ .tabbar{ padding-left:156px; } }
+  .assistant{
+    left:max(18px, calc(50% - (var(--app-w) / 2) + 18px));
+    bottom:calc(24px + (var(--tabbar-h) - 36px) / 2);
+    z-index:52;
+  }
+  .ab-chip{ padding:5px 11px 5px 10px; gap:6px; background:#fffdfb; }
+  .ab-crown{ width:14px; height:12px; flex:0 0 14px; }
+  .ab-label{ font-size:9.5px; line-height:1.1; }
+  .ab-name{ font-size:12.5px; line-height:1.1; }
+  .ab-change{ font-size:10.5px; padding-left:7px; margin-left:1px; }
+
+  /* 홈 경로: 항목이 폭을 나눠 채운다(오른쪽 여백 남김 없음) */
+  .route-line{ justify-content:space-between; }
+  .route-line li:not(.rl-mid):not(.rl-pair){ flex:1 1 168px; min-width:0; }
+  .route-line .rl-mid{ flex:0 0 auto; }
+  .route-line .rl-pair{ flex:2 1 300px; min-width:0; }
+  .route-line .rl-branch{ flex:1 1 0; min-width:0; }
+  /* 안내 문단이 한 줄에 너무 길게 늘어지지 않게 */
+  .note span, .submit-note span{ max-width:104ch; display:block; }
+}
+
+@media (min-width: 1440px){
+  /* ---------- 홈 히어로 ---------- */
+  .home-hero{
+    padding:44px var(--pad-x) 16px;
+    gap:clamp(32px, 3.4vw, 76px);
+    grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  }
+  .hh-title{ font-size:clamp(42px, 2.9vw, 60px); line-height:1.28; }
+  .hh-lead{ font-size:17px; line-height:1.95; max-width:50ch; margin-top:20px; }
+  .hh-eyebrow{ font-size:11.5px; padding:7px 14px; }
+  .hh-chips{ gap:9px; margin-top:22px; }
+  .hh-chips .chip{ font-size:13px; padding:9px 15px; }
+  .hh-cta{ gap:12px; margin-top:28px; }
+  .btn-hero, .btn-hero2{ min-height:62px; font-size:17px; }
+  .hh-note{ font-size:14px; }
+  .hh-art{ height:clamp(360px, 24vw, 468px); }
+
+  /* ---------- 홈 섹션 ---------- */
+  .home-sec{ padding:54px var(--pad-x) 6px; }
+  .sec-head{ max-width:800px; }
+  .sec-title{ font-size:clamp(26px, 2.1vw, 36px); }
+  .sec-lead{ font-size:15.5px; line-height:1.9; max-width:68ch; }
+  .sec-note{ font-size:13.5px; margin-top:16px; }
+
+  /* 케어 카드 3열 — 카드 안 여백·글자도 같이 키운다 */
+  .care-grid{ gap:20px; margin-top:26px; }
+  .care-card{ padding:26px 26px 20px; border-radius:30px; gap:10px; }
+  .cc-icon{ width:64px; height:64px; border-radius:22px; }
+  .cc-kicker{ font-size:13px; }
+  .cc-title{ font-size:20px; }
+  .cc-desc{ font-size:15.5px; line-height:1.8; max-width:50ch; }
+  .cc-btn{ font-size:15px; }
+
+  /* 경로 카드 */
+  .route-line{ padding:22px 20px; gap:14px; }
+  .route-line b{ font-size:15px; }
+  .route-line small{ font-size:12px; }
+  .rl-branch b{ font-size:14px; }
+  .rl-time{ font-size:13.5px; }
+  .rl-ico{ width:36px; height:36px; }
+
+  /* 객실 미리보기 — 정사각 아트가 너무 커지지 않게 16:10으로 잘라 담는다 */
+  .room-tease-row{ gap:18px; margin-top:26px; }
+  .room-tease{ font-size:14px; padding:8px 8px 12px; border-radius:24px; }
+  .room-tease span.rt-name{ font-size:14.5px; margin-top:9px; }
+  .rt-art{ max-height:300px; }
+
+  /* 하단 밴드·푸터 */
+  .home-band{ margin:60px var(--pad-x) 0; padding:62px 40px; border-radius:38px; }
+  .home-band h2{ font-size:clamp(28px, 2.2vw, 38px); }
+  .home-band p{ font-size:16px; max-width:64ch; margin-left:auto; margin-right:auto; }
+  .home-foot{ padding:52px var(--pad-x) 150px; }
+  .hf-brand{ font-size:18px; }
+  .hf-note{ font-size:14.5px; max-width:660px; }
+  .hf-links{ gap:12px 26px; margin-top:20px; }
+  .hf-links button, .hf-links a{ font-size:15px; }
+
+  /* ---------- 예약: 히어로·스텝퍼 ---------- */
+  body.view-book .hero{ padding:40px var(--pad-x) 34px; }
+  body.view-book .hero-title{ font-size:clamp(40px, 2.6vw, 52px); }
+  body.view-book .hero-lead{ font-size:16.5px; max-width:78ch; }
+  .stepper{ max-width:1080px; }
+
+  /* ---------- 예약 3단계: 객실 3열 ---------- */
+  body.view-book .step[data-step="3"] .rooms{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .room{ padding:16px; gap:14px; }
+  .room-media{ width:96px; height:96px; }
+
+  /* ---------- 예약 4단계: 옵션 3열(이동·클리닉·조식) ---------- */
+  body.view-book .step[data-step="4"] > .card{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
+    column-gap:32px;
+  }
+  body.view-book .step[data-step="4"] .opt-breakfast{ grid-column:3; margin-top:0; }
+
+  /* ---------- 하단 액션바: 바는 전체 폭, 버튼은 읽기 좋은 폭으로 가운데 ---------- */
+  .actions{ justify-content:center; gap:14px; }
+  .actions .btn{ flex:0 1 520px; }
+  .actions .btn-back{ flex:0 0 64px; }
+
+  /* ---------- 내 예약 / 호텔정보 ---------- */
+  .page-title{ font-size:32px; }
+  .page-lead{ font-size:16px; }
+  .bk{ padding:24px 26px; }
+  .bk-title{ font-size:19px; }
+  .bk-row{ font-size:14.5px; }
+  body.view-info .info-hero{ padding:38px var(--pad-x); }
+  .info-hero h2{ font-size:34px; }
+  .info-hero p{ font-size:15.5px; max-width:72ch; }
+  .info-item{ padding:20px 18px; }
+  .info-item .v{ font-size:17.5px; }
+  .access-list li{ font-size:15.5px; }
+  body.view-info .card{ padding:28px var(--pad-x); }
+}
+
+@media (min-width: 1760px){
+  /* 객실 4열 — 1920 모니터에서 카드가 넓게 늘어지지 않게 */
+  body.view-book .step[data-step="3"] .rooms{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .room-media{ width:84px; height:84px; }
+  /* 내 예약 3열 */
+  body.view-my #main{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  /* 호텔정보 정보 칸 5열 */
+  body.view-info .info-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  /* 예약 확인: 좌우 두 단의 간격을 조금 더 */
+  body.view-book .step[data-step="6"] .sum-grid{ column-gap:56px; }
+}
+
 /* 한글 카드 제목·설명은 단어 중간에서 끊기지 않게 (넓은 화면 4열 카드 포함) */
 .care-title, .care-area, .care-desc,
 .cc-title, .cc-desc,
@@ -2254,3 +2402,214 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
 .room-name, .bk-title, .bk-sub,
 .tag, .st-label, .page-title, .done-title,
 .h2, .h3{ word-break:keep-all; }
+
+/* ============================================================
+   중국어·일본어 — 한자 획이 뭉개지지 않게 굵기 완화
+   ------------------------------------------------------------
+   한국어용 둥근 고딕(M PLUS Rounded 1c)+굵은 weight 조합은
+   한자(漢字)가 많은 中文·日本語 화면에서 획이 붙어 보인다.
+   → 굵은 글씨(700~900)를 한 단계씩 낮춘다:
+      제목·카드 제목 800 → 600, 라벨·버튼 700 → 500.
+   본문 400 계열과 숫자(가격, 시간)는 그대로 둔다.
+   style.css 마지막에 두어 모든 규칙을 덮는다.
+   ============================================================ */
+
+html[lang="zh"] body,
+html[lang="ja"] body{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+/* 中文 */
+  html[lang="zh"] .brand-eyebrow{ font-weight:600; }
+  html[lang="zh"] .brand-name{ font-weight:600; }
+  html[lang="zh"] .lang-toggle button{ font-weight:500; }
+  html[lang="zh"] .tab{ font-weight:500; }
+  html[lang="zh"] .hero-eyebrow{ font-weight:600; }
+  html[lang="zh"] .hero-title{ font-weight:600; }
+  html[lang="zh"] .chip{ font-weight:500; }
+  html[lang="zh"] .st-num{ font-weight:600; }
+  html[lang="zh"] .st-label{ font-weight:500; }
+  html[lang="zh"] .h2{ font-weight:600; }
+  html[lang="zh"] .h2 .num{ font-weight:600; }
+  html[lang="zh"] .h3{ font-weight:600; }
+  html[lang="zh"] .field-label{ font-weight:500; }
+  html[lang="zh"] .req{ font-weight:600; }
+  html[lang="zh"] .opt{ font-weight:500; }
+  html[lang="zh"] .err{ font-weight:500; }
+  html[lang="zh"] .counter-label{ font-weight:600; }
+  html[lang="zh"] .counter-val{ font-weight:600; }
+  html[lang="zh"] .care-title{ font-weight:600; }
+  html[lang="zh"] .care-area{ font-weight:500; }
+  html[lang="zh"] .tag{ font-weight:500; }
+  html[lang="zh"] .flow-title{ font-weight:600; }
+  html[lang="zh"] .flow-node{ font-weight:600; }
+  html[lang="zh"] .flow-time{ font-weight:600; }
+  html[lang="zh"] .filter{ font-weight:500; }
+  html[lang="zh"] .room-name{ font-weight:600; }
+  html[lang="zh"] .room-badge{ font-weight:600; }
+  html[lang="zh"] .room-rate{ font-weight:600; }
+  html[lang="zh"] .room-off-note{ font-weight:600; }
+  html[lang="zh"] .opt-title{ font-weight:600; }
+  html[lang="zh"] .opt-price{ font-weight:600; }
+  html[lang="zh"] .seg-btn{ font-weight:500; }
+  html[lang="zh"] .check-price{ font-weight:600; }
+  html[lang="zh"] .msg-chip{ font-weight:500; }
+  html[lang="zh"] .check-title{ font-weight:600; }
+  html[lang="zh"] .sum-value{ font-weight:500; }
+  html[lang="zh"] .sum-row.total .sum-label{ font-weight:600; }
+  html[lang="zh"] .sum-row.total .sum-value{ font-weight:600; }
+  html[lang="zh"] .sum-edit{ font-weight:600; }
+  html[lang="zh"] .sum-section-title{ font-weight:600; }
+  html[lang="zh"] .price-line b{ font-weight:500; }
+  html[lang="zh"] .btn{ font-weight:600; }
+  html[lang="zh"] .btn-sub{ font-weight:500; }
+  html[lang="zh"] .done-title{ font-weight:600; }
+  html[lang="zh"] .done-no span{ font-weight:600; }
+  html[lang="zh"] .page-eyebrow{ font-weight:600; }
+  html[lang="zh"] .page-title{ font-weight:600; }
+  html[lang="zh"] .bk-no{ font-weight:600; }
+  html[lang="zh"] .status{ font-weight:600; }
+  html[lang="zh"] .bk-title{ font-weight:600; }
+  html[lang="zh"] .bk-row b{ font-weight:500; }
+  html[lang="zh"] .empty-title{ font-weight:600; }
+  html[lang="zh"] .info-hero .h-tag{ font-weight:600; }
+  html[lang="zh"] .info-hero .stars{ font-weight:500; }
+  html[lang="zh"] .info-item .k{ font-weight:600; }
+  html[lang="zh"] .info-item .v{ font-weight:600; }
+  html[lang="zh"] .access-time{ font-weight:600; }
+  html[lang="zh"] .pill{ font-weight:500; }
+  html[lang="zh"] .contact-link{ font-weight:500; }
+  html[lang="zh"] .footer button{ font-weight:500; }
+  html[lang="zh"] .admin-bar h2{ font-weight:600; }
+  html[lang="zh"] .admin-bar .badge{ font-weight:600; }
+  html[lang="zh"] .admin-bar .mode{ font-weight:600; }
+  html[lang="zh"] .admin-bar button{ font-weight:500; }
+  html[lang="zh"] .admin-stat b{ font-weight:600; }
+  html[lang="zh"] .admin-stat span{ font-weight:500; }
+  html[lang="zh"] .admin-card .no{ font-weight:600; }
+  html[lang="zh"] .admin-card .who{ font-weight:600; }
+  html[lang="zh"] .admin-card .money{ font-weight:600; }
+  html[lang="zh"] .admin-card summary{ font-weight:500; }
+  html[lang="zh"] .toast{ font-weight:500; }
+  html[lang="zh"] .hh-eyebrow{ font-weight:600; }
+  html[lang="zh"] .hh-chips .chip{ font-weight:500; }
+  html[lang="zh"] .sec-eyebrow{ font-weight:600; }
+  html[lang="zh"] .cc-kicker{ font-weight:600; }
+  html[lang="zh"] .cc-title{ font-weight:600; }
+  html[lang="zh"] .cc-btn{ font-weight:600; }
+  html[lang="zh"] .route-line b{ font-weight:600; }
+  html[lang="zh"] .rl-time{ font-weight:600; }
+  html[lang="zh"] .room-tease{ font-weight:500; }
+  html[lang="zh"] .hf-brand{ font-weight:600; }
+  html[lang="zh"] .hf-links button, html[lang="zh"] .hf-links a{ font-weight:500; }
+  html[lang="zh"] .mascot-bubble{ font-weight:500; }
+  html[lang="zh"] .mb-a{ font-weight:600; }
+  html[lang="zh"] .mascot-hide, html[lang="zh"] .mascot-show{ font-weight:500; }
+  html[lang="zh"] .ab-label{ font-weight:600; }
+  html[lang="zh"] .ab-name{ font-weight:600; }
+  html[lang="zh"] .ab-change{ font-weight:600; }
+  html[lang="zh"] .ab-title{ font-weight:600; }
+  html[lang="zh"] .ab-item-name{ font-weight:600; }
+  html[lang="zh"] .ab-tick{ font-weight:600; }
+  html[lang="zh"] .mb-x{ font-weight:600; }
+  html[lang="zh"] .clinic-name{ font-weight:600; }
+  html[lang="zh"] .prep-banner b{ font-weight:600; }
+  html[lang="zh"] .submit-note b{ font-weight:600; }
+/* 日本語 */
+  html[lang="ja"] .brand-eyebrow{ font-weight:600; }
+  html[lang="ja"] .brand-name{ font-weight:600; }
+  html[lang="ja"] .lang-toggle button{ font-weight:500; }
+  html[lang="ja"] .tab{ font-weight:500; }
+  html[lang="ja"] .hero-eyebrow{ font-weight:600; }
+  html[lang="ja"] .hero-title{ font-weight:600; }
+  html[lang="ja"] .chip{ font-weight:500; }
+  html[lang="ja"] .st-num{ font-weight:600; }
+  html[lang="ja"] .st-label{ font-weight:500; }
+  html[lang="ja"] .h2{ font-weight:600; }
+  html[lang="ja"] .h2 .num{ font-weight:600; }
+  html[lang="ja"] .h3{ font-weight:600; }
+  html[lang="ja"] .field-label{ font-weight:500; }
+  html[lang="ja"] .req{ font-weight:600; }
+  html[lang="ja"] .opt{ font-weight:500; }
+  html[lang="ja"] .err{ font-weight:500; }
+  html[lang="ja"] .counter-label{ font-weight:600; }
+  html[lang="ja"] .counter-val{ font-weight:600; }
+  html[lang="ja"] .care-title{ font-weight:600; }
+  html[lang="ja"] .care-area{ font-weight:500; }
+  html[lang="ja"] .tag{ font-weight:500; }
+  html[lang="ja"] .flow-title{ font-weight:600; }
+  html[lang="ja"] .flow-node{ font-weight:600; }
+  html[lang="ja"] .flow-time{ font-weight:600; }
+  html[lang="ja"] .filter{ font-weight:500; }
+  html[lang="ja"] .room-name{ font-weight:600; }
+  html[lang="ja"] .room-badge{ font-weight:600; }
+  html[lang="ja"] .room-rate{ font-weight:600; }
+  html[lang="ja"] .room-off-note{ font-weight:600; }
+  html[lang="ja"] .opt-title{ font-weight:600; }
+  html[lang="ja"] .opt-price{ font-weight:600; }
+  html[lang="ja"] .seg-btn{ font-weight:500; }
+  html[lang="ja"] .check-price{ font-weight:600; }
+  html[lang="ja"] .msg-chip{ font-weight:500; }
+  html[lang="ja"] .check-title{ font-weight:600; }
+  html[lang="ja"] .sum-value{ font-weight:500; }
+  html[lang="ja"] .sum-row.total .sum-label{ font-weight:600; }
+  html[lang="ja"] .sum-row.total .sum-value{ font-weight:600; }
+  html[lang="ja"] .sum-edit{ font-weight:600; }
+  html[lang="ja"] .sum-section-title{ font-weight:600; }
+  html[lang="ja"] .price-line b{ font-weight:500; }
+  html[lang="ja"] .btn{ font-weight:600; }
+  html[lang="ja"] .btn-sub{ font-weight:500; }
+  html[lang="ja"] .done-title{ font-weight:600; }
+  html[lang="ja"] .done-no span{ font-weight:600; }
+  html[lang="ja"] .page-eyebrow{ font-weight:600; }
+  html[lang="ja"] .page-title{ font-weight:600; }
+  html[lang="ja"] .bk-no{ font-weight:600; }
+  html[lang="ja"] .status{ font-weight:600; }
+  html[lang="ja"] .bk-title{ font-weight:600; }
+  html[lang="ja"] .bk-row b{ font-weight:500; }
+  html[lang="ja"] .empty-title{ font-weight:600; }
+  html[lang="ja"] .info-hero .h-tag{ font-weight:600; }
+  html[lang="ja"] .info-hero .stars{ font-weight:500; }
+  html[lang="ja"] .info-item .k{ font-weight:600; }
+  html[lang="ja"] .info-item .v{ font-weight:600; }
+  html[lang="ja"] .access-time{ font-weight:600; }
+  html[lang="ja"] .pill{ font-weight:500; }
+  html[lang="ja"] .contact-link{ font-weight:500; }
+  html[lang="ja"] .footer button{ font-weight:500; }
+  html[lang="ja"] .admin-bar h2{ font-weight:600; }
+  html[lang="ja"] .admin-bar .badge{ font-weight:600; }
+  html[lang="ja"] .admin-bar .mode{ font-weight:600; }
+  html[lang="ja"] .admin-bar button{ font-weight:500; }
+  html[lang="ja"] .admin-stat b{ font-weight:600; }
+  html[lang="ja"] .admin-stat span{ font-weight:500; }
+  html[lang="ja"] .admin-card .no{ font-weight:600; }
+  html[lang="ja"] .admin-card .who{ font-weight:600; }
+  html[lang="ja"] .admin-card .money{ font-weight:600; }
+  html[lang="ja"] .admin-card summary{ font-weight:500; }
+  html[lang="ja"] .toast{ font-weight:500; }
+  html[lang="ja"] .hh-eyebrow{ font-weight:600; }
+  html[lang="ja"] .hh-chips .chip{ font-weight:500; }
+  html[lang="ja"] .sec-eyebrow{ font-weight:600; }
+  html[lang="ja"] .cc-kicker{ font-weight:600; }
+  html[lang="ja"] .cc-title{ font-weight:600; }
+  html[lang="ja"] .cc-btn{ font-weight:600; }
+  html[lang="ja"] .route-line b{ font-weight:600; }
+  html[lang="ja"] .rl-time{ font-weight:600; }
+  html[lang="ja"] .room-tease{ font-weight:500; }
+  html[lang="ja"] .hf-brand{ font-weight:600; }
+  html[lang="ja"] .hf-links button, html[lang="ja"] .hf-links a{ font-weight:500; }
+  html[lang="ja"] .mascot-bubble{ font-weight:500; }
+  html[lang="ja"] .mb-a{ font-weight:600; }
+  html[lang="ja"] .mascot-hide, html[lang="ja"] .mascot-show{ font-weight:500; }
+  html[lang="ja"] .ab-label{ font-weight:600; }
+  html[lang="ja"] .ab-name{ font-weight:600; }
+  html[lang="ja"] .ab-change{ font-weight:600; }
+  html[lang="ja"] .ab-title{ font-weight:600; }
+  html[lang="ja"] .ab-item-name{ font-weight:600; }
+  html[lang="ja"] .ab-tick{ font-weight:600; }
+  html[lang="ja"] .mb-x{ font-weight:600; }
+  html[lang="ja"] .clinic-name{ font-weight:600; }
+  html[lang="ja"] .prep-banner b{ font-weight:600; }
+  html[lang="ja"] .submit-note b{ font-weight:600; }

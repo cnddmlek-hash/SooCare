@@ -1152,7 +1152,7 @@
   function roomArt(r) {
     var tc = r.tc || ['#fbe7da', '#f2cdb8'];
     var id = 'g_' + r.id;
-    return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(pickLang(r).name) + '">' +
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(pickLang(r).name) + '">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + tc[0] + '"/><stop offset="1" stop-color="' + tc[1] + '"/></linearGradient></defs>' +
       '<rect width="100" height="100" fill="url(#' + id + ')"/>' +
@@ -1461,8 +1461,9 @@
     var teaser = ['business-twin', 'deluxe-double', 'suite-family'].map(function (id) {
       var r = ROOMS.filter(function (x) { return x.id === id; })[0];
       if (!r) return '';
-      return '<button type="button" class="room-tease" data-act="startbook">' + roomArt(r) +
-        '<span>' + esc(pickLang(r).name) + '</span></button>';
+      return '<button type="button" class="room-tease" data-act="startbook">' +
+        '<span class="rt-art">' + roomArt(r) + '</span>' +
+        '<span class="rt-name">' + esc(pickLang(r).name) + '</span></button>';
     }).join('');
 
     html += '<section class="home-sec" id="rooms">' +

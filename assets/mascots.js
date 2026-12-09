@@ -864,6 +864,8 @@
       st.root.appendChild(hide);
       buildAssistant();          // 현재 담당 비서 칩 + 교체 패널
     } else {
+      /* 예약·확인 화면(solo)에서는 칩을 그리지 않는다 — body 에 붙은 이전 칩도 같이 걷어낸다 */
+      if (st.assistNode && st.assistNode.parentNode) st.assistNode.parentNode.removeChild(st.assistNode);
       st.assistNode = null; st.chipNode = null; st.panelNode = null;
     }
 
@@ -912,10 +914,11 @@
 
     wrap.appendChild(chip);
     wrap.appendChild(panel);
-    st.root.appendChild(wrap);
+    document.body.appendChild(wrap);   /* 탭바(50)보다 위에 서도록 body 에 붙인다 */
     st.assistNode = wrap;
     st.chipNode = chip;
     st.panelNode = panel;
+    schedulePlace();
   }
 
   /* 담당 비서가 바뀌면 칩과 패널의 이름·체크를 다시 그린다. */
@@ -924,11 +927,118 @@
     buildAssistant();
   }
 
+  /* ---------- 담당 비서 칩이 본문 글자를 덮지 않게 ----------
+     칩은 화면 왼쪽 아래에 떠 있으므로, 스크롤이 멈출 때마다
+     같은 세로 띠(x 범위) 안의 글자 사각형과 겹치는지 보고
+     겹치면 위로 비켜 선다. 옮길 자리가 없으면 살짝 투명해진다. */
+  var CHIP_TXT_SEL = 'h1,h2,h3,h4,p,li,label,button,b,strong,small,em,td,th,dt,dd,' +
+    '.tag,.chip,.sum-row,.bk-row,.info-item,.room-tease,.cc-title,.care-title,.flow-node,.rl-time,' +
+    /* 글자는 아니지만 가리면 어색한 그림·아이콘 */
+    '.cc-icon,.care-icon,.room-media,.rt-art,.hh-art';
+  var chipHideClass = 'is-over-text';
+  var CHIP_VISUAL = /(cc-icon|care-icon|room-media|rt-art|hh-art)/;
+
+  function collectTextRects(chipRect) {
+    var out = [];
+    try {
+      var list = document.querySelectorAll(CHIP_TXT_SEL);
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        if (st.root && st.root.contains(el)) continue;   /* 마스코트·칩 자신 */
+        var b = el.getBoundingClientRect();
+        if (b.width < 2 || b.height < 2) continue;
+        if (b.bottom <= 0 || b.top >= window.innerHeight) continue;
+        if (b.right <= chipRect.left - 6 || b.left >= chipRect.right + 6) continue;
+        var own = false;
+        for (var k = 0; k < el.childNodes.length; k++) {
+          var nd = el.childNodes[k];
+          if (nd.nodeType === 3 && nd.textContent.trim()) { own = true; break; }
+        }
+        if (!own && el.tagName !== 'LI' && !CHIP_VISUAL.test(el.getAttribute('class') || '')) continue;
+        out.push(b);
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function placeAssistant() {
+    var node = st.assistNode, chip = st.chipNode;
+    if (!node || !chip || st.hidden) return;
+    /* 넓은 화면(900px+)은 탭바에 붙어 있어 본문을 가리지 않는다 */
+    if (window.innerWidth >= 900) { node.style.transform = ''; node.classList.remove(chipHideClass); return; }
+    if (st.picker) { node.style.transform = ''; node.classList.remove(chipHideClass); return; }
+
+    /* 칩의 기준 자리 — 지금 적용된 transform 만큼 되돌려 계산한다
+       (전환(.26s) 중에 쪼정해도 현재 값 기준이라 어긋나지 않는다) */
+    var r0 = chip.getBoundingClientRect();
+    var ty0 = 0;
+    try {
+      var mtx = getComputedStyle(node).transform;
+      if (mtx && mtx !== 'none') {
+        var nums = mtx.match(/matrix\(([^)]+)\)/);
+        if (nums) { var arr = nums[1].split(','); ty0 = parseFloat(arr[5]) || 0; }
+      }
+    } catch (e) {}
+    var base = {
+      left: r0.left, top: r0.top - ty0,
+      width: chip.offsetWidth, height: chip.offsetHeight
+    };
+    base.right = base.left + base.width;
+    base.bottom = base.top + base.height;
+    if (!base.height) return;
+    var chipRect = { left: base.left, right: base.right, top: base.top, bottom: base.bottom };
+    var rects = collectTextRects(chipRect);
+
+    var top = null, tabTop = null;
+    try {
+      var tb = document.querySelector('.topbar');
+      if (tb) { var tr = tb.getBoundingClientRect(); if (tr.bottom > 0) top = tr.bottom; }
+      var tbb = document.querySelector('.tabbar');
+      if (tbb) tabTop = tbb.getBoundingClientRect().top;
+    } catch (e) {}
+    var laneTop = (top === null ? 10 : top + 12);
+    /* 기준 자리에서 너무 멀리 날아가지 않게 — 위로 300px, 아래로는 탭바 위까지 */
+    var maxUp = Math.min(Math.max(0, base.top - laneTop), 300);
+    var maxDown = tabTop === null ? 0 : Math.max(0, Math.min(300, tabTop - 14 - base.bottom));
+
+    /* dy 만큼 올렸을 때(음수면 내렸을 때) 글자·카드와 겹치지 않는가 */
+    function clearAt(dy) {
+      var t = base.top - dy, b2 = base.bottom - dy;
+      for (var i = 0; i < rects.length; i++) {
+        var r = rects[i];
+        if (t < r.bottom + 4 && b2 > r.top - 4) return false;
+      }
+      return true;
+    }
+
+    /* 기준 자리에서 가장 가까운 빈 틈을 찾고, 그 틈의 가운데에 선다 */
+    var STEP = 4;
+    var best = null;
+    for (var d = 0; d <= Math.max(maxUp, maxDown); d += STEP) {
+      if (d <= maxUp && clearAt(d)) { best = d; break; }
+      if (d <= maxDown && clearAt(-d)) { best = -d; break; }
+    }
+    var dy = 0, found = false;
+    if (best !== null) {
+      found = true;
+      dy = Math.round(best / 2) * 2;   /* 2px 단위로 부드럽게 */
+    }
+    node.style.transform = dy ? 'translateY(' + (-dy) + 'px)' : '';
+    if (found) node.classList.remove(chipHideClass);
+    else node.classList.add(chipHideClass);
+  }
+
+  function schedulePlace() {
+    if (st.chipTimer) clearTimeout(st.chipTimer);
+    st.chipTimer = setTimeout(function () { st.chipTimer = 0; placeAssistant(); }, 120);
+  }
+
   function setPicker(open) {
     st.picker = !!open;
     if (st.panelNode) st.panelNode.hidden = !st.picker;
     if (st.chipNode) st.chipNode.setAttribute('aria-expanded', st.picker ? 'true' : 'false');
     if (st.assistNode) st.assistNode.classList.toggle('is-open', st.picker);
+    schedulePlace();
   }
 
   function updateCrown() {
@@ -1000,7 +1110,7 @@
   }
 
   /* 글자·버튼을 오래 덮지 않도록: 화면에 보이는 주요 요소의 사각형을 모은다. */
-  var AVOID_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-desc,.cc-btn,.home-band';
+  var AVOID_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-desc,.cc-btn,.home-band,.route-line,.care-card,.room-tease';
   var AVOID_SEL_FORM = '.hero-title,.hero-lead,.hero-chips,.stepper,.field,.input,.opt-block,.opt-title,.opt-note,.bk-title,.bk-sub,.actions,.price-lines,.seg,.seg-btn,.room,.chip';
   function avoidSel() { return st.solo ? (AVOID_SEL + ',' + AVOID_SEL_FORM) : AVOID_SEL; }
   function avoidRects() {
@@ -1492,7 +1602,14 @@
         else if (mq.addListener) mq.addListener(onMq);
       } catch (e) {}
 
+      window.addEventListener('scroll', schedulePlace, { passive: true });
+      window.addEventListener('load', schedulePlace);
+      setTimeout(schedulePlace, 350);
+      setTimeout(schedulePlace, 1200);
+      try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedulePlace); } catch (e) {}
+
       window.addEventListener('resize', function () {
+        schedulePlace();
         applySize();
         st.bounds = bounds();
         for (var id in st.pos) {
