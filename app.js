@@ -1171,16 +1171,22 @@
     var on = (state.view === 'home');
     if (window.SOOMascots) {
       window.SOOMascots.setLang(state.lang);
-      if (on) window.SOOMascots.sayRandom();
+      window.SOOMascots.setActive(on);
     }
     root.hidden = !on;
     root.setAttribute('aria-hidden', on ? 'false' : 'true');
-    if (on && typeof dockMascots === 'function') dockMascots();
   }
 
+  /* 마스코트를 탭하면 그 아이가 대장이 되고, 폴짝 뛰며 말풍선을 띄운다. */
   function onMascotTap(id) {
+    if (window.SOOMascots) window.SOOMascots.tap(id);
+  }
+
+  /* 말풍선 안의 작은 버튼(예약하기 / 둘러보기)을 눌렀을 때만 이동한다. */
+  function onMascotAction(id) {
     var m = (window.SOOMascots && window.SOOMascots.get(id)) || null;
     if (!m || !m.action) return;
+    if (window.SOOMascots && window.SOOMascots.hideBubble) window.SOOMascots.hideBubble(id);
     if (m.action.type === 'book') {
       if (m.action.care) state.care = m.action.care;
       state.completed = null;
@@ -2177,6 +2183,7 @@
     if (act === 'scroll') { scrollToSection(el.dataset.target); return; }
 
     if (act === 'mascot') { onMascotTap(el.dataset.mid); return; }
+    if (act === 'mascot-action') { onMascotAction(el.dataset.mid); return; }
     if (act === 'mascot-hide') { if (window.SOOMascots) window.SOOMascots.setHidden(true); return; }
     if (act === 'mascot-show') {
       if (window.SOOMascots) window.SOOMascots.setHidden(false);
@@ -2423,14 +2430,6 @@
   } catch (e3) {}
 
   render();
-
-  /* 마스코트: 스크롤하면 살짝 숨고(머리만 꼬꼬), 위로 오면 다시 나온다. */
-  function dockMascots() {
-    var mroot = document.getElementById('mascots');
-    if (mroot) mroot.classList.toggle('is-low', (window.scrollY || 0) > 130);
-  }
-  window.addEventListener('scroll', dockMascots, { passive: true });
-  dockMascots();
 
   /* 마스코트: assets/mascots.js — 여기서 한 번만 불러오면 끝. */
   if (window.SOOMascots) {

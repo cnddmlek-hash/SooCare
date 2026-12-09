@@ -1533,93 +1533,134 @@ body.view-home{ --app-w:100%; }
 
 /* ============================================================
    Mascots (assets/mascots.js) — five soft mochi friends
+   전면 산책 레이어: 뷰포트 전체를 돌아다니고, 대장 한 마리를
+   나머지 네 마리가 우르르 따라다닌다.
    ============================================================ */
 .mascots{
-  position:fixed; left:0; right:0;
-  bottom:calc(var(--tabbar-h) + var(--safe-b) - 6px);
-  z-index:30;
-  width:100%;
-  max-width:min(100%, 660px);
-  margin:0 auto;
-  height:98px;
+  position:fixed; inset:0; z-index:30;
+  width:100%; height:100%;
+  overflow:hidden;
   pointer-events:none;
-  transition:transform .5s cubic-bezier(.22,1,.36,1);
-}
-.mascots::before{
-  content:""; position:absolute; left:-24px; right:-24px; bottom:-8px; height:104px;
-  background:linear-gradient(to top, #fff7f2 0%, rgba(255,247,242,.94) 58%, rgba(255,247,242,0) 100%);
-  pointer-events:none; z-index:-1;
-}
-.mascots.is-low{ transform:translateY(38px); }
-.mascots.is-low .mascot-bubble{ opacity:0 !important; }
-.mascots.is-low .mascot-hide{ opacity:0; pointer-events:none; }
-@media (min-width: 700px){
-  .mascots{ bottom:calc(var(--tabbar-h) + 24px + var(--safe-b) - 6px); }
-}
-@media (min-width: 900px){
-  .mascots{ max-width:min(100%, 620px); transform:translateY(24px); }
-  .mascots .mascot-bubble{ display:none; }
-  .mascots.is-low{ transform:translateY(38px); }
 }
 .mascots[hidden]{ display:none !important; }
-.mascot{
-  position:absolute; left:var(--x, 10%); bottom:0;
+
+.mascot-wrap{
+  position:absolute; left:0; top:0;
   width:var(--sz, 50px); height:var(--sz, 50px);
+  pointer-events:none;
+  will-change:transform;
+  z-index:0;
+}
+/* 대장과 말하는 중인 마스코트가 앞에 오도록 (말풍선 버튼이 가려지지 않게) */
+.mascot-wrap.is-leading{ z-index:1; }
+.mascot-wrap.is-talking{ z-index:5; }
+
+/* 캐릭터 본체 — 탭 대상 */
+.mascot{
+  position:absolute; inset:0;
   padding:0; border:0; background:transparent;
   cursor:pointer; pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
-  animation:scWander var(--dur, 14s) ease-in-out infinite alternate;
-  animation-delay:var(--d, 0s);
+  outline:none;
+  transition:opacity .35s ease;
 }
-.mascot-pink{ animation-name:scWanderA; }
-.mascot-cloud{ animation-name:scWanderB; }
+.mascot:focus-visible{ outline:2px solid var(--brand); outline-offset:3px; border-radius:50%; }
+/* 손가락 탭 여유 — 그림은 그대로, 누를 수 있는 범위만 살짝 넓힌다 */
+.mascot::after{ content:""; position:absolute; inset:-7px; border-radius:50%; }
+.mascot-wrap.is-dim .mascot{ opacity:.55; }
+
+.mascot-hop{ display:block; width:100%; height:100%; transform-origin:50% 100%; }
+.mascot-hop.is-hop{ animation:scHop .66s cubic-bezier(.32,.72,.36,1); }
+.mascot-flip{ display:block; width:100%; height:100%; transform:scaleX(var(--face, 1)); transition:transform .16s ease; }
 .mascot-bob{ display:block; width:100%; height:100%; animation:scBob 3.4s ease-in-out infinite; animation-delay:var(--d, 0s); }
 .mascot-bob svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 9px 12px rgba(190,120,100,.26)); }
 .mascot-img{ width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 9px 12px rgba(190,120,100,.26)); }
-.mascot:hover .mascot-bob{ animation-play-state:paused; }
 .mascot .mo-eye{ transform-box:fill-box; transform-origin:center; animation:scBlink 5.6s ease-in-out infinite; animation-delay:var(--d, 0s); }
-@keyframes scBlink{ 0%, 90%, 100%{ transform:scaleY(1); } 93%, 95%{ transform:scaleY(.08); } }
-@keyframes scBob{ 0%,100%{ transform:translateY(0) rotate(-2.5deg); } 50%{ transform:translateY(-7px) rotate(2.5deg); } }
-@keyframes scWander{ 0%{ transform:translate3d(-15px,0,0); } 50%{ transform:translate3d(6px,-3px,0); } 100%{ transform:translate3d(19px,0,0); } }
-@keyframes scWanderA{ 0%{ transform:translate3d(-5px,0,0); } 50%{ transform:translate3d(11px,-4px,0); } 100%{ transform:translate3d(1px,0,0); } }
-@keyframes scWanderB{ 0%{ transform:translate3d(12px,0,0); } 50%{ transform:translate3d(-5px,-5px,0); } 100%{ transform:translate3d(-17px,0,0); } }
 
+/* 대장 왕관 */
+.mascot-crown{
+  position:absolute; left:50%; top:-10px;
+  width:19px; height:16px; margin-left:-9.5px;
+  opacity:0; transform:translateY(4px) scale(.72);
+  transition:opacity .3s ease, transform .34s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none; z-index:2;
+  filter:drop-shadow(0 3px 4px rgba(190,130,40,.35));
+}
+.mascot-crown svg{ width:100%; height:100%; display:block; }
+.mascot.is-leader .mascot-crown{ opacity:1; transform:translateY(0) scale(1); }
+
+@keyframes scBlink{ 0%, 90%, 100%{ transform:scaleY(1); } 93%, 95%{ transform:scaleY(.08); } }
+@keyframes scBob{ 0%,100%{ transform:translateY(0) rotate(-2.5deg); } 50%{ transform:translateY(-6px) rotate(2.5deg); } }
+@keyframes scHop{
+  0%{ transform:translateY(0) scale(1,1); }
+  16%{ transform:translateY(3px) scale(1.14,.84); }
+  38%{ transform:translateY(-15px) scale(.92,1.1); }
+  58%{ transform:translateY(-7px) scale(1,1); }
+  78%{ transform:translateY(2px) scale(1.07,.93); }
+  100%{ transform:translateY(0) scale(1,1); }
+}
+
+/* 말풍선 + 안내 문구 + 작은 액션 버튼 */
 .mascot-bubble{
-  position:absolute; bottom:calc(100% + 3px); left:50%;
-  transform:translate(-50%,4px) scale(.92);
-  min-width:96px; max-width:170px; width:max-content;
-  padding:7px 10px; border-radius:14px;
+  position:absolute; left:50%; bottom:calc(100% + 3px);
+  --bx:-50%; --by:5px;
+  transform:translate(var(--bx), var(--by)) scale(.92);
+  min-width:96px; max-width:174px; width:max-content;
+  padding:7px 10px 8px; border-radius:14px;
   background:#fff; color:var(--ink-2);
   font-size:10px; font-weight:700; line-height:1.45; text-align:center;
   box-shadow:0 14px 28px -18px rgba(190,120,100,.75);
   border:1px solid rgba(240,113,103,.16);
-  opacity:0; pointer-events:none;
-  transition:opacity .22s ease, transform .22s ease;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease, visibility .22s;
+  z-index:3;
+}
+.mascot-bubble.is-on{
+  opacity:1; visibility:visible; pointer-events:auto;
+  transform:translate(var(--bx), 0) scale(1);
 }
 .mascot-bubble::after{
   content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
   border:5px solid transparent; border-top-color:#fff;
 }
-.mascot-bubble.is-on{ opacity:1; transform:translate(-50%,0) scale(1); }
-.mascot-pink .mascot-bubble{ left:0; transform:translate(0,4px) scale(.92); }
-.mascot-pink .mascot-bubble.is-on{ transform:translate(0,0) scale(1); }
-.mascot-pink .mascot-bubble::after{ left:16px; transform:none; }
-.mascot-cloud .mascot-bubble{ left:auto; right:0; transform:translate(0,4px) scale(.92); }
-.mascot-cloud .mascot-bubble.is-on{ transform:translate(0,0) scale(1); }
-.mascot-cloud .mascot-bubble::after{ left:auto; right:20px; transform:none; }
-.mascot-hide, .mascot-show{
-  position:absolute; right:6px; bottom:2px;
-  width:22px; height:22px; border-radius:50%;
-  border:1px solid var(--line); background:rgba(255,255,255,.92);
-  color:var(--muted); font-size:12px; line-height:1; font-weight:700;
-  display:grid; place-items:center; cursor:pointer; pointer-events:auto;
+.mascot-wrap.is-edge-l .mascot-bubble{ left:0; --bx:0px; }
+.mascot-wrap.is-edge-l .mascot-bubble::after{ left:16px; transform:none; }
+.mascot-wrap.is-edge-r .mascot-bubble{ left:auto; right:0; --bx:0px; }
+.mascot-wrap.is-edge-r .mascot-bubble::after{ left:auto; right:16px; transform:none; }
+.mascot-wrap.is-top .mascot-bubble{ bottom:auto; top:calc(100% + 3px); }
+.mascot-wrap.is-top .mascot-bubble::after{
+  top:auto; bottom:100%; border-top-color:transparent; border-bottom-color:#fff;
+}
+.mb-t{ display:block; }
+.mb-a{
+  display:inline-flex; align-items:center; justify-content:center;
+  margin-top:6px; padding:4px 10px; border-radius:999px; border:0;
+  background:linear-gradient(180deg,#ffa08f,#f07167); color:#fff;
+  font-family:inherit; font-size:10px; font-weight:800; line-height:1.2;
+  cursor:pointer; pointer-events:auto;
+  box-shadow:0 6px 14px -8px rgba(240,113,103,.9);
   -webkit-tap-highlight-color:transparent;
 }
-.mascot-show{ right:8px; bottom:6px; color:var(--brand); font-size:11px; }
+.mb-a:active{ transform:scale(.96); }
+.mb-a[hidden]{ display:none; }
+
+/* 숨김/복원 — 움직이지 않고 항상 우하단 */
+.mascot-hide, .mascot-show{
+  position:absolute; right:10px;
+  bottom:calc(var(--tabbar-h) + var(--safe-b) + 10px);
+  width:26px; height:26px; border-radius:50%;
+  border:1px solid var(--line); background:rgba(255,255,255,.94);
+  color:var(--muted); font-size:13px; line-height:1; font-weight:700;
+  display:grid; place-items:center; cursor:pointer; pointer-events:auto;
+  box-shadow:0 8px 18px -12px rgba(190,120,100,.7);
+  -webkit-tap-highlight-color:transparent;
+  z-index:8;
+}
+.mascot-show{ color:var(--brand); font-size:12px; }
 .mascot-hide:hover, .mascot-show:hover{ color:var(--brand-deep); }
 
 @media (prefers-reduced-motion: reduce){
-  .mascot, .mascot-bob, .hh-mo, .hh-blob, .hh-spark, .mascot .mo-eye{ animation:none !important; }
+  .mascot, .mascot-hop, .mascot-bob, .mascot-flip, .hh-mo, .hh-blob, .hh-spark, .mascot .mo-eye{ animation:none !important; transition:none !important; }
   .mascot-bubble{ transition:none; }
   .app{ transition:none; }
 }
