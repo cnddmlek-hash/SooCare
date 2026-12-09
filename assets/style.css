@@ -1983,9 +1983,15 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
 .s1-guests{ margin-top:6px; }
 .sum-col > .sum-section:first-child{ margin-top:16px; }
 
+/* 좁은 화면 상단바 — 브랜드 한 줄만 남겨 언어 토글과 겹치지 않게 */
+@media (max-width: 559px){
+  .brand-eyebrow{ display:none; }
+  .brand-name{ max-width:none; }
+}
+
 @media (min-width: 900px){
   /* ---------- 앱 폭: 좌우 여백만 남기고 화면을 채운다 ---------- */
-  html{ --app-w: min(94vw, 1280px); --tabbar-h:70px; }
+  :root{ --app-w: min(94vw, 1280px); --tabbar-h:70px; }
   body.view-home{ --app-w: min(94vw, 1280px); }
   .app{ border-radius:34px; }
   .topbar{ border-radius:34px 34px 0 0; }
