@@ -13,7 +13,7 @@
    붙여 덮어쓸 수 있습니다. (저장되지 않고 그 탭에서만 적용)
    ============================================================ */
 window.SOO_CONFIG = {
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbz34gfyC3DObShWeSCjio0zSxmL2XV3B0AEpBXInSTclfLTR4N3p8F6mn96p8_WPEtT_A/exec',
   apiNote: '',
-  updatedAt: ''
+  updatedAt: '2026-12-09'
 };
