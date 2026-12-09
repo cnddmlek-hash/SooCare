@@ -125,74 +125,236 @@
     }
   ];
 
-  /* ---------- 기본 캐릭터 그림 (imgSrc 가 없을 때만 사용) ----------
-     눈 두 개는 .mo-eye — CSS에서 깜빡입니다.                     */
-  var ART = {
-    pink:
-      '<svg viewBox="0 0 64 64" class="mo mo-pink" aria-hidden="true">' +
-        '<ellipse cx="32" cy="58" rx="14" ry="3" fill="#d98fa1" opacity=".16"/>' +
-        '<path d="M32 24c0-4.2 3.2-7.2 7.6-7.4-.4 4.6-3.3 7.3-7.6 7.4z" fill="#a8d9b8" stroke="#7dbb98" stroke-width="1.4" stroke-linejoin="round"/>' +
-        '<path d="M32 25.5c-.2-3.6-1.8-6.2-4.6-8" fill="none" stroke="#7dbb98" stroke-width="1.4" stroke-linecap="round"/>' +
-        '<circle cx="32" cy="40" r="16.5" fill="#ffd9e1" stroke="#f3b3c4" stroke-width="2.4"/>' +
-        '<ellipse cx="23.5" cy="42.5" rx="3" ry="1.8" fill="#ff9fb2" opacity=".75"/>' +
-        '<ellipse cx="40.5" cy="42.5" rx="3" ry="1.8" fill="#ff9fb2" opacity=".75"/>' +
-        '<ellipse class="mo-eye" cx="27" cy="38.5" rx="1.9" ry="2.3" fill="#5b4038"/>' +
-        '<ellipse class="mo-eye" cx="37" cy="38.5" rx="1.9" ry="2.3" fill="#5b4038"/>' +
-        '<path d="M30.4 43.2c.5.8 1.1 1.2 1.6 1.2s1.1-.4 1.6-1.2" fill="none" stroke="#8c5d64" stroke-width="1.5" stroke-linecap="round"/>' +
-      '</svg>',
-    cat:
-      '<svg viewBox="0 0 64 64" class="mo mo-cat" aria-hidden="true">' +
-        '<ellipse cx="32" cy="58" rx="16" ry="3.2" fill="#c08352" opacity=".16"/>' +
-        '<path d="M18.5 29.5 15 14.8c-.4-1.6 1.4-2.7 2.7-1.7l11 8.2" fill="#fff0dc" stroke="#e9bb8d" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<path d="M45.5 29.5 49 14.8c.4-1.6-1.4-2.7-2.7-1.7l-11 8.2" fill="#fff0dc" stroke="#e9bb8d" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<path d="M17.2 22.4 15.4 15.8l5.6 4.1z" fill="#ffcbbb"/>' +
-        '<path d="M46.8 22.4l1.8-6.6-5.6 4.1z" fill="#ffcbbb"/>' +
-        '<path d="M12 45.5c0-11.6 8.9-20.2 20-20.2s20 8.6 20 20.2c0 6.6-6.6 10-20 10s-20-3.4-20-10z" fill="#fff0dc" stroke="#e9bb8d" stroke-width="2.4"/>' +
-        '<ellipse cx="22.5" cy="44" rx="3.2" ry="1.9" fill="#ffb9a6" opacity=".8"/>' +
-        '<ellipse cx="41.5" cy="44" rx="3.2" ry="1.9" fill="#ffb9a6" opacity=".8"/>' +
-        '<ellipse class="mo-eye" cx="26.2" cy="39.4" rx="2" ry="2.5" fill="#5b4038"/>' +
-        '<ellipse class="mo-eye" cx="37.8" cy="39.4" rx="2" ry="2.5" fill="#5b4038"/>' +
-        '<path d="M30.4 44.4c.5.7 1 1 1.6 1s1.1-.3 1.6-1" fill="none" stroke="#8c5d64" stroke-width="1.5" stroke-linecap="round"/>' +
-        '<path d="M14.5 41.5h-4M14.5 45h-4M49.5 41.5h4M49.5 45h4" stroke="#dcae83" stroke-width="1.3" stroke-linecap="round"/>' +
-      '</svg>',
-    tooth:
-      '<svg viewBox="0 0 64 64" class="mo mo-tooth" aria-hidden="true">' +
-        '<ellipse cx="32" cy="57" rx="15" ry="3" fill="#c98b6e" opacity=".14"/>' +
-        '<path d="M32 15c-4.6-4.3-11.2-4.6-14.9.2-3.5 4.6-2.9 11-0.8 17.9 1.3 4.2 2 9.5 4.8 10.3 2.3.7 2.9-4.8 4.5-7.9 1-2 2.4-3.2 6.4-3.2s5.4 1.2 6.4 3.2c1.6 3.1 2.2 8.6 4.5 7.9 2.8-.8 3.5-6.1 4.8-10.3 2.1-6.9 2.7-13.3-.8-17.9C43.2 10.4 36.6 10.7 32 15z" fill="#ffffff" stroke="#f0cdbf" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<ellipse cx="22.6" cy="34.5" rx="3" ry="1.8" fill="#ffb9a6" opacity=".75"/>' +
-        '<ellipse cx="41.4" cy="34.5" rx="3" ry="1.8" fill="#ffb9a6" opacity=".75"/>' +
-        '<ellipse class="mo-eye" cx="26.4" cy="30.5" rx="2" ry="2.4" fill="#5b4038"/>' +
-        '<ellipse class="mo-eye" cx="37.6" cy="30.5" rx="2" ry="2.4" fill="#5b4038"/>' +
-        '<path d="M29.4 36.4c.8 1.2 1.7 1.8 2.6 1.8s1.8-.6 2.6-1.8" fill="none" stroke="#8c5d64" stroke-width="1.5" stroke-linecap="round"/>' +
-        '<path d="M46 13.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#ffd98e"/>' +
-      '</svg>',
-    drop:
-      '<svg viewBox="0 0 64 64" class="mo mo-drop" aria-hidden="true">' +
-        '<defs><linearGradient id="scDrop" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0" stop-color="#e3f5ff"/><stop offset="1" stop-color="#a9daf3"/>' +
-        '</linearGradient></defs>' +
-        '<ellipse cx="32" cy="58" rx="14" ry="3" fill="#6aa6c7" opacity=".14"/>' +
-        '<path d="M32 9.5c0 0 15.5 18.7 15.5 28.4 0 9.2-6.9 16.6-15.5 16.6S16.5 47.1 16.5 37.9C16.5 28.2 32 9.5 32 9.5z" fill="url(#scDrop)" stroke="#8fc9e8" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<ellipse cx="24.5" cy="33" rx="3.6" ry="6" transform="rotate(-18 24.5 33)" fill="#ffffff" opacity=".6"/>' +
-        '<ellipse cx="22.4" cy="43.5" rx="3" ry="1.8" fill="#ffb9c8" opacity=".8"/>' +
-        '<ellipse cx="41.6" cy="43.5" rx="3" ry="1.8" fill="#ffb9c8" opacity=".8"/>' +
-        '<ellipse class="mo-eye" cx="26.5" cy="39.6" rx="2" ry="2.4" fill="#3f5566"/>' +
-        '<ellipse class="mo-eye" cx="37.5" cy="39.6" rx="2" ry="2.4" fill="#3f5566"/>' +
-        '<path d="M29.5 45.2c.8 1.1 1.7 1.7 2.5 1.7s1.7-.6 2.5-1.7" fill="none" stroke="#5f7d8f" stroke-width="1.5" stroke-linecap="round"/>' +
-      '</svg>',
-    cloud:
-      '<svg viewBox="0 0 64 64" class="mo mo-cloud" aria-hidden="true">' +
-        '<ellipse cx="32" cy="57" rx="18" ry="3.2" fill="#bfa273" opacity=".14"/>' +
-        '<path d="M17.5 48c-6.4 0-11.5-4.7-11.5-10.7 0-5.6 4.5-10.2 10.3-10.7C17.9 19.5 23.8 14.5 31 14.5c7.6 0 13.9 5.5 15 12.7 5.2.5 9.3 4.5 9.3 9.6 0 5.5-4.7 10.2-10.6 10.2z" fill="#fffdf7" stroke="#ead7b6" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<ellipse cx="22.5" cy="42" rx="3" ry="1.8" fill="#ffc4ae" opacity=".8"/>' +
-        '<ellipse cx="41.5" cy="42" rx="3" ry="1.8" fill="#ffc4ae" opacity=".8"/>' +
-        '<ellipse class="mo-eye" cx="26.3" cy="37.6" rx="2" ry="2.4" fill="#5b4a3e"/>' +
-        '<ellipse class="mo-eye" cx="37.7" cy="37.6" rx="2" ry="2.4" fill="#5b4a3e"/>' +
-        '<path d="M29.5 43c.8 1.1 1.7 1.7 2.5 1.7s1.7-.6 2.5-1.7" fill="none" stroke="#8c7a5f" stroke-width="1.5" stroke-linecap="round"/>' +
-        '<text x="47" y="24" font-size="8" fill="#ddc6a0" font-family="sans-serif" font-weight="700">z</text>' +
-        '<text x="51" y="18" font-size="6" fill="#ddc6a0" font-family="sans-serif" font-weight="700">z</text>' +
-      '</svg>'
+  /* ---------- 손그림 크레용 그림 (imgSrc 가 없을 때만 사용) ----------
+     5마리 × 4표정(idle·walk·happy·sleep)을 모두 인라인 SVG로 그린다.
+       · 먹선: 진회색(#4a423d), 둥근 끝(round cap), 좌표를 결정적으로 조금씩
+         흔들어(wob) 삐뚤빼뚤한 손그림 선을 만든다.
+       · 질감: feTurbulence + feDisplacementMap 필터로 선 가장자리를 거칠게
+         긁어 크레용/연필 느낌을 낸다. (필터 id 는 인스턴스마다 새로 발급)
+       · 채색은 최소: 흰 바탕 + 볼 분홍 + 캐릭터별 포인트 1색.
+     눈 두 개를 CSS(.mo-eye)로 깜빡이던 예전 방식은 표정 전환으로 대신한다. */
+  var INK = '#4a423d';
+  var PAPER = '#fffdf8';
+  var FILL = { pink: '#fff6f8', cat: '#fffdf8', tooth: '#fffefb', drop: '#eaf6ff', cloud: '#fffdf6' };
+  var CHEEK = '#f6c1cb';
+  var CRAYON_FILTER = true;   // false 로 두면 필터 없이 선만으로 그린다
+  var EXPR = ['idle', 'walk', 'happy', 'sleep'];
+  var fidSeq = 0;
+
+  function hash(s) {
+    var x = 2166136261;
+    for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; }
+    return x >>> 0;
+  }
+  function rng(a) {
+    a = a >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), 1 | t);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function fmt(v) { return String(Math.round(v * 10) / 10); }
+  function wob(d, seed, amp) {
+    var r = rng(seed);
+    return d.replace(/-?\d+(?:\.\d+)?/g, function (m) {
+      var v = parseFloat(m);
+      return fmt(v + (r() * 2 - 1) * amp);
+    });
+  }
+  function shape(d, key, fill, sw, amp) {
+    return '<path d="' + wob(d, hash(key), amp == null ? 0.45 : amp) + '" fill="' + (fill || PAPER) +
+      '" stroke="' + INK + '" stroke-width="' + (sw || 2.7) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  function outline(d, key, sw) {
+    return '<path d="' + wob(d, hash(key + 'ol'), 0.46) + '" fill="none" stroke="' + INK +
+      '" stroke-width="' + (sw || 2.92) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  function stroke(d, key, sw, color, amp) {
+    return '<path d="' + wob(d, hash(key), amp == null ? 0.2 : amp) + '" fill="none" stroke="' + (color || INK) +
+      '" stroke-width="' + (sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function fillShape(d, key, fill, amp) {
+    return '<path d="' + wob(d, hash(key), amp == null ? 0.45 : amp) + '" fill="' + fill + '" stroke="none"/>';
+  }
+  function cheek(cx, cy, rx, ry, key) {
+    return '<ellipse cx="' + fmt(cx + 0.1) + '" cy="' + fmt(cy) + '" rx="' + fmt(rx) + '" ry="' + fmt(ry) +
+      '" transform="rotate(' + (hash(key) % 13 - 6) + ' ' + fmt(cx) + ' ' + fmt(cy) + ')" fill="' + CHEEK + '" opacity=".92"/>';
+  }
+  function dot(x, y, r) {
+    return '<circle cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="' + fmt(r) + '" fill="' + INK + '"/>';
+  }
+
+  /* --- decorations (ink doodles) --- */
+  function heart(x, y, s, key) {
+    var k = s / 4.4;
+    var d = 'M' + fmt(x) + ' ' + fmt(y + 4.4 * k) +
+      'C' + fmt(x - 4.6 * k) + ' ' + fmt(y + 0.4 * k) + ' ' + fmt(x - 5.6 * k) + ' ' + fmt(y - 3.4 * k) + ' ' + fmt(x - 2.7 * k) + ' ' + fmt(y - 4.4 * k) +
+      'C' + fmt(x - 1.0 * k) + ' ' + fmt(y - 5.0 * k) + ' ' + fmt(x + 0.1 * k) + ' ' + fmt(y - 3.6 * k) + ' ' + fmt(x + 0.2 * k) + ' ' + fmt(y - 2.4 * k) +
+      'C' + fmt(x + 0.3 * k) + ' ' + fmt(y - 3.6 * k) + ' ' + fmt(x + 1.4 * k) + ' ' + fmt(y - 5.0 * k) + ' ' + fmt(x + 3.1 * k) + ' ' + fmt(y - 4.4 * k) +
+      'C' + fmt(x + 6.0 * k) + ' ' + fmt(y - 3.4 * k) + ' ' + fmt(x + 5.0 * k) + ' ' + fmt(y + 0.4 * k) + ' ' + fmt(x) + ' ' + fmt(y + 4.4 * k) + 'Z';
+    return stroke(d, key, 1.6, INK, 0.1);
+  }
+  function zee(x, y, s, key) {
+    var d = 'M' + fmt(x) + ' ' + fmt(y) + 'h' + fmt(s) + 'l' + fmt(-s) + ' ' + fmt(s * 1.02) + 'h' + fmt(s);
+    return stroke(d, key, 1.65, INK, 0.08);
+  }
+  function sparkle(x, y, s, key, color) {
+    var d = 'M' + fmt(x) + ' ' + fmt(y - s) + 'q' + fmt(s * 0.34) + ' ' + fmt(s * 0.66) + ' ' + fmt(s) + ' ' + fmt(s) +
+      'q' + fmt(-s * 0.66) + ' ' + fmt(s * 0.34) + ' ' + fmt(-s) + ' ' + fmt(s) +
+      'q' + fmt(-s * 0.34) + ' ' + fmt(-s * 0.66) + ' ' + fmt(-s) + ' ' + fmt(-s) +
+      'q' + fmt(s * 0.66) + ' ' + fmt(-s * 0.34) + ' ' + fmt(s) + ' ' + fmt(-s) + 'Z';
+    return '<path d="' + wob(d, hash(key), 0.1) + '" fill="' + (color || INK) + '" stroke="none"/>';
+  }
+  function dash(x, y, len, ang, key, sw) {
+    var r = ang * Math.PI / 180;
+    var d = 'M' + fmt(x) + ' ' + fmt(y) + 'L' + fmt(x + Math.cos(r) * len) + ' ' + fmt(y + Math.sin(r) * len);
+    return stroke(d, key, sw || 1.6, INK, 0.06);
+  }
+
+  /* --- face per expression --- */
+  function face(g, expr, key) {
+    var s = '';
+    var ex1 = g.eyes[0], ex2 = g.eyes[1], ey = g.ey, mx = g.mx, my = g.my;
+    var cs = expr === 'happy' ? 1.15 : 1;
+    s += cheek(g.cheeks[0][0], g.cheeks[0][1], g.cw * cs, g.ch * cs, key + 'c1');
+    s += cheek(g.cheeks[1][0], g.cheeks[1][1], g.cw * cs, g.ch * cs, key + 'c2');
+
+    if (expr === 'walk') {
+      s += stroke('M' + fmt(ex1 - 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex1 - 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex1 - 4.5) + ' ' + fmt(ey + 1.7), key + 'e1', 1.65);
+      s += stroke('M' + fmt(ex2 + 4.5) + ' ' + fmt(ey - 1.7) + 'L' + fmt(ex2 + 2.2) + ' ' + fmt(ey) + 'L' + fmt(ex2 + 4.5) + ' ' + fmt(ey + 1.7), key + 'e2', 1.65);
+      s += stroke('M' + fmt(mx - 3.3) + ' ' + fmt(my - 0.7) + 'q1.65 2.3 3.3 0q1.65 2.3 3.3 0', key + 'm', 1.6);
+    } else if (expr === 'happy') {
+      s += stroke('M' + fmt(ex1 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e1', 1.7);
+      s += stroke('M' + fmt(ex2 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e2', 1.7);
+      s += stroke('M' + fmt(mx - 3.4) + ' ' + fmt(my - 1.1) + 'q3.4 3.7 6.8 0', key + 'm', 1.65);
+    } else if (expr === 'sleep') {
+      s += stroke('M' + fmt(ex1 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e1', 1.65);
+      s += stroke('M' + fmt(ex2 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e2', 1.65);
+      s += stroke('M' + fmt(mx - 2.0) + ' ' + fmt(my - 0.4) + 'q1 1.5 2 0q1 1.5 2 0', key + 'm', 1.55);
+    } else {
+      s += dot(ex1, ey, 1.55);
+      s += dot(ex2, ey, 1.55);
+      s += stroke('M' + fmt(mx - 1.7) + ' ' + fmt(my - 1.5) + 'L' + fmt(mx + 1.7) + ' ' + fmt(my + 1.5), key + 'm1', 1.55);
+      s += stroke('M' + fmt(mx + 1.7) + ' ' + fmt(my - 1.5) + 'L' + fmt(mx - 1.7) + ' ' + fmt(my + 1.5), key + 'm2', 1.55);
+    }
+    return s;
+  }
+
+  /* --- decorations by expression (자리: 캐릭터별) --- */
+  var DASH = {
+    pink:  [[3.4, 27.4, -14, 4.2], [2.4, 35.4, -4, 5.0], [4.0, 43.4, 10, 3.6]],
+    cat:   [[3.2, 30.0, -12, 4.0], [2.2, 37.4, -2, 4.6], [3.8, 44.4, 10, 3.4]],
+    tooth: [[6.0, 26.0, -10, 3.8], [5.0, 33.0, -2, 4.4], [6.4, 40.0, 8, 3.2]],
+    drop:  [[5.8, 26.0, -12, 3.8], [4.8, 33.0, -2, 4.4], [6.2, 40.0, 8, 3.2]],
+    cloud: [[13.0, 8.0, -20, 3.6], [6.0, 12.4, -8, 4.2], [2.8, 18.4, 0, 3.4]]
   };
+  var ZZZ = {
+    pink:  [[45.0, 13.6, 3.2], [50.5, 8.0, 2.4]],
+    cat:   [[5.2, 13.4, 3.2], [9.8, 7.8, 2.4]],
+    tooth: [[46.6, 15.0, 3.1], [51.6, 9.4, 2.4]],
+    drop:  [[43.0, 14.0, 3.1], [48.4, 8.4, 2.4]],
+    cloud: [[44.0, 9.6, 3.1], [49.4, 4.2, 2.4]]
+  };
+
+  function deco(expr, id, key) {
+    var s = '';
+    if (expr === 'happy') {
+      s += heart(52.4, 7.6, 3.4, key + 'h');
+    } else if (expr === 'sleep') {
+      var z = ZZZ[id] || ZZZ.pink;
+      s += zee(z[0][0], z[0][1], z[0][2], key + 'z1');
+      s += zee(z[1][0], z[1][1], z[1][2], key + 'z2');
+    } else if (expr === 'walk') {
+      var d = DASH[id] || DASH.pink;
+      s += dash(d[0][0], d[0][1], d[0][3], d[0][2], key + 'd1', 1.5);
+      s += dash(d[1][0], d[1][1], d[1][3], d[1][2], key + 'd2', 1.5);
+      s += dash(d[2][0], d[2][1], d[2][3], d[2][2], key + 'd3', 1.5);
+    }
+    return s;
+  }
+
+  function wrap(inner, id, expr) {
+    var cls = 'mo mo-' + id + ' expr-' + expr;
+    if (!CRAYON_FILTER) return '<svg viewBox="0 0 64 64" class="' + cls + '" aria-hidden="true">' + inner + '</svg>';
+    var fid = 'scCr' + (++fidSeq);
+    return '<svg viewBox="0 0 64 64" class="' + cls + '" aria-hidden="true">' +
+      '<defs><filter id="' + fid + '" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="2" seed="' + (fidSeq % 9 + 3) + '" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.0" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter></defs>' +
+      '<g filter="url(#' + fid + ')">' + inner + '</g></svg>';
+  }
+
+  /* ================= 캐릭터별 그림 ================= */
+  var GEO = {
+    pink:  { eyes: [26.4, 38.8], ey: 35.4, mx: 32.4, my: 40.0, cheeks: [[21.0, 40.6], [44.6, 40.6]], cw: 3.2, ch: 2.1 },
+    cat:   { eyes: [26.4, 38.4], ey: 32.8, mx: 32.4, my: 37.0, cheeks: [[20.6, 37.8], [44.2, 37.8]], cw: 3.1, ch: 2.1 },
+    tooth: { eyes: [26.8, 37.4], ey: 22.8, mx: 32.0, my: 27.2, cheeks: [[22.4, 26.6], [41.6, 26.6]], cw: 2.7, ch: 1.8 },
+    drop:  { eyes: [26.6, 37.4], ey: 37.2, mx: 32.0, my: 42.4, cheeks: [[21.8, 42.2], [42.4, 42.2]], cw: 2.6, ch: 1.8 },
+    cloud: { eyes: [27.2, 37.2], ey: 36.0, mx: 32.2, my: 40.4, cheeks: [[21.8, 40.6], [42.8, 40.6]], cw: 2.9, ch: 2.0 }
+  };
+
+  var BODY = {
+    pink:
+      'M32.4 13.4C44.6 13.2 56.0 21.6 56.8 32.8C57.6 44.2 48.2 52.4 36.2 52.8C24.4 53.2 12.4 46.4 11.4 34.6C10.6 23.4 20.2 13.6 32.4 13.4Z',
+    cat:
+      'M12.2 21.6C11.0 17.2 11.6 12.6 13.2 9.8C13.8 8.9 14.6 9.0 14.9 9.9C17.2 13.2 21.0 15.0 24.8 15.4C28.2 14.2 31.8 14.0 34.8 14.8C38.4 14.6 42.4 12.8 45.0 9.6C45.4 8.8 46.2 9.0 46.6 9.8C48.2 12.6 49.2 16.8 48.4 21.0C52.2 24.6 55.0 29.4 55.4 34.4C56.0 43.4 46.2 49.8 32.8 50.0C19.6 50.2 8.6 44.4 7.4 36.0C6.8 30.4 8.8 25.4 12.2 21.6Z',
+    tooth:
+      'M31.8 13.4C27.4 9.6 21 9.2 17.4 13.6C13.8 18 14.6 24.6 16.6 31.4C17.9 35.6 18.8 41.6 21.6 42.4C24 43.2 24.6 37.4 26.2 34.4C27.2 32.4 28.6 31.2 32 31.2C35.4 31.2 36.8 32.4 37.8 34.4C39.4 37.4 40 43.2 42.4 42.4C45.2 41.6 46.1 35.6 47.4 31.4C49.4 24.6 50.2 18 46.6 13.6C43 9.2 36.6 9.6 32.2 13.4Z',
+    drop:
+      'M32 8.6C32 8.6 47 26.6 47.2 36.4C47.4 45.8 40.4 52.6 32 52.6C23.6 52.6 16.6 45.8 16.8 36.4C17 26.6 32 8.6 32 8.6Z',
+    cloud:
+      'M17.4 47.6C11.6 47.6 7.4 43.2 7.6 37.8C7.8 32.6 11.6 28.6 16.6 28.2C17.8 21.8 23.2 17.4 29.6 17.4C36.4 17.4 41.8 21.8 43 28C48.2 28.4 52 32.4 52 37.4C52 43.2 47.2 47.6 41.4 47.8C33 48.1 24 48 17.4 47.6Z'
+  };
+
+  function extra(id, key, layer) {
+    var s = '';
+    if (id === 'pink' && layer === 'behind') {
+      // 새싹
+      s += stroke('M31.9 13.8C31.4 11.2 31.2 9.6 31.7 7.9', key + 'stem', 1.55, '#7aab88');
+      s += '<path d="' + wob('M31.7 8.7C33.9 5.7 37.9 6.0 39.3 8.2C37.3 10.8 33.7 10.9 31.7 8.7Z', hash(key + 'leaf1'), 0.22) +
+        '" fill="#b7dfc3" stroke="#7aab88" stroke-width="1.4" stroke-linejoin="round"/>';
+      s += '<path d="' + wob('M31.5 10.0C29.5 7.2 26.5 7.2 25.1 9.2C26.7 11.4 29.6 11.5 31.5 10.0Z', hash(key + 'leaf2'), 0.22) +
+        '" fill="#c8e8d0" stroke="#7aab88" stroke-width="1.3" stroke-linejoin="round"/>';
+    } else if (id === 'cat' && layer === 'front') {
+      // 회색 반점(왼쪽 귀 + 이마) + 크레용 결
+      s += fillShape('M14.3 10.6C16.8 13.8 20.6 15.8 24.8 16.8C27.8 17.6 30.4 18.2 32.4 17.8C33.4 20.4 31.8 23.8 28.4 25.4C24.8 27.0 20.4 26.2 17.2 23.6C14.4 21.4 12.6 17.2 12.4 13.6C12.2 11.8 13.0 10.6 14.3 10.6Z', key + 'patch', '#cdc6bf');
+      s += stroke('M15.8 12.4C18.2 15.4 21.2 17.4 24.8 18.4', key + 'h1', 1.05, '#b0a8a1', 0.1);
+      s += stroke('M19.0 12.0C21.2 14.8 23.6 16.6 26.4 17.8', key + 'h2', 0.95, '#b8b0a9', 0.1);
+      s += stroke('M17.4 17.4C19.4 19.8 21.8 21.6 24.4 22.6', key + 'h3', 0.95, '#b8b0a9', 0.1);
+      s += stroke('M21.2 21.0C23.4 22.6 25.8 23.4 27.8 23.6', key + 'h4', 0.9, '#c0b8b1', 0.1);
+      s += fillShape('M10.6 36.4C12.4 34.8 14.8 35.4 15.4 37.0C14.4 38.8 11.8 38.6 10.6 36.4Z', key + 'smudge', '#d3ccc5');
+    } else if (id === 'tooth' && layer === 'front') {
+      s += sparkle(51.8, 21.6, 2.2, key + 'sp', '#f0d391');
+      s += sparkle(11.6, 21.0, 1.6, key + 'sp2', '#f0d391');
+    } else if (id === 'drop' && layer === 'front') {
+      s += '<path d="' + wob('M24.4 30.6C25.6 28.8 27.0 27.4 28.6 26.6C29.4 26.2 30.0 27.0 29.6 27.8C28.2 29.4 27.0 31.2 26.4 33.2C26.0 34.4 24.2 34.2 24.0 33.0C23.8 32.2 24.0 31.4 24.4 30.6Z', hash(key + 'shine'), 0.18) + '" fill="#ffffff" opacity=".85" stroke="none"/>';
+    } else if (id === 'cloud' && layer === 'front') {
+      s += sparkle(10.4, 21.4, 1.9, key + 'sp', '#e7cf9f');
+      s += sparkle(55.4, 21.0, 1.5, key + 'sp2', '#e7cf9f');
+    }
+    return s;
+  }
+
+  function art(id, expr) {
+    id = BODY[id] ? id : 'pink';
+    expr = EXPR.indexOf(expr) > -1 ? expr : 'idle';
+    var g = GEO[id], key = id + ':' + expr;
+    var head = shape(BODY[id], key + 'body', FILL[id], 2.92, 0.46);
+    var inner = extra(id, key, 'behind') + head + extra(id, key, 'front') +
+      (id === 'cat' ? outline(BODY[id], key + 'body') : '') + face(g, expr, key) + deco(expr, id, key);
+    return wrap(inner, id, expr);
+  }
+
+  /* 5마리 × 4표정을 미리 만들어 둔다(전환할 때 문자열만 갈아 끼우면 됨). */
+  var ART = {};
+  ['pink', 'cat', 'tooth', 'drop', 'cloud'].forEach(function (id) {
+    ART[id] = {};
+    EXPR.forEach(function (e) { ART[id][e] = art(id, e); });
+  });
 
   /* 대장의 발자국을 따라가는 무리 — 튜닝 값 */
   var CFG = {
@@ -209,10 +371,13 @@
   var st = {
     root: null, lang: 'ko', hidden: false, mounted: false, active: false,
     leader: 'cat', followOrder: [], idleBase: 0,
-    nodes: {}, pos: {}, path: [],
+    nodes: {}, pos: {}, path: [], expr: {}, solo: false,
     raf: null, last: 0, dimAt: 0, boundsAt: 0, reduced: false,
     bubbleTimer: null, cycleTimer: null, introTimer: null, introDone: false
   };
+
+  /* 표정 규칙 — 걷는 중 walk · 2초 멈추면 idle · 6초 멈추면 sleep · 탭하면 1.2초 happy */
+  var EXPR_CFG = { walkStop: 2000, sleepStop: 6000, happyMs: 1200 };
 
   /* ---------------- 작은 도우미들 ---------------- */
   function byId(id) {
@@ -224,7 +389,6 @@
     return 'ko';
   }
   function pick(o) { return o ? (o[st.lang] || o.ko || o.en || '') : ''; }
-  function art(id) { return ART[id] || ART.pink; }
   function rand(a, b) { return a + Math.random() * (b - a); }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function dist(x1, y1, x2, y2) { return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)); }
@@ -250,6 +414,17 @@
       vw: vw, vh: vh
     };
     if (b.b - 64 < b.t) b.t = Math.max(6, b.b - 64);
+    if (st.solo) {
+      /* 예약 화면: 아래 고정 '다음' 버튼(.actions)·입력칸을 건드리지 않도록 위쪽 띠에서만 */
+      var actH = 0;
+      var act = document.querySelector('.actions');
+      if (act) {
+        var ar = act.getBoundingClientRect();
+        if (ar.height > 0) actH = Math.max(0, b.vh - ar.top) + 8;
+      }
+      b.b = Math.min(b.b, Math.round(b.vh - tabh - actH));
+      b.b = Math.min(b.b, Math.round(b.t + (b.b - b.t) * 0.55));
+    }
     return b;
   }
 
@@ -290,6 +465,7 @@
   }
 
   function showBubble(id, text, holdMs) {
+    if (st.solo) return;            // 예약 화면에서는 말풍선·액션 버튼 없음
     var node = st.nodes[id];
     if (!node) return;
     var m = byId(id) || {};
@@ -324,15 +500,37 @@
       '<circle cx="21.4" cy="17.4" r="1.2" fill="#ffe9a3"/>' +
     '</svg>';
 
+  /* ---------- 표정 전환용 최소 CSS (style.css 는 건드리지 않는다) ---------- */
+  var STYLE_ID = 'sc-mascot-art-style';
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var css =
+      '.mo-art{display:block;width:100%;height:100%;transform-origin:50% 100%;}' +
+      '.mascots.is-solo .mascot{opacity:.78;}' +
+      '.mascots.is-solo .mascot::after{inset:2px;}' +
+      '.mascots.is-solo .mascot-wrap.is-dim .mascot{opacity:.6;}' +
+      '.mo-art.is-pop{animation:scArtPop .34s cubic-bezier(.34,1.4,.64,1);}' +
+      '@keyframes scArtPop{0%{transform:scale(.96)}58%{transform:scale(1.015)}100%{transform:scale(1)}}' +
+      '@media (prefers-reduced-motion: reduce){.mo-art.is-pop{animation:none !important;}}';
+    var el = document.createElement('style');
+    el.id = STYLE_ID;
+    el.appendChild(document.createTextNode(css));
+    document.head.appendChild(el);
+  }
+
   function build() {
     if (!st.root) return;
     st.root.innerHTML = '';
     st.root.hidden = false;
     st.nodes = {};
+    st.expr = {};
     hideAllBubbles();
     clearTimeout(st.bubbleTimer);
 
+    st.root.classList.toggle('is-solo', st.solo);
+
     if (st.hidden) {
+      if (st.solo) return;   // 예약 화면에서 숨김 상태면 아무것도 그리지 않는다
       var show = document.createElement('button');
       show.type = 'button';
       show.className = 'mascot-show';
@@ -343,7 +541,11 @@
       return;
     }
 
-    MASCOTS.forEach(function (m) {
+    var shown = st.solo
+      ? MASCOTS.filter(function (m) { return m.id === st.leader; })
+      : MASCOTS;
+
+    shown.forEach(function (m) {
       var wrap = document.createElement('div');
       wrap.className = 'mascot-wrap mascot-' + m.id;
       wrap.setAttribute('data-mid', m.id);
@@ -354,7 +556,8 @@
       var btn = document.createElement('div');
       btn.className = 'mascot';
       btn.setAttribute('role', 'button');
-      btn.setAttribute('tabindex', '0');
+      btn.setAttribute('tabindex', st.solo ? '-1' : '0');
+      if (st.solo) btn.setAttribute('aria-hidden', 'true');
       btn.setAttribute('data-act', 'mascot');
       btn.setAttribute('data-mid', m.id);
       btn.setAttribute('aria-label', pick(m.label));
@@ -372,9 +575,14 @@
 
       var bob = document.createElement('span');
       bob.className = 'mascot-bob';
-      bob.innerHTML = m.imgSrc
+
+      /* 표정 그림은 이 안에서만 갈아 끼운다 (튀는 느낌도 여기에만 건다) */
+      var face = document.createElement('span');
+      face.className = 'mo-art';
+      face.innerHTML = m.imgSrc
         ? '<img class="mascot-img" src="' + m.imgSrc + '" alt="">'
-        : art(m.id);
+        : art(m.id, 'idle');
+      bob.appendChild(face);
 
       flip.appendChild(bob);
       hop.appendChild(flip);
@@ -403,18 +611,20 @@
       st.root.appendChild(wrap);
 
       st.nodes[m.id] = {
-        wrap: wrap, mascot: btn, hop: hop, flip: flip,
+        wrap: wrap, mascot: btn, hop: hop, flip: flip, art: face,
         bubble: bub, bubbleText: bubT, bubbleBtn: bubB
       };
     });
 
-    var hide = document.createElement('button');
-    hide.type = 'button';
-    hide.className = 'mascot-hide';
-    hide.setAttribute('data-act', 'mascot-hide');
-    hide.setAttribute('aria-label', '마스코트 숨기기');
-    hide.innerHTML = '×';
-    st.root.appendChild(hide);
+    if (!st.solo) {
+      var hide = document.createElement('button');
+      hide.type = 'button';
+      hide.className = 'mascot-hide';
+      hide.setAttribute('data-act', 'mascot-hide');
+      hide.setAttribute('aria-label', '마스코트 숨기기');
+      hide.innerHTML = '×';
+      st.root.appendChild(hide);
+    }
 
     updateCrown();
     paint();
@@ -468,6 +678,8 @@
     });
     paint();
     dimTick();
+    /* 가만히 서 있는 배치이므로 표정은 차분한 기본으로 */
+    for (var id in st.nodes) setExpr(id, 'idle');
   }
 
   /* 처음엔 글자를 피해 흩어져 서 있다가, 대장이 먼저 걸어 나간다. */
@@ -488,10 +700,12 @@
 
   /* 글자·버튼을 오래 덮지 않도록: 화면에 보이는 주요 요소의 사각형을 모은다. */
   var AVOID_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-desc,.cc-btn,.home-band';
+  var AVOID_SEL_FORM = '.hero-title,.hero-lead,.hero-chips,.stepper,.field,.input,.opt-block,.opt-title,.opt-note,.bk-title,.bk-sub,.actions,.price-lines,.seg,.seg-btn,.room,.chip';
+  function avoidSel() { return st.solo ? (AVOID_SEL + ',' + AVOID_SEL_FORM) : AVOID_SEL; }
   function avoidRects() {
     var out = [];
     try {
-      var list = document.querySelectorAll(AVOID_SEL);
+      var list = document.querySelectorAll(avoidSel());
       for (var i = 0; i < list.length; i++) {
         var r = list[i].getBoundingClientRect();
         if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) out.push(r);
@@ -511,6 +725,27 @@
   /* 목표점 고르기: 가장자리·모서리를 좋아하고, 화면 가운데 위쪽은 피한다. */
   function pickWaypoint(m, p) {
     var b = st.bounds || bounds();
+    if (st.solo) {
+      /* 예약 화면: 화면 가운데(폼) 대신 좌우 가장자리를 조용히 오간다.
+         같은 쪽에 머무는 편(0.8)이라 가운데를 길게 가로지르지 않는다. */
+      var sx2 = Math.max(b.l, b.r - m.size);
+      var sy2 = Math.max(b.t, b.b - m.size);
+      var curLeft = (p.x + m.size / 2) < b.vw / 2;
+      var left = Math.random() < 0.8 ? curLeft : !curLeft;
+      var rects = avoidRects();
+      var pickX = function (isLeft) {
+        return isLeft ? b.l + Math.random() * b.vw * 0.14
+                      : b.r - m.size - Math.random() * b.vw * 0.14;
+      };
+      var cand = null;
+      for (var t2 = 0; t2 < 12; t2++) {
+        var x2 = clamp(pickX(left), b.l, sx2);
+        var y2 = clamp(b.t + Math.random() * (sy2 - b.t), b.t, sy2);
+        cand = { x: x2, y: y2 };
+        if (!hitsRects(x2, y2, m.size, rects, 6)) return cand;
+      }
+      return cand;
+    }
     var maxX = Math.max(b.l, b.r - m.size);
     var maxY = Math.max(b.t, b.b - m.size);
     var minD = dist(p.x, p.y, b.vw / 2, b.vh / 2) * 0.45 + 70;
@@ -547,7 +782,10 @@
   }
 
   function arrive(m, p) {
-    p.rest = rand(m.rest[0], m.rest[1]);
+    /* 가끔은 길게 쉬어 간다 — 그때 6초가 지나면 다같이 졸린 표정이 된다.
+       예약 화면(solo)에서는 폼을 오래 가리지 않도록 짧게만 쉰다. */
+    if (st.solo) p.rest = rand(1300, 3000);
+    else p.rest = Math.random() < 0.3 ? rand(7000, 9000) : rand(m.rest[0], m.rest[1]);
     var w = pickWaypoint(m, p);
     p.tx = w.x; p.ty = w.y;
   }
@@ -610,6 +848,7 @@
   }
 
   function stepFollowers(dt) {
+    if (st.solo) return;
     var lm = byId(st.leader);
     var lp = st.pos[st.leader];
     if (!lm || !lp) return;
@@ -660,6 +899,7 @@
 
   /* 서로 완전히 겹치지 않게 살짝만 밀어 준다 (물리엔진 아님). */
   function separate(dt) {
+    if (st.solo) return;
     var b = st.bounds || bounds();
     var k;
     for (var i = 0; i < MASCOTS.length; i++) {
@@ -687,11 +927,12 @@
   }
 
   var DIM_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-desc,.cc-btn,.home-band,.brand,.lang-toggle,.tabbar,.mascot-hide';
+  function dimSel() { return st.solo ? (DIM_SEL + ',' + AVOID_SEL_FORM) : DIM_SEL; }
 
   function dimTick() {
     var els = [];
     try {
-      var list = document.querySelectorAll(DIM_SEL);
+      var list = document.querySelectorAll(dimSel());
       for (var i = 0; i < list.length; i++) {
         var r = list[i].getBoundingClientRect();
         if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
@@ -733,6 +974,48 @@
     }
   }
 
+  /* ---------------- 표정 ---------------- */
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+
+  /* 그림만 갈아 끼우고, 아주 살짝 튀는 느낌만 준다. */
+  function setExpr(id, expr) {
+    var node = st.nodes[id], m = byId(id);
+    if (!node || !node.art || (m && m.imgSrc)) return;
+    if (st.expr[id] === expr) return;
+    st.expr[id] = expr;
+    node.art.innerHTML = art(id, expr);
+    if (st.reduced) return;
+    node.art.classList.remove('is-pop');
+    void node.art.offsetWidth;      // reflow — 애니메이션을 처음부터
+    node.art.classList.add('is-pop');
+  }
+
+  /* 프레임마다: 움직였는지 보고 표정을 고른다. */
+  function exprTick(ts) {
+    for (var i = 0; i < MASCOTS.length; i++) {
+      var m = MASCOTS[i], p = st.pos[m.id];
+      if (!p) continue;
+      /* 0.8초마다 실제로 6px 넘게 움직였는지 본다 — 미세한 흔들림은 '정지'로 친다. */
+      if (p.sT === undefined) { p.sx = p.x; p.sy = p.y; p.sT = ts; p.lastMove = ts; }
+      else if (ts - p.sT > 800) {
+        if (dist(p.x, p.y, p.sx, p.sy) > 6) p.lastMove = ts;
+        p.sx = p.x; p.sy = p.y; p.sT = ts;
+      }
+
+      var want;
+      var node = st.nodes[m.id];
+      if (p.happyUntil && ts < p.happyUntil) want = 'happy';
+      else if (node && node.bubble && node.bubble.classList.contains('is-on')) want = 'idle'; // 말하는 중엔 잠들지 않는다
+      else if (p.lastMove === undefined || ts - p.lastMove < EXPR_CFG.walkStop) want = 'walk';
+      else if (ts - p.lastMove < EXPR_CFG.sleepStop) want = 'idle';
+      else want = 'sleep';
+
+      setExpr(m.id, want);
+    }
+  }
+
   function loop(ts) {
     if (!st.active) { st.raf = null; return; }
     st.raf = requestAnimationFrame(loop);
@@ -745,6 +1028,7 @@
     stepLeader(dt);
     stepFollowers(dt);
     paint();
+    exprTick(ts);
     if (ts - st.dimAt > 300) { st.dimAt = ts; dimTick(); }
   }
 
@@ -792,7 +1076,7 @@
   /* ---------------- 자동 말풍선 ---------------- */
   function cycle() {
     clearTimeout(st.cycleTimer);
-    if (st.hidden || !st.mounted) return;
+    if (st.hidden || !st.mounted || st.solo) return;
     var wait = rand(9000, 15000);
     st.cycleTimer = setTimeout(function () {
       if (!st.hidden && st.mounted && st.active) {
@@ -832,6 +1116,7 @@
 
       st.bounds = bounds();
       initPositions();
+      injectStyle();
       build();
       reform();
       staticLayout();          // 시작은 글자를 피해 흩어진 자리에서
@@ -872,6 +1157,29 @@
       if (st.mounted) { build(); paint(); }
     },
 
+    /* 예약·예약확인·호텔정보 화면: 대장 한 마리만, 조용히. */
+    setSolo: function (v) {
+      var next = !!v;
+      if (next === st.solo) return;
+      st.solo = next;
+      st.bounds = bounds();
+      var b = st.bounds;
+      for (var id in st.pos) {
+        var m = byId(id), p = st.pos[id];
+        if (!m || !p) continue;
+        p.x = clamp(p.x, b.l, Math.max(b.l, b.r - m.size));
+        p.y = clamp(p.y, b.t, Math.max(b.t, b.b - m.size));
+        p.tx = p.x; p.ty = p.y;
+        p.rest = Math.min(p.rest, 900);
+        p.sT = undefined;
+      }
+      hideAllBubbles();
+      build();
+      paint();
+      if (!st.hidden) cycle();
+    },
+    isSolo: function () { return st.solo; },
+
     setHidden: function (v) {
       st.hidden = !!v;
       try { localStorage.setItem(LS_HIDDEN, st.hidden ? '1' : '0'); } catch (e) {}
@@ -892,7 +1200,7 @@
           st.introDone = true;
           clearTimeout(st.introTimer);
           st.introTimer = setTimeout(function () {
-            if (!st.hidden && st.active && st.mounted) {
+            if (!st.hidden && st.active && st.mounted && !st.solo) {
               var m = byId(st.leader);
               if (m) showBubbleSafe(m.id, pickText(m), 5600);
             }
@@ -909,8 +1217,8 @@
     tap: function (id) {
       var m = byId(id);
       if (!m) return;
-      setLeader(id, true);
       var node = st.nodes[id];
+      if (!st.solo) setLeader(id, true);
       if (node) {
         node.hop.classList.remove('is-hop');
         // reflow로 애니메이션을 다시 시작
@@ -919,7 +1227,12 @@
         setTimeout(function () { node.hop.classList.remove('is-hop'); }, 720);
       }
       var p = st.pos[id];
-      if (p) p.rest = Math.max(p.rest, 620);
+      if (p) {
+        p.rest = Math.max(p.rest, st.solo ? 380 : 620);
+        p.happyUntil = nowMs() + EXPR_CFG.happyMs;
+      }
+      setExpr(id, 'happy');
+      if (st.solo) return;          // 예약 화면: 홉 + happy 만, 화면 이동 없음
       showBubble(id, pickText(m));
     },
 
@@ -929,7 +1242,7 @@
     setLeader: function (id) { setLeader(id); },
 
     /* 다른 화면(케어 카드 등)에서 같은 그림을 쓸 수 있게 내준다. */
-    art: function (id) { return art(id); },
+    art: function (id, expr) { return art(id, expr); },
 
     /* 마스코트의 동작 정보를 돌려준다. */
     get: function (id) { return byId(id); },

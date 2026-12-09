@@ -1168,13 +1168,17 @@
   function updateMascots() {
     var root = document.getElementById('mascots');
     if (!root) return;
-    var on = (state.view === 'home');
+    var home = (state.view === 'home');
+    /* 예약·예약확인·호텔정보에서는 대장 한 마리만 조용히 (관리자 화면은 없음) */
+    var solo = !home && state.view !== 'admin';
+    var on = home || solo;
     if (window.SOOMascots) {
       window.SOOMascots.setLang(state.lang);
+      window.SOOMascots.setSolo(solo);
       window.SOOMascots.setActive(on);
     }
     root.hidden = !on;
-    root.setAttribute('aria-hidden', on ? 'false' : 'true');
+    root.setAttribute('aria-hidden', solo ? 'true' : (on ? 'false' : 'true'));
   }
 
   /* 마스코트를 탭하면 그 아이가 대장이 되고, 폴짝 뛰며 말풍선을 띄운다. */
