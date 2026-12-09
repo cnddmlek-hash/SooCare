@@ -1559,7 +1559,11 @@
       if (!m) return false;
       var text = careText(key, m);
       if (!text) return false;
-      return showBubbleSafe(m.id, text, (opts && opts.ms) || 7200, true);
+      var ms = (opts && opts.ms) || 7200;
+      /* 예약·확인·호텔정보 화면(solo)은 가장자리를 걷는 한 마리뿐이라
+         폼과 살짝 겹쳐도 안내를 건넨다(× 로 바로 접을 수 있다). */
+      if (st.solo) { showBubble(m.id, text, ms, true); return true; }
+      return showBubbleSafe(m.id, text, ms, true);
     },
 
     hideBubble: hideBubble,
