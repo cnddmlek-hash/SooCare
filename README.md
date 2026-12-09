@@ -93,7 +93,7 @@ soocare/
 │  └─ mascots.js       # ★ 마스코트 정의/동작 (이미지·문구·클릭 동작)
 ├─ icons/              # SooCare 아이콘 (svg · 192 · 512 · maskable · apple-touch)
 ├─ manifest.json       # PWA (start_url/scope: './' — 저장소 이름 대소문자와 무관)
-├─ sw.js               # 서비스워커 (캐시 이름 soocare-v5)
+├─ sw.js               # 서비스워커 (캐시 이름 soocare-v6)
 ├─ Code.gs             # 구글 시트 백엔드
 ├─ preview.html        # 390×844 미리보기 (자동 클릭 스크립트)
 └─ robots.txt
@@ -119,7 +119,7 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages -f 'source[branch]=main' -f 'so
 
 배포 주소: `https://cnddmlek-hash.github.io/SooCare/`
 
-수정 후에는 `sw.js` 의 `CACHE = 'soocare-v5'` 숫자를 올려 주세요(예: `v6`). 그래야 기기에 저장된
+수정 후에는 `sw.js` 의 `CACHE = 'soocare-v6'` 숫자를 올려 주세요(예: `v7`). 그래야 기기에 저장된
 옛 화면이 아니라 새 화면이 뜹니다.
 
 ---
