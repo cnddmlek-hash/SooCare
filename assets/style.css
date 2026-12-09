@@ -2245,3 +2245,12 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   body.view-book .step[data-step="2"] .care-desc{ font-size:13.5px; }
   body.view-book .step[data-step="2"] .care-title{ font-size:15px; }
 }
+
+/* 한글 카드 제목·설명은 단어 중간에서 끊기지 않게 (넓은 화면 4열 카드 포함) */
+.care-title, .care-area, .care-desc,
+.cc-title, .cc-desc,
+.check-title, .check-sub,
+.opt-title, .opt-note,
+.room-name, .bk-title, .bk-sub,
+.tag, .st-label, .page-title, .done-title,
+.h2, .h3{ word-break:keep-all; }
