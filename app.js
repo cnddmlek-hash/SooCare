@@ -220,8 +220,8 @@
       tabHome: 'ホーム', tabBook: '予約', tabMy: '予約確認', tabInfo: 'ホテル情報',
 
       /* --- 紹介ホームページ --- */
-      homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
-      homeHeroTitle: '治療も、美容も、癒しも。\n釜山で、ひとつの滞在で。',
+      homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
+      homeHeroTitle: '治療も、美容も、癒しも。\n韓国で、ひとつの滞在で。',
       homeHeroLead: '金海空港から約29分。梁山の静かなホテルを拠点に、釜山の提携歯科・皮膚科とご宿泊をまとめてご予約。',
       homeCtaMain: '予約をはじめる',
       homeCtaSub: '3つのケアを見る',
@@ -249,7 +249,7 @@
       homeRoomsBtn: '客室を見る',
       homeBandTitle: 'いま、SooCareで予約する',
       homeBandLead: 'ご相談は4言語で。予約は6ステップで完了します。',
-      homeFootTag: 'SooCare — Busan Dental, Beauty & Stay',
+      homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: '提携先・料金は確定後にご案内します。',
       homeFootInfo: 'ホテル情報', homeFootAdmin: 'スタッフ用',
       scrollHint: '下へスクロールして3つのケアを',
@@ -397,8 +397,8 @@
       tabHome: '首页', tabBook: '预订', tabMy: '预订查询', tabInfo: '酒店信息',
 
       /* --- 介绍首页 --- */
-      homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
-      homeHeroTitle: '治疗、美容、疗愈，\n在釜山一次安排。',
+      homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
+      homeHeroTitle: '治疗、美容、疗愈，\n在韩国一次安排。',
       homeHeroLead: '距金海机场约29分钟。以梁山静谧酒店为据点，一并预订釜山合作牙科、皮肤科与住宿。四种语言服务。',
       homeCtaMain: '开始预订',
       homeCtaSub: '查看三大护理',
@@ -426,7 +426,7 @@
       homeRoomsBtn: '查看客房',
       homeBandTitle: '现在，用 SooCare 预订',
       homeBandLead: '四种语言咨询，六个步骤完成预订。',
-      homeFootTag: 'SooCare — Busan Dental, Beauty & Stay',
+      homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: '合作机构与费用将在预订后与您确认。',
       homeFootInfo: '酒店信息', homeFootAdmin: '员工用',
       scrollHint: '向下滑动查看三大护理',
@@ -574,8 +574,8 @@
       tabHome: 'Home', tabBook: 'Book', tabMy: 'My Booking', tabInfo: 'Hotel',
 
       /* --- Landing page --- */
-      homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
-      homeHeroTitle: 'Treatment, beauty\n& rest in Busan.',
+      homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
+      homeHeroTitle: 'Treatment, beauty\n& rest in Korea.',
       homeHeroLead: '29 min from Gimhae Airport. Stay in quiet Yangsan and book partner dental and skin care in Busan.',
       homeCtaMain: 'Start booking',
       homeCtaSub: 'See the three cares',
@@ -603,12 +603,12 @@
       homeRoomsBtn: 'See rooms',
       homeBandTitle: 'Book with SooCare today',
       homeBandLead: 'Four languages for your questions. Six steps to book.',
-      homeFootTag: 'SooCare — Busan Dental, Beauty & Stay',
+      homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: 'Partners and rates are confirmed with you after booking.',
       homeFootInfo: 'Hotel info', homeFootAdmin: 'Staff',
       scrollHint: 'Scroll for the three cares',
 
-      heroTitle: 'Treatment, beauty and rest.\nOne stay in Busan.',
+      heroTitle: 'Treatment, beauty and rest.\nOne stay in Korea.',
       heroLead: 'About 29 minutes by car from Gimhae International Airport. Based at a quiet hotel in Yangsan, book a consultation at a partner dental or skin clinic in Busan together with your stay.',
       chipAirport: '29 min from airport', chipDongnae: 'Dongnae 35 min', chipNampo: 'Nampo 42 min', chipRooms: '82 rooms',
 
@@ -751,8 +751,8 @@
       tabHome: '홈', tabBook: '예약', tabMy: '예약확인', tabInfo: '호텔정보',
 
       /* --- 소개 홈페이지 --- */
-      homeHeroEyebrow: 'BUSAN · DENTAL / BEAUTY / STAY',
-      homeHeroTitle: '치료도, 미용도, 힐링도\n부산에서 한 번에',
+      homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
+      homeHeroTitle: '치료도, 미용도, 힐링도\n한국에서, 한 번의 숙박으로',
       homeHeroLead: '김해공항에서 29분, 양산의 조용한 호텔에서. 부산 제휴 치과·피부 상담과 숙박을 한 번에.',
       homeCtaMain: '예약 시작하기',
       homeCtaSub: '3대 케어 보기',
@@ -780,7 +780,7 @@
       homeRoomsBtn: '객실 보기',
       homeBandTitle: '지금, SooCare로 예약하세요',
       homeBandLead: '상담은 4개 국어로, 예약은 6단계면 끝납니다.',
-      homeFootTag: 'SooCare — Busan Dental, Beauty & Stay',
+      homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: '제휴처·요금은 예약 후 확정해 안내해 드립니다.',
       homeFootInfo: '호텔 정보', homeFootAdmin: '관리자 모드',
       scrollHint: '아래로 내려 3대 케어를 확인하세요',
@@ -1502,7 +1502,7 @@
     var html = '';
     if (state.step === 1) {
       html += '<section class="hero">' +
-        '<p class="hero-eyebrow">SOOCARE · BUSAN</p>' +
+        '<p class="hero-eyebrow">SOOCARE · KOREA</p>' +
         '<h1 class="hero-title">' + nl2br(t('heroTitle')) + '</h1>' +
         '<p class="hero-lead">' + esc(t('heroLead')) + '</p>' +
         '<div class="hero-chips">' +
@@ -1567,6 +1567,7 @@
     var n = nightsOf(state.checkin, state.checkout);
     return '<section class="card">' +
       '<div class="card-head"><h2 class="h2"><span class="num">1</span>' + esc(t('s1Title')) + '</h2></div>' +
+      '<div class="s1-body">' +
       '<div class="date-grid">' +
       '<label class="field"><span class="field-label">' + esc(t('checkin')) + '</span>' +
       '<input class="input" type="date" data-act="date" data-k="checkin" value="' + state.checkin + '" min="' + todayISO() + '"></label>' +
@@ -1575,9 +1576,10 @@
       '</div>' +
       '<div class="nights-badge">' + ICON.info + ' <b>' + esc(nightsText(n)) + '</b> ' +
       ' <span style="color:#b09692">· ' + fmtDate(state.checkin) + ' → ' + fmtDate(state.checkout) + '</span></div>' +
-      '<div style="margin-top:6px">' +
+      '<div class="s1-guests">' +
       counterRow('adults', t('adults'), t('adultsSub'), 1, 6) +
       counterRow('children', t('children'), t('childrenSub'), 0, 6) +
+      '</div>' +
       '</div>' +
       '<p class="hint">' + esc(t('childFeeNote')) + '</p>' +
       '</section>' +
@@ -1700,19 +1702,19 @@
     return '<section class="card">' +
       '<div class="card-head"><h2 class="h2"><span class="num">4</span>' + esc(t('s4Title')) + '</h2></div>' +
 
-      '<div class="opt-block">' +
+      '<div class="opt-block opt-transfer">' +
       '<div class="opt-head"><div><div class="opt-title">' + esc(t('transferTitle')) + '</div>' +
       '<div class="opt-note">' + esc(t('transferSub')) + '</div></div></div>' +
       seg('airport', [['none', t('transferNone')], ['round', t('transferRound')], ['pickup', t('transferPickup')], ['drop', t('transferDrop')]], state.opt.airport, false) +
       '</div>' +
 
-      '<div class="opt-block">' +
+      '<div class="opt-block opt-clinic">' +
       '<div class="opt-head"><div><div class="opt-title">' + esc(t('clinicTransferTitle')) + '</div>' +
       '<div class="opt-note">' + esc(clinicDisabled ? t('clinicOff') : t('clinicTransferSub')) + '</div></div></div>' +
       seg('clinic', [['none', t('clinicNone')], ['round', t('clinicRound')], ['one', t('clinicOne')]], state.opt.clinic, clinicDisabled) +
       '</div>' +
 
-      '<div class="opt-block">' +
+      '<div class="opt-block opt-breakfast">' +
       '<div class="opt-title" style="margin-bottom:3px">' + esc(t('breakfastTitle')) + '</div>' +
       '<div class="opt-note" style="margin-bottom:10px">' + esc(t('breakfastSub')) + '</div>' +
       '<div class="check-row' + (state.opt.breakfast ? ' is-on' : '') + '" data-act="toggle" data-k="breakfast" role="checkbox" aria-checked="' + state.opt.breakfast + '" tabindex="0">' +
@@ -1738,6 +1740,9 @@
 
     return '<section class="card">' +
       '<div class="card-head"><h2 class="h2"><span class="num">5</span>' + esc(t('s5Title')) + '</h2></div>' +
+      '<div class="form-grid">' +
+
+      '<div class="form-col">' +
       '<div class="field-row">' +
       '<label class="field' + (er.name ? ' is-error' : '') + '"><span class="field-label">' + esc(t('nameLabel')) + ' <span class="req">' + esc(t('reqTag')) + '</span></span>' +
       '<input class="input" type="text" autocomplete="name" data-g="name" value="' + esc(g.name) + '" placeholder="' + esc(t('namePh')) + '">' +
@@ -1760,12 +1765,14 @@
         '<label class="field"><span class="field-label">' + esc(g.messenger) + ' ID <span class="opt">' + esc(t('recTag')) + '</span></span>' +
         '<input class="input" type="text" data-g="msgId" value="' + esc(g.msgId) + '" placeholder="' + esc(g.messenger) + ' ID" autocomplete="off">' +
         '<span class="hint" style="margin-top:0">' + esc(t('lineHint')) + '</span></label></div>' : '') +
+      '</div>' +
+
+      '<div class="form-col">' +
       '<div class="field-row">' +
       '<label class="field' + (er.email ? ' is-error' : '') + '"><span class="field-label">' + esc(t('emailLabel')) + ' <span class="opt">' + esc(g.messenger === 'Email' ? t('reqTag') : t('optTag')) + '</span></span>' +
       '<input class="input" type="email" inputmode="email" autocomplete="email" data-g="email" value="' + esc(g.email) + '" placeholder="' + esc(t('emailPh')) + '">' +
       (er.email ? '<span class="err">' + esc(er.email) + '</span>' : '') + '</label>' +
       '</div>' +
-      '<p class="hint" style="margin:-4px 0 0">' + esc(t('contactRule')) + (er.contact ? ' <span class="err">' + esc(er.contact) + '</span>' : '') + '</p>' +
       '<div class="field-row">' +
       '<label class="field' + (er.phone ? ' is-error' : '') + '"><span class="field-label">' + esc(t('phoneLabel')) + ' <span class="req">' + esc(t('reqTag')) + '</span></span>' +
       '<input class="input" type="tel" inputmode="tel" autocomplete="tel" data-g="phone" value="' + esc(g.phone) + '" placeholder="' + esc(t('phonePh')) + '">' +
@@ -1775,6 +1782,10 @@
       '<label class="field"><span class="field-label">' + esc(t('arrivalLabel')) + ' <span class="opt">' + esc(t('optTag')) + '</span></span>' +
       '<select class="select" data-g="arrival">' + arrOpts + '</select></label>' +
       '</div>' +
+      '</div>' +
+
+      '</div>' +
+      '<p class="hint" style="margin:-4px 0 0">' + esc(t('contactRule')) + (er.contact ? ' <span class="err">' + esc(er.contact) + '</span>' : '') + '</p>' +
       '<div class="field-row">' +
       '<label class="field"><span class="field-label">' + esc(t('requestsLabel')) + ' <span class="opt">' + esc(t('optTag')) + '</span></span>' +
       '<textarea class="textarea" data-g="requests" placeholder="' + esc(t('requestsPh')) + '">' + esc(g.requests) + '</textarea></label>' +
@@ -1809,6 +1820,8 @@
     return notice + '<section class="card">' +
       '<div class="card-head"><h2 class="h2"><span class="num">6</span>' + esc(t('s6Title')) + '</h2></div>' +
 
+      '<div class="sum-grid"><div class="sum-col">' +
+
       '<div class="sum-section">' +
       '<div class="sum-section-head"><span class="sum-section-title">' + esc(t('secStay')) + '</span>' +
       '<button type="button" class="sum-edit" data-act="step" data-n="1">' + esc(t('edit')) + '</button></div>' +
@@ -1831,6 +1844,8 @@
       sumRow(t('nightsLabel'), nightsText(n)) +
       '</div></div>' +
 
+      '</div><div class="sum-col">' +
+
       '<div class="sum-section">' +
       '<div class="sum-section-head"><span class="sum-section-title">' + esc(t('secOptions')) + '</span>' +
       '<button type="button" class="sum-edit" data-act="step" data-n="4">' + esc(t('edit')) + '</button></div>' +
@@ -1849,7 +1864,9 @@
       (state.guest.requests ? sumRow(t('requestsLabel'), nl2br(state.guest.requests)) : '') +
       '</div></div>' +
 
-      '<div class="sum-section">' +
+      '</div></div>' +
+
+      '<div class="sum-section sum-price">' +
       '<div class="sum-section-head"><span class="sum-section-title">' + esc(t('secPrice')) + '</span></div>' +
       '<div class="sum">' +
       '<div class="sum-row small"><span class="sum-label">' + esc(pickLang(r).name) + '</span><span class="sum-value">' + esc(priceMain(c.roomTotal)) + ' <small style="color:#b09692;font-weight:600">' + esc(priceSub(c.roomTotal)) + '</small></span></div>' +
