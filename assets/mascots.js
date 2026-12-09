@@ -487,7 +487,7 @@
   }
 
   /* 글자·버튼을 오래 덮지 않도록: 화면에 보이는 주요 요소의 사각형을 모은다. */
-  var AVOID_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-btn,.home-band';
+  var AVOID_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-desc,.cc-btn,.home-band';
   function avoidRects() {
     var out = [];
     try {
@@ -686,7 +686,7 @@
     }
   }
 
-  var DIM_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-btn,.home-band,.brand,.lang-toggle,.tabbar,.mascot-hide';
+  var DIM_SEL = '.hh-title,.hh-lead,.hh-kicker,.hh-cta,.btn,.cc-title,.cc-desc,.cc-btn,.home-band,.brand,.lang-toggle,.tabbar,.mascot-hide';
 
   function dimTick() {
     var els = [];
