@@ -449,8 +449,7 @@
       body += '<div class="card" style="border-color:#f7d7d5;background:#fff8f7">' +
         '<h2 style="color:#c24f49;margin-bottom:4px">불러오지 못했습니다</h2>' +
         '<p class="note" style="margin:0">' + esc(S.error) + '</p></div>';
-    }
-    if (S.busy && !S.bookings.length) {
+    } else if (S.busy && !S.bookings.length) {
       body += '<div class="empty"><b>불러오는 중…</b>잠시만 기다려 주세요.</div>';
     } else {
       body += '<div id="bkList">' + cards() + '</div>';
@@ -739,7 +738,13 @@
     guarded(apiPost({ action: 'delete', token: S.token, no: no, confirm: true })).then(function (res) {
       if (res && res.ok) {
         S.bookings = S.bookings.filter(function (x) { return x.no !== no; });
-        closeSheet();
+        $('sheetBody').innerHTML = '';
+        $('sheet').classList.remove('on');
+        $('sheet').hidden = true;
+        $('scrim').classList.remove('on');
+        $('scrim').hidden = true;
+        document.body.style.overflow = '';
+        S.detail = null;
         render();
         toast('삭제했습니다.');
       } else {

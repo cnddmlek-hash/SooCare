@@ -88,6 +88,7 @@ a{ color:var(--brand-deep); }
   padding:0 0 0 .42em;
   outline:none;
 }
+.pin::placeholder{ font-size:13px; letter-spacing:normal; color:#cbb6af; font-weight:700; }
 .pin:focus{ border-color:var(--brand-2); box-shadow:0 0 0 4px var(--brand-soft); }
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
@@ -392,9 +393,10 @@ main{ padding:12px 12px calc(84px + env(safe-area-inset-bottom)); max-width:620p
 }
 .eff{ font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5; word-break:break-word; }
 .save-bar{
-  position:sticky; bottom:0; z-index:5;
-  padding:10px 0 2px;
-  background:linear-gradient(to top,var(--bg) 62%,rgba(253,244,238,0));
+  position:sticky; z-index:5;
+  bottom:calc(72px + env(safe-area-inset-bottom));
+  padding:10px 0 10px;
+  background:linear-gradient(to top,var(--bg) 58%,rgba(253,244,238,.92) 82%,rgba(253,244,238,0));
 }
 
 /* ---------- 토스트 ---------- */
