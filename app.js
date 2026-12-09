@@ -1870,9 +1870,9 @@
       '<div class="sum-section sum-price">' +
       '<div class="sum-section-head"><span class="sum-section-title">' + esc(t('secPrice')) + '</span></div>' +
       '<div class="sum">' +
-      '<div class="sum-row small"><span class="sum-label">' + esc(pickLang(r).name) + '</span><span class="sum-value">' + esc(priceMain(c.roomTotal)) + ' <small style="color:#b09692;font-weight:600">' + esc(priceSub(c.roomTotal)) + '</small></span></div>' +
-      (c.extraAdults > 0 ? '<div class="sum-row small"><span class="sum-label">' + esc(t('extraGuests')) + '</span><span class="sum-value">' + esc(priceMain(c.extraFee)) + ' <small style="color:#b09692;font-weight:600">' + esc(priceSub(c.extraFee)) + '</small></span></div>' : '') +
-      (c.breakfastFee > 0 ? '<div class="sum-row small"><span class="sum-label">' + esc(t('breakfastShort')) + '</span><span class="sum-value">' + esc(priceMain(c.breakfastFee)) + ' <small style="color:#b09692;font-weight:600">' + esc(priceSub(c.breakfastFee)) + '</small></span></div>' : '') +
+      '<div class="sum-row small"><span class="sum-label">' + esc(pickLang(r).name) + '</span><span class="sum-value">' + esc(priceMain(c.roomTotal)) + ' <small class="sum-sub">' + esc(priceSub(c.roomTotal)) + '</small></span></div>' +
+      (c.extraAdults > 0 ? '<div class="sum-row small"><span class="sum-label">' + esc(t('extraGuests')) + '</span><span class="sum-value">' + esc(priceMain(c.extraFee)) + ' <small class="sum-sub">' + esc(priceSub(c.extraFee)) + '</small></span></div>' : '') +
+      (c.breakfastFee > 0 ? '<div class="sum-row small"><span class="sum-label">' + esc(t('breakfastShort')) + '</span><span class="sum-value">' + esc(priceMain(c.breakfastFee)) + ' <small class="sum-sub">' + esc(priceSub(c.breakfastFee)) + '</small></span></div>' : '') +
       '<div class="sum-row total"><span class="sum-label">' + esc(t('totalLabel')) + '</span>' +
       '<span class="sum-value">' + esc(priceMain(c.total)) + '<small>' + esc(priceSub(c.total)) + '</small></span></div>' +
       '</div>' +
@@ -1924,7 +1924,7 @@
       sumRow(t('secStay'), fmtDate(b.checkin) + ' → ' + fmtDate(b.checkout) + ' · ' + nightsText(b.nights)) +
       sumRow(t('secRoom'), esc(roomLabel(b))) +
       sumRow(t('secCare'), esc(careLabel(b))) +
-      sumRow(t('totalLabel'), esc(priceMain(b.price.total)) + ' <small style="color:#b09692;font-weight:600">' + esc(priceSub(b.price.total)) + '</small>') +
+      sumRow(t('totalLabel'), esc(priceMain(b.price.total)) + ' <small class="sum-sub">' + esc(priceSub(b.price.total)) + '</small>') +
       '</div>' +
       '<div class="note" style="margin-top:12px">' + ICON.info + '<span>' + esc(t('doneNote')) + '</span></div>' +
       '</div>' +

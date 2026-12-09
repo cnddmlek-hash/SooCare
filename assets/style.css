@@ -881,11 +881,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{ opacity:.5; cursor:pointe
 .sum-row:last-child{ border-bottom:0; }
 .sum-label{ color:#9c827b; flex:0 0 auto; min-width:70px; font-size:13.5px; font-weight:600; }
 .sum-value{ flex:1; text-align:right; font-weight:700; word-break:break-word; }
+.sum-sub{ color:#b09692; font-weight:600; }
 .sum-row.small .sum-value{ font-size:13.5px; font-weight:600; }
 .sum-row.total{ background:#fffdfb; padding:14px 13px; }
 .sum-row.total .sum-label{ font-size:14px; color:var(--ink-2); font-weight:800; }
 .sum-row.total .sum-value{ font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--brand-deep); }
-.sum-row.total .sum-value small{ display:block; font-size:12.5px; color:#b8a09a; font-weight:600; letter-spacing:0; margin-top:2px; }
+.sum-row.total .sum-value small{ display:block; font-size:12.5px; color:#b8a09a; letter-spacing:0; margin-top:2px; }
 .sum-edit{
   flex:0 0 auto;
   border:0;
@@ -2404,212 +2405,82 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
 .h2, .h3{ word-break:keep-all; }
 
 /* ============================================================
-   중국어·일본어 — 한자 획이 뭉개지지 않게 굵기 완화
+   中文 · 日本語 — 한자 전용 가는 폰트 + 굵기 절반 이하로 경량화
    ------------------------------------------------------------
-   한국어용 둥근 고딕(M PLUS Rounded 1c)+굵은 weight 조합은
-   한자(漢字)가 많은 中文·日本語 화면에서 획이 붙어 보인다.
-   → 굵은 글씨(700~900)를 한 단계씩 낮춘다:
-      제목·카드 제목 800 → 600, 라벨·버튼 700 → 500.
-   본문 400 계열과 숫자(가격, 시간)는 그대로 둔다.
-   style.css 마지막에 두어 모든 규칙을 덮는다.
+   한국어(ko) 화면은 Jua + M PLUS Rounded 1c 와 기존 굵기를 그대로 둔다.
+   中文·日本語는 한자 획이 두꺼운 둥근 고딕 대신 Noto Sans JP/SC
+   (300·400·500)로 그리고, 굵기 상한을 500 으로 낮춘다.
+      · 큰 디스플레이 제목 · 긴 설명 문단        300
+      · 카드 제목·라벨·본문                       400
+      · 버튼·작은 대문자 라벨·핵심 숫자           500
+   style.css 마지막에 두어 앞의 모든 규칙을 덮는다.
    ============================================================ */
 
-html[lang="zh"] body,
-html[lang="ja"] body{
+html[lang="ja"]{
+  --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic",
+          "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-d: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+html[lang="zh"]{
+  --font: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-d: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+html[lang="ja"] body,
+html[lang="zh"] body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
 }
 
-/* 中文 */
-  html[lang="zh"] .brand-eyebrow{ font-weight:600; }
-  html[lang="zh"] .brand-name{ font-weight:600; }
-  html[lang="zh"] .lang-toggle button{ font-weight:500; }
-  html[lang="zh"] .tab{ font-weight:500; }
-  html[lang="zh"] .hero-eyebrow{ font-weight:600; }
-  html[lang="zh"] .hero-title{ font-weight:600; }
-  html[lang="zh"] .chip{ font-weight:500; }
-  html[lang="zh"] .st-num{ font-weight:600; }
-  html[lang="zh"] .st-label{ font-weight:500; }
-  html[lang="zh"] .h2{ font-weight:600; }
-  html[lang="zh"] .h2 .num{ font-weight:600; }
-  html[lang="zh"] .h3{ font-weight:600; }
-  html[lang="zh"] .field-label{ font-weight:500; }
-  html[lang="zh"] .req{ font-weight:600; }
-  html[lang="zh"] .opt{ font-weight:500; }
-  html[lang="zh"] .err{ font-weight:500; }
-  html[lang="zh"] .counter-label{ font-weight:600; }
-  html[lang="zh"] .counter-val{ font-weight:600; }
-  html[lang="zh"] .care-title{ font-weight:600; }
-  html[lang="zh"] .care-area{ font-weight:500; }
-  html[lang="zh"] .tag{ font-weight:500; }
-  html[lang="zh"] .flow-title{ font-weight:600; }
-  html[lang="zh"] .flow-node{ font-weight:600; }
-  html[lang="zh"] .flow-time{ font-weight:600; }
-  html[lang="zh"] .filter{ font-weight:500; }
-  html[lang="zh"] .room-name{ font-weight:600; }
-  html[lang="zh"] .room-badge{ font-weight:600; }
-  html[lang="zh"] .room-rate{ font-weight:600; }
-  html[lang="zh"] .room-off-note{ font-weight:600; }
-  html[lang="zh"] .opt-title{ font-weight:600; }
-  html[lang="zh"] .opt-price{ font-weight:600; }
-  html[lang="zh"] .seg-btn{ font-weight:500; }
-  html[lang="zh"] .check-price{ font-weight:600; }
-  html[lang="zh"] .msg-chip{ font-weight:500; }
-  html[lang="zh"] .check-title{ font-weight:600; }
-  html[lang="zh"] .sum-value{ font-weight:500; }
-  html[lang="zh"] .sum-row.total .sum-label{ font-weight:600; }
-  html[lang="zh"] .sum-row.total .sum-value{ font-weight:600; }
-  html[lang="zh"] .sum-edit{ font-weight:600; }
-  html[lang="zh"] .sum-section-title{ font-weight:600; }
-  html[lang="zh"] .price-line b{ font-weight:500; }
-  html[lang="zh"] .btn{ font-weight:600; }
-  html[lang="zh"] .btn-sub{ font-weight:500; }
-  html[lang="zh"] .done-title{ font-weight:600; }
-  html[lang="zh"] .done-no span{ font-weight:600; }
-  html[lang="zh"] .page-eyebrow{ font-weight:600; }
-  html[lang="zh"] .page-title{ font-weight:600; }
-  html[lang="zh"] .bk-no{ font-weight:600; }
-  html[lang="zh"] .status{ font-weight:600; }
-  html[lang="zh"] .bk-title{ font-weight:600; }
-  html[lang="zh"] .bk-row b{ font-weight:500; }
-  html[lang="zh"] .empty-title{ font-weight:600; }
-  html[lang="zh"] .info-hero .h-tag{ font-weight:600; }
-  html[lang="zh"] .info-hero .stars{ font-weight:500; }
-  html[lang="zh"] .info-item .k{ font-weight:600; }
-  html[lang="zh"] .info-item .v{ font-weight:600; }
-  html[lang="zh"] .access-time{ font-weight:600; }
-  html[lang="zh"] .pill{ font-weight:500; }
-  html[lang="zh"] .contact-link{ font-weight:500; }
-  html[lang="zh"] .footer button{ font-weight:500; }
-  html[lang="zh"] .admin-bar h2{ font-weight:600; }
-  html[lang="zh"] .admin-bar .badge{ font-weight:600; }
-  html[lang="zh"] .admin-bar .mode{ font-weight:600; }
-  html[lang="zh"] .admin-bar button{ font-weight:500; }
-  html[lang="zh"] .admin-stat b{ font-weight:600; }
-  html[lang="zh"] .admin-stat span{ font-weight:500; }
-  html[lang="zh"] .admin-card .no{ font-weight:600; }
-  html[lang="zh"] .admin-card .who{ font-weight:600; }
-  html[lang="zh"] .admin-card .money{ font-weight:600; }
-  html[lang="zh"] .admin-card summary{ font-weight:500; }
-  html[lang="zh"] .toast{ font-weight:500; }
-  html[lang="zh"] .hh-eyebrow{ font-weight:600; }
-  html[lang="zh"] .hh-chips .chip{ font-weight:500; }
-  html[lang="zh"] .sec-eyebrow{ font-weight:600; }
-  html[lang="zh"] .cc-kicker{ font-weight:600; }
-  html[lang="zh"] .cc-title{ font-weight:600; }
-  html[lang="zh"] .cc-btn{ font-weight:600; }
-  html[lang="zh"] .route-line b{ font-weight:600; }
-  html[lang="zh"] .rl-time{ font-weight:600; }
-  html[lang="zh"] .room-tease{ font-weight:500; }
-  html[lang="zh"] .hf-brand{ font-weight:600; }
-  html[lang="zh"] .hf-links button, html[lang="zh"] .hf-links a{ font-weight:500; }
-  html[lang="zh"] .mascot-bubble{ font-weight:500; }
-  html[lang="zh"] .mb-a{ font-weight:600; }
-  html[lang="zh"] .mascot-hide, html[lang="zh"] .mascot-show{ font-weight:500; }
-  html[lang="zh"] .ab-label{ font-weight:600; }
-  html[lang="zh"] .ab-name{ font-weight:600; }
-  html[lang="zh"] .ab-change{ font-weight:600; }
-  html[lang="zh"] .ab-title{ font-weight:600; }
-  html[lang="zh"] .ab-item-name{ font-weight:600; }
-  html[lang="zh"] .ab-tick{ font-weight:600; }
-  html[lang="zh"] .mb-x{ font-weight:600; }
-  html[lang="zh"] .clinic-name{ font-weight:600; }
-  html[lang="zh"] .prep-banner b{ font-weight:600; }
-  html[lang="zh"] .submit-note b{ font-weight:600; }
-/* 日本語 */
-  html[lang="ja"] .brand-eyebrow{ font-weight:600; }
-  html[lang="ja"] .brand-name{ font-weight:600; }
-  html[lang="ja"] .lang-toggle button{ font-weight:500; }
-  html[lang="ja"] .tab{ font-weight:500; }
-  html[lang="ja"] .hero-eyebrow{ font-weight:600; }
-  html[lang="ja"] .hero-title{ font-weight:600; }
-  html[lang="ja"] .chip{ font-weight:500; }
-  html[lang="ja"] .st-num{ font-weight:600; }
-  html[lang="ja"] .st-label{ font-weight:500; }
-  html[lang="ja"] .h2{ font-weight:600; }
-  html[lang="ja"] .h2 .num{ font-weight:600; }
-  html[lang="ja"] .h3{ font-weight:600; }
-  html[lang="ja"] .field-label{ font-weight:500; }
-  html[lang="ja"] .req{ font-weight:600; }
-  html[lang="ja"] .opt{ font-weight:500; }
-  html[lang="ja"] .err{ font-weight:500; }
-  html[lang="ja"] .counter-label{ font-weight:600; }
-  html[lang="ja"] .counter-val{ font-weight:600; }
-  html[lang="ja"] .care-title{ font-weight:600; }
-  html[lang="ja"] .care-area{ font-weight:500; }
-  html[lang="ja"] .tag{ font-weight:500; }
-  html[lang="ja"] .flow-title{ font-weight:600; }
-  html[lang="ja"] .flow-node{ font-weight:600; }
-  html[lang="ja"] .flow-time{ font-weight:600; }
-  html[lang="ja"] .filter{ font-weight:500; }
-  html[lang="ja"] .room-name{ font-weight:600; }
-  html[lang="ja"] .room-badge{ font-weight:600; }
-  html[lang="ja"] .room-rate{ font-weight:600; }
-  html[lang="ja"] .room-off-note{ font-weight:600; }
-  html[lang="ja"] .opt-title{ font-weight:600; }
-  html[lang="ja"] .opt-price{ font-weight:600; }
-  html[lang="ja"] .seg-btn{ font-weight:500; }
-  html[lang="ja"] .check-price{ font-weight:600; }
-  html[lang="ja"] .msg-chip{ font-weight:500; }
-  html[lang="ja"] .check-title{ font-weight:600; }
-  html[lang="ja"] .sum-value{ font-weight:500; }
-  html[lang="ja"] .sum-row.total .sum-label{ font-weight:600; }
-  html[lang="ja"] .sum-row.total .sum-value{ font-weight:600; }
-  html[lang="ja"] .sum-edit{ font-weight:600; }
-  html[lang="ja"] .sum-section-title{ font-weight:600; }
-  html[lang="ja"] .price-line b{ font-weight:500; }
-  html[lang="ja"] .btn{ font-weight:600; }
-  html[lang="ja"] .btn-sub{ font-weight:500; }
-  html[lang="ja"] .done-title{ font-weight:600; }
-  html[lang="ja"] .done-no span{ font-weight:600; }
-  html[lang="ja"] .page-eyebrow{ font-weight:600; }
-  html[lang="ja"] .page-title{ font-weight:600; }
-  html[lang="ja"] .bk-no{ font-weight:600; }
-  html[lang="ja"] .status{ font-weight:600; }
-  html[lang="ja"] .bk-title{ font-weight:600; }
-  html[lang="ja"] .bk-row b{ font-weight:500; }
-  html[lang="ja"] .empty-title{ font-weight:600; }
-  html[lang="ja"] .info-hero .h-tag{ font-weight:600; }
-  html[lang="ja"] .info-hero .stars{ font-weight:500; }
-  html[lang="ja"] .info-item .k{ font-weight:600; }
-  html[lang="ja"] .info-item .v{ font-weight:600; }
-  html[lang="ja"] .access-time{ font-weight:600; }
-  html[lang="ja"] .pill{ font-weight:500; }
-  html[lang="ja"] .contact-link{ font-weight:500; }
-  html[lang="ja"] .footer button{ font-weight:500; }
-  html[lang="ja"] .admin-bar h2{ font-weight:600; }
-  html[lang="ja"] .admin-bar .badge{ font-weight:600; }
-  html[lang="ja"] .admin-bar .mode{ font-weight:600; }
-  html[lang="ja"] .admin-bar button{ font-weight:500; }
-  html[lang="ja"] .admin-stat b{ font-weight:600; }
-  html[lang="ja"] .admin-stat span{ font-weight:500; }
-  html[lang="ja"] .admin-card .no{ font-weight:600; }
-  html[lang="ja"] .admin-card .who{ font-weight:600; }
-  html[lang="ja"] .admin-card .money{ font-weight:600; }
-  html[lang="ja"] .admin-card summary{ font-weight:500; }
-  html[lang="ja"] .toast{ font-weight:500; }
-  html[lang="ja"] .hh-eyebrow{ font-weight:600; }
-  html[lang="ja"] .hh-chips .chip{ font-weight:500; }
-  html[lang="ja"] .sec-eyebrow{ font-weight:600; }
-  html[lang="ja"] .cc-kicker{ font-weight:600; }
-  html[lang="ja"] .cc-title{ font-weight:600; }
-  html[lang="ja"] .cc-btn{ font-weight:600; }
-  html[lang="ja"] .route-line b{ font-weight:600; }
-  html[lang="ja"] .rl-time{ font-weight:600; }
-  html[lang="ja"] .room-tease{ font-weight:500; }
-  html[lang="ja"] .hf-brand{ font-weight:600; }
-  html[lang="ja"] .hf-links button, html[lang="ja"] .hf-links a{ font-weight:500; }
-  html[lang="ja"] .mascot-bubble{ font-weight:500; }
-  html[lang="ja"] .mb-a{ font-weight:600; }
-  html[lang="ja"] .mascot-hide, html[lang="ja"] .mascot-show{ font-weight:500; }
-  html[lang="ja"] .ab-label{ font-weight:600; }
-  html[lang="ja"] .ab-name{ font-weight:600; }
-  html[lang="ja"] .ab-change{ font-weight:600; }
-  html[lang="ja"] .ab-title{ font-weight:600; }
-  html[lang="ja"] .ab-item-name{ font-weight:600; }
-  html[lang="ja"] .ab-tick{ font-weight:600; }
-  html[lang="ja"] .mb-x{ font-weight:600; }
-  html[lang="ja"] .clinic-name{ font-weight:600; }
-  html[lang="ja"] .prep-banner b{ font-weight:600; }
-  html[lang="ja"] .submit-note b{ font-weight:600; }
+/* 1) 굵은 웨이트(600~900) 전부 걷어내기 */
+html[lang="ja"] *,
+html[lang="zh"] *{ font-weight:400; }
+
+/* 2) 긴 설명 문단만 300 (작은 라벨·주의 문구는 400 으로 읽히게) */
+html[lang="ja"] :is(.hh-lead, .hero-lead, .care-desc, .cc-desc, .room-desc,
+  .check-sub, .opt-note, .bk-sub, .mascot-bubble, .room-tease),
+html[lang="zh"] :is(.hh-lead, .hero-lead, .care-desc, .cc-desc, .room-desc,
+  .check-sub, .opt-note, .bk-sub, .mascot-bubble, .room-tease){ font-weight:300; }
+
+/* 3) 작은 라벨·버튼·핵심 숫자만 500 (제목은 400 — 크기로 위계를 준다) */
+html[lang="ja"] :is(.brand-eyebrow, .brand-name, .lang-toggle button, .tab,
+  .hero-eyebrow, .hh-eyebrow, .sec-eyebrow, .page-eyebrow, .cc-kicker,
+  .sum-section-title, .info-hero .h-tag, .info-hero .stars, .info-item .v,
+  .h2 .num, .chip, .hh-chips .chip, .btn,
+  .cc-btn, .st-num, .flow-title, .flow-node, .room-badge, .room-rate,
+  .opt-price, .check-price, .sum-row.total .sum-label, .sum-row.total .sum-value,
+  .sum-edit, .status, .bk-no, .done-no span, .rl-time, .access-time,
+  .counter-val, .req, .price-line b, .route-line b, .info-item .k,
+  .admin-bar .badge, .admin-bar .mode, .admin-bar button, .admin-stat b,
+  .admin-card .no, .admin-card .who, .admin-card .money, .mb-a, .mb-x,
+  .ab-label, .ab-name, .ab-change, .ab-item-name, .ab-tick,
+  .mascot-hide, .mascot-show, .clinic-name, .hf-brand),
+html[lang="zh"] :is(.brand-eyebrow, .brand-name, .lang-toggle button, .tab,
+  .hero-eyebrow, .hh-eyebrow, .sec-eyebrow, .page-eyebrow, .cc-kicker,
+  .sum-section-title, .info-hero .h-tag, .info-hero .stars, .info-item .v,
+  .h2 .num, .chip, .hh-chips .chip, .btn,
+  .cc-btn, .st-num, .flow-title, .flow-node, .room-badge, .room-rate,
+  .opt-price, .check-price, .sum-row.total .sum-label, .sum-row.total .sum-value,
+  .sum-edit, .status, .bk-no, .done-no span, .rl-time, .access-time,
+  .counter-val, .req, .price-line b, .route-line b, .info-item .k,
+  .admin-bar .badge, .admin-bar .mode, .admin-bar button, .admin-stat b,
+  .admin-card .no, .admin-card .who, .admin-card .money, .mb-a, .mb-x,
+  .ab-label, .ab-name, .ab-change, .ab-item-name, .ab-tick,
+  .mascot-hide, .mascot-show, .clinic-name, .hf-brand){ font-weight:500; }
+
+/* 4) 큰 디스플레이 제목은 300 — 한자 획 두께를 확실히 절반 이하로 */
+html[lang="ja"] :is(.hh-title, .sec-title, .home-band h2, .page-title, .done-title),
+html[lang="zh"] :is(.hh-title, .sec-title, .home-band h2, .page-title, .done-title){
+  font-weight:300;
+}
+
+/* 긴 리드 문단은 마지막 줄에 한 글자만 남지 않게 (지원 브라우저에서만 적용) */
+html[lang="ja"] :is(.hh-lead, .hero-lead, .care-desc, .cc-desc, .opt-note, .check-sub, .bk-sub),
+html[lang="zh"] :is(.hh-lead, .hero-lead, .care-desc, .cc-desc, .opt-note, .check-sub, .bk-sub){
+  text-wrap:pretty;
+}
+
+/* 예약요약 '작은 줄' 금액은 400 (기본 규칙 .sum-row.small .sum-value 가 더 구체적이라 따로 덮는다) */
+html[lang="ja"] .sum-row.small .sum-value,
+html[lang="zh"] .sum-row.small .sum-value{ font-weight:400; }
