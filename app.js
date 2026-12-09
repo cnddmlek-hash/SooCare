@@ -1181,9 +1181,102 @@
     root.setAttribute('aria-hidden', solo ? 'true' : (on ? 'false' : 'true'));
   }
 
-  /* 마스코트를 탭하면 그 아이가 대장이 되고, 폴짝 뛰며 말풍선을 띄운다. */
-  function onMascotTap(id) {
-    if (window.SOOMascots) window.SOOMascots.tap(id);
+  /* 마스코트를 탭하면 그 아이가 대장이 되고, 표정·몸짓이 돌아가며 말풍선을 띄운다.
+     그 캐릭터의 파스텔 톤이 탭한 자리에서 원형으로 번져 페이지 배경이 바뀐다. */
+  function onMascotTap(id, ev) {
+    var point = null;
+    if (ev && typeof ev.clientX === 'number' && typeof ev.clientY === 'number' &&
+        (ev.clientX > 0 || ev.clientY > 0)) {
+      point = { x: ev.clientX, y: ev.clientY };   // 키보드로 누른 경우엔 캐릭터 중심에서
+    }
+    if (!window.SOOMascots) return;
+    var m = window.SOOMascots.get(id);
+    if (m && m.tone) paintTone(m.tone, point);
+    window.SOOMascots.tap(id);
+  }
+
+  /* ---------------- 탭한 자리에서 번지는 배경 톤 (MONODRIP) ---------------- */
+  var TONE_MS = 760;
+  var TONE = { wash: null, circle: null, color: '', token: 0, timer: 0 };
+
+  function toneLayer() {
+    var app = document.getElementById('app');
+    if (!app) return null;
+    if (!TONE.wash || !TONE.wash.isConnected) {
+      var layer = document.createElement('div');
+      layer.className = 'tone';
+      layer.setAttribute('aria-hidden', 'true');
+      var wash = document.createElement('div');
+      wash.className = 'tone-wash';
+      var circle = document.createElement('div');
+      circle.className = 'tone-circle';
+      layer.appendChild(wash);
+      layer.appendChild(circle);
+      app.appendChild(layer);          // 레이아웃에 영향 없음(position:absolute)
+      TONE.wash = wash;
+      TONE.circle = circle;
+    }
+    return TONE;
+  }
+
+  /* color: '#rrggbb' 파스텔 톤 · point: 탭한 좌표(없으면 캐릭터 중심) */
+  function paintTone(color, point) {
+    if (!color) return;
+    var t = toneLayer();
+    var app = document.getElementById('app');
+    if (!t || !app) return;
+
+    var reduced = false;
+    try {
+      reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) {}
+
+    var w = app.clientWidth || window.innerWidth || 360;
+    var h = app.clientHeight || window.innerHeight || 640;
+    var rect = app.getBoundingClientRect();
+    var vh = window.innerHeight || 720;
+    var x = point ? point.x - rect.left : w / 2;
+    var y = point ? point.y - rect.top : Math.min(h * 0.4, vh * 0.5);
+    x = Math.max(0, Math.min(w, x));
+    y = Math.max(0, Math.min(h, y));
+
+    /* 화면에 보이는 부분을 덮을 만큼만 퍼뜨리고, 바탕에 색을 확정한다 */
+    var top = Math.max(0, -rect.top);
+    var bot = Math.min(h, -rect.top + vh);
+    var r = Math.ceil(Math.max(
+      Math.hypot(x, y - top), Math.hypot(x - w, y - top),
+      Math.hypot(x, y - bot), Math.hypot(x - w, y - bot)
+    )) + 60;
+
+    /* 진행 중이던 원은 지금 보이던 색으로 바탕에 먼저 확정 */
+    if (TONE.color) t.wash.style.backgroundColor = TONE.color;
+    TONE.color = color;
+    var token = ++TONE.token;
+    clearTimeout(TONE.timer);
+
+    if (reduced) {
+      t.wash.style.backgroundColor = color;
+      t.circle.style.transition = 'none';
+      t.circle.style.backgroundColor = 'transparent';
+      t.circle.style.clipPath = 'circle(0px at 50% 50%)';
+      return;
+    }
+
+    var c = t.circle;
+    c.style.transition = 'none';
+    c.style.backgroundColor = color;
+    c.style.clipPath = 'circle(0px at ' + Math.round(x) + 'px ' + Math.round(y) + 'px)';
+    void c.offsetWidth;                 // reflow — 원을 0 에서부터 다시 키운다
+    c.style.transition = 'clip-path ' + TONE_MS + 'ms cubic-bezier(.24,.62,.32,1)';
+    c.style.clipPath = 'circle(' + r + 'px at ' + Math.round(x) + 'px ' + Math.round(y) + 'px)';
+
+    TONE.timer = setTimeout(function () {
+      if (token !== TONE.token) return;  // 그 사이 또 눌렀으면 새 원이 이어받는다
+      t.wash.style.backgroundColor = TONE.color;
+      c.style.transition = 'none';
+      c.style.backgroundColor = 'transparent';
+      c.style.clipPath = 'circle(0px at 50% 50%)';
+    }, TONE_MS + 70);
   }
 
   /* 말풍선 안의 작은 버튼(예약하기 / 둘러보기)을 눌렀을 때만 이동한다. */
@@ -2183,7 +2276,7 @@
     if (act === 'carebook') { goBook(el.dataset.care); return; }
     if (act === 'scroll') { scrollToSection(el.dataset.target); return; }
 
-    if (act === 'mascot') { onMascotTap(el.dataset.mid); return; }
+    if (act === 'mascot') { onMascotTap(el.dataset.mid, e); return; }
     if (act === 'mascot-action') { onMascotAction(el.dataset.mid); return; }
     if (act === 'mascot-hide') { if (window.SOOMascots) window.SOOMascots.setHidden(true); return; }
     if (act === 'mascot-show') {

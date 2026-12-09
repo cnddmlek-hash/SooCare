@@ -8,12 +8,13 @@
      (권장 크기 128×128 PNG 또는 SVG, 투명 배경)
 
      - name    : 접근성 라벨(언어별)
-     - messages: 말풍선 문구(언어별 배열, 무작위로 하나씩 표시)
+     - messages: 말풍선 문구(언어별 배열) — 탭할 때마다 첫 문구부터 차례로 순환
      - action  : 말풍선 안 버튼을 눌렀을 때 할 일
                  { type:'book', care:'dental' }   → 해당 케어로 예약 열기
                  { type:'scroll', target:'care' } → 해당 섹션으로 이동
                  cta: 말풍선 버튼 문구(언어별)
      - color   : 말풍선·그림자 색조
+     - tone    : 이 캐릭터를 탭할 때 페이지 배경이 원형으로 번지는 파스텔 톤
      - size    : 화면에서의 크기(px)
      - start   : 처음 서 있는 자리 [가로%, 세로%]
      - speed   : 대장일 때 걷는 속도(px/초)
@@ -27,16 +28,17 @@
       id: 'pink',
       imgSrc: '',
       color: '#f5a3b6',
+      tone: '#ffe3ee',
       size: 40,
       start: [0.09, 0.33],
       speed: 42,
       rest: [1100, 2300],
       label: { ko: '핑크 모찌', ja: 'ピンクもち', zh: '粉红麻薯', en: 'Pink mochi' },
       messages: {
-        ko: ['안녕! 같이 예약해요', '여기 여기, 눌러 봐요'],
-        ja: ['こんにちは！いっしょに予約', 'ここだよ、押してみて'],
-        zh: ['你好！一起预订吧', '这里这里，点我'],
-        en: ['Hi! Let’s book together', 'Here, tap me']
+        ko: ['안녕! 같이 예약해요', '여기 여기, 눌러 봐요', '오늘도 반짝반짝 예뻐요'],
+        ja: ['こんにちは！いっしょに予約', 'ここだよ、押してみて', '今日もぴかぴかだね'],
+        zh: ['你好！一起预订吧', '这里这里，点我', '今天也亮闪闪的'],
+        en: ['Hi! Let’s book together', 'Here, tap me', 'Sparkling again today']
       },
       action: {
         type: 'scroll', target: 'care',
@@ -47,16 +49,17 @@
       id: 'cat',
       imgSrc: '',
       color: '#e8b184',
+      tone: '#fff0dc',
       size: 56,
       start: [0.62, 0.68],
       speed: 46,
       rest: [1400, 2800],
       label: { ko: '고양이 모찌', ja: 'ねこもち', zh: '猫咪麻薯', en: 'Cat mochi' },
       messages: {
-        ko: ['냐~ 치과 상담은 여기', '귀 쫑긋! 준비됐어요'],
-        ja: ['にゃ〜 歯科はこちら', '耳ピン！準備できたよ'],
-        zh: ['喵～牙科在这里', '耳朵竖起，准备好啦'],
-        en: ['Meow — dental is here', 'Ears up, ready!']
+        ko: ['냐~ 치과 상담은 여기', '귀 쫑긋! 준비됐어요', '한 번 눌러 봐, 냐~'],
+        ja: ['にゃ〜 歯科はこちら', '耳ピン！準備できたよ', '一回押してみて、にゃ〜'],
+        zh: ['喵～牙科在这里', '耳朵竖起，准备好啦', '点我一下喵～'],
+        en: ['Meow — dental is here', 'Ears up, ready!', 'Give me a tap, meow']
       },
       action: {
         type: 'book', care: 'dental',
@@ -67,16 +70,17 @@
       id: 'tooth',
       imgSrc: '',
       color: '#f07167',
+      tone: '#e6faf3',
       size: 52,
       start: [0.30, 0.55],
       speed: 44,
       rest: [900, 2100],
       label: { ko: '치카 모찌', ja: 'シカもち', zh: '小牙麻薯', en: 'Toothy mochi' },
       messages: {
-        ko: ['치카치카, 반짝반짝', '심미·임플란트 상담 여기요'],
-        ja: ['しゅっしゅ、ぴかぴか', '審美・インプラントはこちら'],
-        zh: ['刷刷牙，亮晶晶', '美学·种植咨询在这里'],
-        en: ['Brush brush, sparkle', 'Aesthetic & implants here']
+        ko: ['치카치카, 반짝반짝', '심미·임플란트 상담 여기요', '이 빠지면 나는요?'],
+        ja: ['しゅっしゅ、ぴかぴか', '審美・インプラントはこちら', 'この歯が抜けたら私の番？'],
+        zh: ['刷刷牙，亮晶晶', '美学·种植咨询在这里', '这颗牙掉了就轮到我？'],
+        en: ['Brush brush, sparkle', 'Aesthetic & implants here', 'If a tooth falls, I’m up']
       },
       action: {
         type: 'book', care: 'dental',
@@ -87,16 +91,17 @@
       id: 'drop',
       imgSrc: '',
       color: '#8fc9e8',
+      tone: '#e2f1ff',
       size: 50,
       start: [0.80, 0.44],
       speed: 45,
       rest: [1300, 2600],
       label: { ko: '세럼 모찌', ja: 'セラムもち', zh: '精华麻薯', en: 'Serum mochi' },
       messages: {
-        ko: ['촉촉, 피부 상담 할까요?', '한 방울이면 충분해요'],
-        ja: ['しっとり、美容はいかが？', '一滴で十分だよ'],
-        zh: ['水润润，要做皮肤咨询吗？', '一滴就够啦'],
-        en: ['Glow glow — skin care?', 'One drop is enough']
+        ko: ['촉촉, 피부 상담 할까요?', '한 방울이면 충분해요', '오늘 피부, 물광 어때요'],
+        ja: ['しっとり、美容はいかが？', '一滴で十分だよ', '今日は水光肌なんてどう？'],
+        zh: ['水润润，要做皮肤咨询吗？', '一滴就够啦', '今天来个水光肌吧'],
+        en: ['Glow glow — skin care?', 'One drop is enough', 'Water-glow skin today?']
       },
       action: {
         type: 'book', care: 'beauty',
@@ -107,6 +112,7 @@
       id: 'pillow',
       imgSrc: '',
       color: '#e2d6bd',
+      tone: '#ffefe3',
       size: 58,
       start: [0.16, 0.79],
       speed: 43,
@@ -126,7 +132,7 @@
   ];
 
   /* ---------- 손그림 크레용 그림 (imgSrc 가 없을 때만 사용) ----------
-     5마리 × 4표정(idle·walk·happy·sleep)을 모두 인라인 SVG로 그린다.
+     5마리 × 6표정(idle·walk·happy·sleep·wink·shy)을 모두 인라인 SVG로 그린다.
        · 먹선: 진회색(#4a423d), 둥근 끝(round cap), 좌표를 결정적으로 조금씩
          흔들어(wob) 삐뚤빼뚤한 손그림 선을 만든다.
        · 질감: feTurbulence + feDisplacementMap 필터로 선 가장자리를 거칠게
@@ -138,7 +144,7 @@
   var FILL = { pink: '#fff6f8', cat: '#fffdf8', tooth: '#fffefb', drop: '#eaf6ff', pillow: '#fdfaf1' };
   var CHEEK = '#f6c1cb';
   var CRAYON_FILTER = true;   // false 로 두면 필터 없이 선만으로 그린다
-  var EXPR = ['idle', 'walk', 'happy', 'sleep'];
+  var EXPR = ['idle', 'walk', 'happy', 'sleep', 'wink', 'shy'];
   var fidSeq = 0;
 
   function hash(s) {
@@ -223,7 +229,7 @@
   function face(g, expr, key) {
     var s = '';
     var ex1 = g.eyes[0], ex2 = g.eyes[1], ey = g.ey, mx = g.mx, my = g.my;
-    var cs = expr === 'happy' ? 1.15 : 1;
+    var cs = (expr === 'happy' || expr === 'wink') ? 1.15 : (expr === 'shy' ? 1.32 : 1);
     s += cheek(g.cheeks[0][0], g.cheeks[0][1], g.cw * cs, g.ch * cs, key + 'c1');
     s += cheek(g.cheeks[1][0], g.cheeks[1][1], g.cw * cs, g.ch * cs, key + 'c2');
 
@@ -235,6 +241,18 @@
       s += stroke('M' + fmt(ex1 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e1', 1.7);
       s += stroke('M' + fmt(ex2 - 2.7) + ' ' + fmt(ey + 1.1) + 'q2.7 -3.4 5.4 0', key + 'e2', 1.7);
       s += stroke('M' + fmt(mx - 3.4) + ' ' + fmt(my - 1.1) + 'q3.4 3.7 6.8 0', key + 'm', 1.65);
+    } else if (expr === 'wink') {
+      /* 한쪽 눈은 웃으며 감고, 다른 쪽은 초롱초롱 — 윙크 */
+      s += stroke('M' + fmt(ex1 - 2.9) + ' ' + fmt(ey + 1.0) + 'q2.9 -3.6 5.8 0', key + 'e1', 1.75);
+      s += dot(ex2, ey, 1.95);
+      s += stroke('M' + fmt(ex2 - 2.4) + ' ' + fmt(ey - 3.6) + 'q2.4 -2.0 4.8 0', key + 'bw', 1.1);
+      s += stroke('M' + fmt(mx - 2.9) + ' ' + fmt(my - 0.9) + 'q2.9 3.3 5.8 0', key + 'm', 1.7);
+      s += stroke('M' + fmt(mx + 1.4) + ' ' + fmt(my + 1.5) + 'q1.1 1.2 0 2.0', key + 'tg', 1.15);
+    } else if (expr === 'shy') {
+      /* 부끄 — 눈을 살짝 내리깔고 입은 작은 동그라미 */
+      s += stroke('M' + fmt(ex1 - 2.6) + ' ' + fmt(ey - 0.5) + 'q2.6 3.0 5.2 0', key + 'e1', 1.7);
+      s += stroke('M' + fmt(ex2 - 2.6) + ' ' + fmt(ey - 0.5) + 'q2.6 3.0 5.2 0', key + 'e2', 1.7);
+      s += '<ellipse cx="' + fmt(mx) + '" cy="' + fmt(my + 0.8) + '" rx="1.55" ry="1.9" fill="' + INK + '"/>';
     } else if (expr === 'sleep') {
       s += stroke('M' + fmt(ex1 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e1', 1.65);
       s += stroke('M' + fmt(ex2 - 2.8) + ' ' + fmt(ey - 0.6) + 'q2.8 2.7 5.6 0', key + 'e2', 1.65);
@@ -268,6 +286,12 @@
     var s = '';
     if (expr === 'happy') {
       s += heart(52.4, 7.6, 3.4, key + 'h');
+    } else if (expr === 'wink') {
+      s += sparkle(51.6, 20.4, 2.4, key + 'sp', '#f4c65c');
+      s += sparkle(10.8, 13.4, 1.6, key + 'sp2', '#f4c65c');
+    } else if (expr === 'shy') {
+      s += heart(52.2, 8.2, 2.8, key + 'h');
+      s += sparkle(9.6, 18.6, 1.5, key + 'sp', '#f4c65c');
     } else if (expr === 'sleep') {
       var z = ZZZ[id] || ZZZ.pink;
       s += zee(z[0][0], z[0][1], z[0][2], key + 'z1');
@@ -383,12 +407,34 @@
     root: null, lang: 'ko', hidden: false, mounted: false, active: false,
     leader: 'cat', followOrder: [], idleBase: 0,
     nodes: {}, pos: {}, path: [], expr: {}, solo: false,
+    reactIdx: {}, msgIdx: {},
     raf: null, last: 0, dimAt: 0, boundsAt: 0, reduced: false,
     bubbleTimer: null, cycleTimer: null, introTimer: null, introDone: false
   };
 
-  /* 표정 규칙 — 걷는 중 walk · 2초 멈추면 idle · 6초 멈추면 sleep · 탭하면 1.2초 happy */
-  var EXPR_CFG = { walkStop: 2000, sleepStop: 6000, happyMs: 1200 };
+  /* 표정 규칙 — 걷는 중 walk · 2초 멈추면 idle · 6초 멈추면 sleep
+     탭하면 REACTIONS 순서대로 표정+몸짓이 한 번씩 나온다. */
+  var EXPR_CFG = { walkStop: 2000, sleepStop: 6000 };
+
+  /* 탭 리액션 — 누를 때마다 이 순서로 표정과 몸짓이 바뀐다.
+       expr: 얼굴 그림 · move: CSS 몸짓 클래스(is-) · ms: 지속 시간 */
+  var REACTIONS = [
+    { expr: 'happy', move: 'hop',    ms: 760 },   // 방긋 + 폴짝
+    { expr: 'wink',  move: 'spin',   ms: 980 },   // 윙크 + 빙글 점프 회전
+    { expr: 'shy',   move: 'wiggle', ms: 900 },   // 부끄 + 좌우로 흔들
+    { expr: 'sleep', move: 'doze',   ms: 1080 }   // 졸기 + 스르르
+  ];
+  /* 마스코트마다 첫 리액션을 다르게 시작해, 처음 눌렀을 때도 서로 다른 몸짓이 나온다. */
+  function reactStart(id) {
+    for (var i = 0; i < MASCOTS.length; i++) if (MASCOTS[i].id === id) return i % REACTIONS.length;
+    return 0;
+  }
+  function nextReaction(id) {
+    if (st.reactIdx[id] === undefined) st.reactIdx[id] = reactStart(id);
+    var i = st.reactIdx[id] % REACTIONS.length;
+    st.reactIdx[id] = (i + 1) % REACTIONS.length;
+    return REACTIONS[i];
+  }
 
   /* ---------------- 작은 도우미들 ---------------- */
   function byId(id) {
@@ -440,9 +486,21 @@
   }
 
   /* ---------------- 말풍선 ---------------- */
+  function msgList(m) {
+    return m.messages[st.lang] || m.messages.ko || [];
+  }
+  /* 자동 말풍선은 무작위 */
   function pickText(m) {
-    var arr = m.messages[st.lang] || m.messages.ko || [];
+    var arr = msgList(m);
     return arr.length ? arr[Math.floor(Math.random() * arr.length)] : '';
+  }
+  /* 탭할 때는 세 문구를 차례로 — 연달아 눌러도 매번 다른 대사가 나온다. */
+  function nextText(m) {
+    var arr = msgList(m);
+    if (!arr.length) return '';
+    var i = (st.msgIdx[m.id] || 0) % arr.length;
+    st.msgIdx[m.id] = (i + 1) % arr.length;
+    return arr[i];
   }
 
   /* 말풍선이 떠 있는 동안은 그 마스코트가 멈춰 서서 버튼을 누를 수 있게 한다. */
@@ -1017,7 +1075,7 @@
 
       var want;
       var node = st.nodes[m.id];
-      if (p.happyUntil && ts < p.happyUntil) want = 'happy';
+      if (p.reactExpr && p.reactUntil && ts < p.reactUntil) want = p.reactExpr;
       else if (node && node.bubble && node.bubble.classList.contains('is-on')) want = 'idle'; // 말하는 중엔 잠들지 않는다
       else if (p.lastMove === undefined || ts - p.lastMove < EXPR_CFG.walkStop) want = 'walk';
       else if (ts - p.lastMove < EXPR_CFG.sleepStop) want = 'idle';
@@ -1236,27 +1294,32 @@
     },
     isActive: function () { return st.active; },
 
-    /* 탭: 그 마스코트가 대장이 되고, 놀라서 폴짝 + 말풍선 한 번. */
+    /* 탭: 그 마스코트가 대장이 되고, 누를 때마다 표정·몸짓·대사가 순환한다. */
     tap: function (id) {
       var m = byId(id);
       if (!m) return;
       var node = st.nodes[id];
       if (!st.solo) setLeader(id, true);
+      var r = nextReaction(id);
       if (node) {
-        node.hop.classList.remove('is-hop');
-        // reflow로 애니메이션을 다시 시작
+        /* 같은 몸짓을 연달아 눌러도 처음부터 다시 — 클래스 비우고 reflow */
+        node.hop.className = 'mascot-hop';
         void node.hop.offsetWidth;
-        node.hop.classList.add('is-hop');
-        setTimeout(function () { node.hop.classList.remove('is-hop'); }, 720);
+        node.hop.className = 'mascot-hop is-' + r.move;
+        clearTimeout(node.moveTimer);
+        node.moveTimer = setTimeout(function () {
+          node.hop.className = 'mascot-hop';
+        }, r.ms);
       }
       var p = st.pos[id];
       if (p) {
-        p.rest = Math.max(p.rest, st.solo ? 380 : 620);
-        p.happyUntil = nowMs() + EXPR_CFG.happyMs;
+        p.rest = Math.max(p.rest, st.solo ? Math.max(380, r.ms) : r.ms + 120);
+        p.reactExpr = r.expr;
+        p.reactUntil = nowMs() + r.ms;
       }
-      setExpr(id, 'happy');
-      if (st.solo) return;          // 예약 화면: 홉 + happy 만, 화면 이동 없음
-      showBubble(id, pickText(m));
+      setExpr(id, r.expr);
+      if (st.solo) return;          // 예약 화면: 몸짓 + 표정만, 화면 이동 없음
+      showBubble(id, nextText(m));
     },
 
     hideBubble: hideBubble,
