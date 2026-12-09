@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>SooCare viewport probe</title>
+<style>html,body{margin:0;padding:0;background:#fff}#frame{display:block;border:0}</style>
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var W = parseInt(q.get('w') || '390', 10);
+  var H = parseInt(q.get('h') || '844', 10);
+  var probe = window.__probe = { w: W, h: H, state: null };
+
+  var hookCode = '(function(){'
+    + 'window.__errs=[];'
+    + 'window.addEventListener("error",function(e){window.__errs.push(["error",e.message,(e.filename||"")+":"+(e.lineno||0)]);},true);'
+    + 'window.addEventListener("unhandledrejection",function(e){window.__errs.push(["rejection",String(e.reason)]);});'
+    + 'var ce=console.error;console.error=function(){window.__errs.push(["console.error"].concat([].slice.call(arguments).map(String)));ce.apply(console,arguments);};'
+    + '})();';
+
+  fetch('./index.html?probe=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.text(); })
+    .then(function (html) {
+      var base = new URL('./', location.href).href;
+      var injected = html.replace('<head>', '<head><base href="' + base + '"><script>' + hookCode + '<' + '/script>');
+      probe.injectedChars = html.length;
+      var f = document.createElement('iframe');
+      f.id = 'frame';
+      f.width = W;
+      f.height = H;
+      f.srcdoc = injected;
+      document.body.appendChild(f);
+      f.addEventListener('load', function () {
+        setTimeout(function () {
+          try {
+            var w = f.contentWindow, d = w.document;
+            var wraps = Array.prototype.slice.call(d.querySelectorAll('.mascot-wrap'));
+            var btns = Array.prototype.slice.call(d.querySelectorAll('.mascot'));
+            var pillowEl = d.querySelector('.mascot-pillow');
+            probe.state = {
+              errs: (w.__errs || []).slice(),
+              mascotCount: d.querySelectorAll('.mascot').length,
+              wrapClasses: wraps.map(function (e) { return e.className; }),
+              btnLabels: btns.map(function (b) { return b.getAttribute('aria-label'); }),
+              leader: w.SOOMascots ? w.SOOMascots.getLeader() : null,
+              pillowWrap: pillowEl ? pillowEl.className.baseVal || pillowEl.getAttribute('class') : null,
+              pillowSvg: pillowEl ? pillowEl.outerHTML.slice(0, 220) : null,
+              pillowAction: w.SOOMascots ? w.SOOMascots.get('pillow').action : null,
+              pillowMessages: w.SOOMascots ? w.SOOMascots.get('pillow').messages : null,
+              innerW: w.innerWidth,
+              innerH: w.innerHeight,
+              scrollW: d.documentElement.scrollWidth,
+              bodyScrollW: d.body.scrollWidth,
+              heroTitle: (d.querySelector('.hh-title') || {}).textContent,
+              tabbarBottom: (function () {
+                var t = d.querySelector('.tabbar');
+                if (!t) return null;
+                var r = t.getBoundingClientRect();
+                return { top: Math.round(r.top), bottom: Math.round(r.bottom) };
+              })()
+            };
+          } catch (e) {
+            probe.state = { readError: String(e) };
+          }
+        }, 3000);
+      });
+    })
+    .catch(function (e) { probe.state = { fetchError: String(e) }; });
+})();
+</script>
+</body>
+</html>
