@@ -1234,9 +1234,6 @@
         '<div class="hh-blob"></div>' +
         '<span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span>' +
         '<span class="hh-spark hh-s1">✦</span><span class="hh-spark hh-s2">✦</span><span class="hh-spark hh-s3">✦</span>' +
-        (artOf('cat') ? '<span class="hh-mo hh-mo1">' + artOf('cat') + '</span>' : '') +
-        (artOf('cloud') ? '<span class="hh-mo hh-mo2">' + artOf('cloud') + '</span>' : '') +
-        (artOf('pink') ? '<span class="hh-mo hh-mo3">' + artOf('pink') + '</span>' : '') +
       '</div>';
 
     var html = '';
