@@ -1013,7 +1013,7 @@
 
     checkConnection();
 
-    if (readToken()) {
+    if (readToken() && endpoint()) {
       startApp();
     } else {
       $('loginView').hidden = false;
