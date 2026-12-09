@@ -2085,9 +2085,9 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   .s1-body .s1-guests{ grid-column:2; grid-row:1 / span 2; margin-top:0; }
   .s1-body .s1-guests .counter:first-of-type{ padding-top:2px; }
 
-  /* ---------- 예약 2단계: 케어 3열 + 이동 경로 전체 폭 ---------- */
+  /* ---------- 예약 2단계: 케어 카드 나란히 + 이동 경로 전체 폭 ---------- */
   body.view-book .step[data-step="2"] .care-list{
-    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
   }
   body.view-book .step[data-step="2"] .care{ height:100%; padding:18px 16px; }
   .care-title{ font-size:15.5px; }
@@ -2201,6 +2201,7 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   .info-item .v{ font-size:16px; }
   .info-item .v small{ font-size:12.5px; }
   .access-list li{ font-size:14.5px; padding:14px 0; }
+  body.view-info .access-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; }
   .access-list b{ font-size:15px; }
   .access-list span{ font-size:13px; }
   .access-time{ font-size:12.5px; }
@@ -2235,4 +2236,12 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   .hf-links{ gap:10px 22px; margin-top:18px; }
   .hf-links button, .hf-links a{ font-size:14.5px; color:#6b504a; }
   .hf-lang{ font-size:12.5px; color:#a68f88; }
+}
+
+/* 아주 넓은 화면(1200px+) — 케어 카드 네 장을 한 줄에 나란히 */
+@media (min-width: 1200px){
+  body.view-book .step[data-step="2"] .care-list{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  body.view-book .step[data-step="2"] .care{ padding:16px 15px; }
+  body.view-book .step[data-step="2"] .care-desc{ font-size:13.5px; }
+  body.view-book .step[data-step="2"] .care-title{ font-size:15px; }
 }
