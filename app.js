@@ -17,7 +17,8 @@
   var LS = {
     bookings: 'sc_bookings_v1',
     settings: 'sc_settings_v1',
-    lang: 'sc_lang_v1'
+    lang: 'sc_lang_v1',
+    draft: 'sc_draft_v1'
   };
 
   var HOTEL = {
@@ -363,6 +364,11 @@
       installHint: 'ブラウザのメニューから「ホーム画面に追加」を選ぶと、アプリのように使えます。',
       footerNote: '本サイトは予約デモ（プロトタイプ）です。実際の予約確定・決済は行われません。掲載の料金・提携先は参考情報です。',
       adminLink: 'スタッフ用（韓国語）',
+      prepTitle: '予約受付の準備中です',
+      prepBody: '現在オンラインでの予約受付は準備中です。入力内容は送信されず、この画面に残ります。ご予約はホテルへ直接お問い合わせください。',
+      sendFailTitle: '送信できませんでした',
+      sendFailBody: '予約はまだ送信されていません。入力内容はこの画面に残っています。しばらくしてからもう一度お試しください。',
+      retry: 'もう一度送信', sending: '送信中…',
 
       next: '次へ', back: '戻る', edit: '変更',
       toastRoomPick: '客室をお選びください',
@@ -538,6 +544,11 @@
       installHint: '在浏览器菜单中选择「添加到主屏幕」，即可像应用一样使用。',
       footerNote: '本网站为预订演示（原型），不会实际确认预订或付款。所列费用及合作机构仅供参考。',
       adminLink: '员工用（韩语）',
+      prepTitle: '在线预约准备中',
+      prepBody: '目前在线预约功能正在准备中。填写内容不会被提交，仍保留在此页面。预约请直接联系酒店。',
+      sendFailTitle: '未能提交',
+      sendFailBody: '预约尚未提交。填写内容仍保留在此页面，请稍后再试。',
+      retry: '重新提交', sending: '提交中…',
 
       next: '下一步', back: '返回', edit: '修改',
       toastRoomPick: '请选择客房',
@@ -711,6 +722,11 @@
       installHint: 'Choose “Add to Home Screen” from the browser menu to use it like an app.',
       footerNote: 'This site is a booking demo (prototype). No real booking or payment takes place. Rates and partners are for reference.',
       adminLink: 'Staff (Korean)',
+      prepTitle: 'Online booking is being prepared',
+      prepBody: 'Online booking is not open yet. What you entered is not submitted and stays on this screen. Please contact the hotel directly for a reservation.',
+      sendFailTitle: 'Not submitted',
+      sendFailBody: 'Your reservation has not been submitted. What you entered stays on this screen — please try again in a moment.',
+      retry: 'Try again', sending: 'Sending…',
 
       next: 'Next', back: 'Back', edit: 'Edit',
       toastRoomPick: 'Please choose a room',
@@ -882,6 +898,11 @@
       installHint: '브라우저 메뉴에서 「홈 화면에 추가」를 선택하면 앱처럼 사용할 수 있습니다.',
       footerNote: '이 사이트는 예약 데모(프로토타입)입니다. 실제 예약 확정·결제는 이루어지지 않으며, 요금·제휴처는 참고 정보입니다.',
       adminLink: '관리자 모드',
+      prepTitle: '예약 접수 준비 중',
+      prepBody: '지금은 온라인 예약 접수가 준비 중입니다. 작성하신 내용은 접수되지 않고 이 화면에 그대로 남습니다. 예약은 호텔로 직접 문의해 주세요.',
+      sendFailTitle: '접수되지 않았습니다',
+      sendFailBody: '예약이 아직 접수되지 않았습니다. 입력하신 내용은 이 화면에 남아 있으니 잠시 후 다시 시도해 주세요.',
+      retry: '다시 접수', sending: '접수 중…',
 
       next: '다음', back: '이전', edit: '변경',
       toastRoomPick: '객실을 선택해 주세요',
@@ -985,6 +1006,8 @@
     guest: { name: '', kana: '', messenger: 'LINE', msgId: '', email: '', phone: '', arrival: '', requests: '' },
     agree: false,
     completed: null,
+    sending: false,
+    submitError: '',
     errors: {}
   };
 
@@ -998,7 +1021,15 @@
 
   var remote = { loading: false, error: null, bookings: null, lastSync: null };
   function adminList() { return remote.bookings || bookings; }
-  function apiUrl() { return (settings.api || '').trim(); }
+
+  /* 백엔드 주소의 단일 출처는 config.js (= 사이트 공통).
+     ?api= 는 저장하지 않는 테스트용 임시 덮어쓰기입니다. */
+  var apiOverride = '';
+  function configApi() {
+    var cfg = window.SOO_CONFIG || {};
+    return String(cfg.api || '').trim();
+  }
+  function apiUrl() { return apiOverride || configApi(); }
 
   /* ---------------- Helpers ---------------- */
   function t(k) {
@@ -1486,6 +1517,12 @@
         '</div></section>';
     }
     html += renderStepper();
+    /* 접수처(config.js)가 비어 있으면 입력 전부터 분명히 알린다 */
+    if (!apiUrl()) {
+      html += '<div class="prep-banner" role="status">' +
+        '<b>' + esc(t('prepTitle')) + '</b>' +
+        '<span>' + esc(t('prepBody')) + '</span></div>';
+    }
     if (state.step === 1) html += renderClinicCard();
     html += '<div class="step" data-step="' + state.step + '">' + stepBody() + '</div>';
     html += renderActions();
@@ -1759,12 +1796,20 @@
     if (!r) return '<section class="card"><p class="sub">' + esc(t('toastRoomPick')) + '</p></section>';
     var n = c.nights;
 
+    var notice = '';
+    if (state.submitError) {
+      var noEp = state.submitError === 'no_endpoint';
+      notice = '<div class="submit-note is-error" role="alert">' +
+        '<b>' + esc(t(noEp ? 'prepTitle' : 'sendFailTitle')) + '</b>' +
+        '<span>' + esc(t(noEp ? 'prepBody' : 'sendFailBody')) + '</span></div>';
+    }
+
     var optRows = [];
     if (state.opt.airport !== 'none') optRows.push(t('transferShort') + ' ' + labelOfAirport(state.opt.airport));
     if (state.opt.clinic !== 'none') optRows.push(t('clinicShort') + ' ' + labelOfClinic(state.opt.clinic));
     if (state.opt.breakfast) optRows.push(t('breakfastShort'));
 
-    return '<section class="card">' +
+    return notice + '<section class="card">' +
       '<div class="card-head"><h2 class="h2"><span class="num">6</span>' + esc(t('s6Title')) + '</h2></div>' +
 
       '<div class="sum-section">' +
@@ -1837,8 +1882,11 @@
     var backBtn = state.step > 1
       ? '<button type="button" class="btn btn-back" data-act="back" aria-label="' + esc(t('back')) + '">‹</button>' : '';
     if (state.step === 6) {
+      var retry = !!(state.submitError && apiUrl());
       return '<div class="actions">' + backBtn +
-        '<button type="button" class="btn btn-gold" data-act="submit">' + esc(t('submit')) + '</button></div>';
+        '<button type="button" class="btn btn-gold" data-act="submit"' + (state.sending ? ' disabled' : '') + '>' +
+        (state.sending ? '<span class="spin"></span> ' + esc(t('sending')) : esc(t(retry ? 'retry' : 'submit'))) +
+        '</button></div>';
     }
     return '<div class="actions">' + backBtn +
       '<button type="button" class="btn btn-primary" data-act="next">' + esc(t('next')) + ' ›</button></div>';
@@ -2163,15 +2211,71 @@
       return;
     }
     var b = makeBooking();
-    bookings.push(b);
-    if (!saveJSON(LS.bookings, bookings)) {
-      showToast(SAVE_FAIL[state.lang] || SAVE_FAIL.ja);
+
+    /* 접수처가 없거나 설정되지 않았으면 완료처럼 보이게 하지 않는다.
+       입력값은 그대로 두고, 이 화면에서 안내만 한다. */
+    if (!apiUrl()) {
+      state.submitError = 'no_endpoint';
+      saveDraft();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    state.completed = b;
+
+    state.sending = true;
+    state.submitError = '';
     render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    syncBooking(b);
+
+    apiPost({ action: 'booking', booking: b }).then(function (res) {
+      state.sending = false;
+      if (res && res.ok) {
+        bookings.push(b);
+        saveJSON(LS.bookings, bookings);
+        clearDraft();
+        state.completed = b;
+        state.submitError = '';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      state.submitError = (res && res.error) || 'unknown';
+      saveDraft();
+      render();
+      showToast(t('sendFailTitle'));
+    }).catch(function (e) {
+      state.sending = false;
+      state.submitError = String((e && e.message) || e);
+      saveDraft();
+      render();
+      showToast(t('sendFailTitle'));
+    });
+  }
+
+  /* ----- 작성 중 값 보관 (접수 실패·준비 중일 때 잃지 않도록) ----- */
+  function saveDraft() {
+    saveJSON(LS.draft, {
+      checkin: state.checkin, checkout: state.checkout,
+      adults: state.adults, children: state.children,
+      care: state.care, room: state.room, opt: state.opt,
+      guest: state.guest, agree: state.agree,
+      at: new Date().toISOString()
+    });
+  }
+  function clearDraft() {
+    try { localStorage.removeItem(LS.draft); } catch (e) {}
+  }
+  function loadDraft() {
+    var d = loadJSON(LS.draft, null);
+    if (!d || !d.guest || !d.guest.name) return;
+    state.guest = d.guest;
+    if (d.checkin) state.checkin = d.checkin;
+    if (d.checkout) state.checkout = d.checkout;
+    if (d.adults) state.adults = d.adults;
+    if (d.children != null) state.children = d.children;
+    if (d.care) state.care = d.care;
+    if (d.room) state.room = d.room;
+    if (d.opt) state.opt = d.opt;
+    state.agree = !!d.agree;
   }
 
   /* ----- Google Sheets (Apps Script web app) bridge ----- */
@@ -2193,6 +2297,28 @@
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     }).then(function (r) { return r.json(); });
+  }
+
+  /* 병원·호텔 안내 문구 — 설정 시트 값을 사이트 문구에 반영 (빈 언어는 한국어 값 사용) */
+  function loadSiteInfo() {
+    if (!apiUrl()) return;
+    apiGet({ action: 'site' }).then(function (res) {
+      if (res && res.ok && res.site) {
+        applySite(res.site);
+        render();
+      }
+    }).catch(function () {});
+  }
+
+  function applySite(site) {
+    var keys = ['clinicName', 'clinicWhere', 'clinicHours'];
+    ['ko', 'ja', 'zh', 'en'].forEach(function (lang) {
+      if (!TX[lang]) return;
+      keys.forEach(function (k) {
+        var v = site[k] && (site[k][lang] || site[k].ko);
+        if (v) TX[lang][k] = v;
+      });
+    });
   }
 
   function refreshRemote(silent) {
@@ -2438,7 +2564,7 @@
         bk.status = 'cancel_requested';
         saveJSON(LS.bookings, bookings);
         if (apiUrl()) {
-          apiPost({ action: 'status', no: no, status: 'cancel_requested' }).catch(function () {});
+          apiPost({ action: 'cancel_request', no: no }).catch(function () {});
         }
         render();
         showToast(t('cancelDone'));
@@ -2447,9 +2573,7 @@
     }
 
     if (act === 'admin') {
-      state.view = 'admin';
-      render();
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      location.href = './admin.html';
       return;
     }
 
@@ -2588,14 +2712,14 @@
       try { localStorage.setItem(LS.lang, qlang); } catch (e2) {}
     }
     var qapi = qp.get('api');
-    if (qapi && /^https:\/\/script\.google\.com\//.test(qapi)) {
-      settings.api = qapi;
-      saveJSON(LS.settings, settings);
-    }
+    if (qapi && /^https:\/\/script\.google\.com\//.test(qapi)) apiOverride = qapi;
     var h = String(location.hash || '').replace('#', '');
-    if (h === 'book' || h === 'my' || h === 'info' || h === 'admin') state.view = h;
+    if (h === 'admin') { location.replace('./admin.html'); return; }
+    if (h === 'book' || h === 'my' || h === 'info') state.view = h;
     else if (h === 'care' || h === 'route' || h === 'rooms') state.view = 'home';
   } catch (e3) {}
+
+  loadDraft();
 
   render();
 
@@ -2613,5 +2737,5 @@
     }
   }
 
-  if (apiUrl()) refreshRemote(true);
+  if (apiUrl()) loadSiteInfo();
 })();

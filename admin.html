@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>관리자 · SooCare 수케어</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fdf4ee">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="./assets/admin.css">
+</head>
+<body>
+
+<!-- ---------- 로그인 ---------- -->
+<div class="login" id="loginView">
+  <div class="login-card">
+    <div class="mark" aria-hidden="true">🔐</div>
+    <h1>SooCare 관리자</h1>
+    <p class="sub">예약 확인·확정과 병원·호텔 안내 문구를 관리합니다.</p>
+
+    <div id="connBox" class="conn">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">연결 확인 중…</span>
+    </div>
+
+    <input class="pin" id="pin" type="password" inputmode="numeric" maxlength="6"
+           autocomplete="off" placeholder="••••••" aria-label="관리자 비밀번호 6자리">
+    <button class="btn" id="loginBtn" type="button">들어가기</button>
+    <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+
+    <p class="hint" id="connHelp"></p>
+  </div>
+</div>
+
+<!-- ---------- 관리자 ---------- -->
+<div id="appView" hidden>
+  <header class="top">
+    <span class="brand">SooCare <b>관리자</b></span>
+    <span class="chip" id="serverChip">확인 중</span>
+    <span class="spacer"></span>
+    <button type="button" id="refreshBtn">새로고침</button>
+    <button type="button" id="logoutBtn">나가기</button>
+  </header>
+
+  <main id="main"></main>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" data-tab="list" class="on" role="tab"><span class="ic">🗓</span>예약</button>
+    <button type="button" data-tab="stats" role="tab"><span class="ic">📊</span>통계</button>
+    <button type="button" data-tab="info" role="tab"><span class="ic">🏥</span>정보</button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" hidden aria-label="예약 상세">
+  <div class="sheet-head">
+    <span class="no" id="sheetNo"></span>
+    <button type="button" class="close" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 구글 시트 웹 앱 주소는 config.js 한 곳에서 옵니다 -->
+<script src="./config.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>

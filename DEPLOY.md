@@ -34,16 +34,21 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages \
 - 바로가기: `#book` · `#my` · `#info` · `#care` · `#route` · `#rooms`
 - 시트 연동: `?api=<Apps Script /exec URL>` 로도 바로 설정 가능
 
-## 5. Google 스프레드시트 연동
+## 5. Google 스프레드시트 연동 (+ 관리자 모드)
 
-1. 새 스프레드시트 → 확장 프로그램 → Apps Script
-2. `Code.gs` 전체 붙여넣기
-3. 배포 → 새 배포 → 웹 앱 / 실행: 나 / 액세스: 모든 사용자
-4. `/exec` URL 복사 → 앱 → 호텔정보 → 관리자 모드 → URL 입력 → 저장 → 연결 테스트
+자세한 단계·화면 설명은 **`apps-script-instructions.md`** 를 그대로 따라 하세요.
+
+1. 새 스프레드시트(`SooCare_예약`) → 확장 프로그램 → Apps Script
+2. `Code.gs` 전체 붙여넣기 → 저장
+3. 프로젝트 설정 → 스크립트 속성 `ADMIN_PIN` = 6자리 숫자
+4. 배포 → 새 배포 → 웹 앱 / 실행: 나 / **액세스: 모든 사용자** → `/exec` URL 복사
+5. `config.js` 의 `api` 에 그 URL을 넣고 커밋 → 사이트 전체에 적용
+6. 관리자: `/admin.html` → PIN 로그인
 
 ## 참고
 
 - `.nojekyll` 포함 (Jekyll 처리 없이 정적 파일 그대로 서빙)
 - `robots.txt` + `noindex` 로 검색 노출 차단 (데모)
-- 서비스 워커 캐시 버전: `sw.js` 의 `soocare-v13` (수정 배포 시 `v14`, `v15` … 으로 올리기)
+- 서비스 워커 캐시 버전: `sw.js` 의 `soocare-v18` (수정 배포 시 `v19`, `v20` … 으로 올리기)
+- `admin.html`·`admin.js`·`admin.css` 는 서비스워커 캐시에서 제외(항상 최신)
 - `manifest.json` 의 `start_url`/`scope` 는 상대경로 `./` — 저장소 이름의 대소문자가 바뀌어도 그대로 동작합니다.

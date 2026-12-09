@@ -1,9 +1,11 @@
 /* Service worker — SooCare app shell cache
-   캐시 이름을 바꾸면(bump) 새 버전이 즉시 배포됩니다. */
-const CACHE = 'soocare-v17';
+   캐시 이름을 바꾸면(bump) 새 버전이 즉시 배포됩니다.
+   admin.html / admin.js / admin.css 는 캐시하지 않습니다(항상 최신). */
+const CACHE = 'soocare-v18';
 const ASSETS = [
   './',
   './index.html',
+  './config.js',
   './assets/style.css',
   './assets/mascots.js',
   './assets/sakura.svg',
@@ -38,10 +40,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isAdmin = /\/admin\.(html|js|css)$/.test(url.pathname);
+  const isConfig = /\/config\.js$/.test(url.pathname);
+
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).catch(() => caches.match('./index.html'))
+      fetch(req).catch(() => {
+        if (url.pathname.endsWith('/admin.html')) {
+          return new Response('오프라인 상태입니다. 연결 후 다시 열어 주세요.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        }
+        return caches.match('./index.html');
+      })
     );
+    return;
+  }
+
+  /* 관리자 화면 파일은 캐시하지 않는다 — 항상 서버의 최신본 */
+  if (isAdmin) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
+  if (isConfig) {
+    event.respondWith(fetch(req).catch(() => caches.match(req)));
     return;
   }
 
