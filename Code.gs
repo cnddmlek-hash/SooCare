@@ -8,7 +8,8 @@
  *  1) 구글 스프레드시트를 새로 만들고 이름을 정합니다. (예: SooCare_예약)
  *  2) 확장 프로그램 > Apps Script 를 열고 이 파일 내용 전체를 Code.gs 에 붙여넣습니다.
  *  3) 프로젝트 설정 > 스크립트 속성에 아래 두 개를 추가합니다.
- *       ADMIN_PIN   = 6자리 숫자 (관리자 비밀번호)
+ *       ADMIN_PIN    = 6자리 숫자 (관리자 비밀번호)
+ *       NOTIFY_EMAIL = 새 예약 알림 받을 메일 (쉼표로 여러 개, 비우면 cnddmlek@gmail.com)
  *       (ADMIN_TOKEN_SECRET 은 처음 로그인할 때 자동으로 만들어집니다)
  *  4) 배포 > 새 배포 > 유형 "웹 앱"
  *       - 실행 계정: 나
@@ -24,6 +25,7 @@
  *   GET  ?action=ping                      연결 확인
  *   GET  ?action=site                      병원·호텔 안내 문구(설정 시트)
  *   POST {action:'booking', booking:{...}} 예약 1건 추가 (손님 앱이 사용)
+ *                                         → 저장 직후 NOTIFY_EMAIL 로 알림 메일 1통
  *   POST {action:'cancel_request', no}     손님이 '예약 취소 요청'만 (상태 제한)
  *
  *  [관리자 API — PIN 으로 받은 토큰 필요]
@@ -459,10 +461,55 @@ function appendBooking_(sheet, b) {
 
     writeBookingRow_(sheet, row);
     SpreadsheetApp.flush();
+    notifyNewBooking_(b);
 
     return { ok: true, no: b.no, mode: 'sheet' };
   } finally {
     lock.releaseLock();
+  }
+}
+
+/* ---------------- 새 예약 알림 메일 ----------------
+ * 예약이 시트에 기록된 직후 운영자에게 메일 한 통을 보낸다.
+ * 수신자는 스크립트 속성 NOTIFY_EMAIL (쉼표로 여러 개). 없으면 아래 기본값.
+ * 메일 발송이 실패해도 예약 접수({ok:true})는 절대 막지 않는다 — try/catch.
+ */
+function notifyNewBooking_(b) {
+  try {
+    var prop = PropertiesService.getScriptProperties();
+    var to = String(prop.getProperty('NOTIFY_EMAIL') || '')
+      .split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!to.length) to = ['cnddmlek@gmail.com'];
+
+    var g = b.guest || {}, opt = b.opt || {}, price = b.price || {};
+    var body = [
+      '예약번호: ' + b.no,
+      '접수: ' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm'),
+      '',
+      '숙박: ' + b.checkin + ' → ' + b.checkout + ' (' + b.nights + '박 / 성인 ' + b.adults + ' · 아동 ' + b.children + ')',
+      '객실: ' + (b.room && b.room.name ? b.room.name.ko + ' / ' + b.room.name.ja : '—'),
+      '케어: ' + (b.care ? b.care.titleKo + ' / ' + b.care.title : '없음'),
+      '옵션: 공항 ' + (opt.airport || 'none') + ' · 클리닉 ' + (opt.clinic || 'none') + ' · 조식 ' + (opt.breakfast ? 'Y' : 'N'),
+      '예상금액: ' + Number(price.total || 0).toLocaleString('ko-KR') + '원',
+      '',
+      '고객: ' + (g.name || '') + (g.kana ? ' (' + g.kana + ')' : ''),
+      '연락: ' + (g.messenger || '') + ' ' + (g.msgId || '') +
+        (g.email ? ' / ' + g.email : '') + (g.phone ? ' / ' + g.phone : ''),
+      '도착: ' + (g.arrival || '미정'),
+      '요청: ' + (g.requests || '—'),
+      '',
+      '관리자: https://soocare.kr/admin.html'
+    ].join('\n');
+
+    MailApp.sendEmail({
+      to: to.join(','),
+      name: 'SooCare 예약',
+      subject: '[SooCare] 새 예약 ' + b.no + ' · ' + (g.name || '') + ' · ' + b.checkin,
+      body: body,
+      replyTo: g.email || undefined
+    });
+  } catch (e) {
+    console.error('notifyNewBooking_ failed: ' + e);
   }
 }
 
