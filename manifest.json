@@ -1,9 +1,9 @@
 {
   "name": "SooCare — Korea Dental, Beauty & Stay",
   "short_name": "SooCare",
-  "id": "/SooCare/",
-  "scope": "/SooCare/",
-  "start_url": "/SooCare/",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
   "description": "SooCare(수케어) — 부산 제휴 치과·피부 클리닉 상담과 양산 호텔 스테이를 한 번에 예약. Korea Dental, Beauty & Stay. 日本語・中文・English・한국어.",
   "lang": "ko",
   "dir": "ltr",
@@ -50,12 +50,12 @@
     {
       "name": "예약하기 / Book",
       "short_name": "예약",
-      "url": "/SooCare/#book"
+      "url": "./#book"
     },
     {
       "name": "예약확인 / My booking",
       "short_name": "예약확인",
-      "url": "/SooCare/#my"
+      "url": "./#my"
     }
   ]
 }
