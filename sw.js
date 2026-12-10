@@ -1,7 +1,7 @@
 /* Service worker — SooCare app shell cache
    캐시 이름을 바꾸면(bump) 새 버전이 즉시 배포됩니다.
    admin.html / admin.js / admin.css 는 캐시하지 않습니다(항상 최신). */
-const CACHE = 'soocare-v28';
+const CACHE = 'soocare-v29';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   './assets/sakura.svg',
   './app.js',
   './manifest.json',
+  './favicon.ico',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

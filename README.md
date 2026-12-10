@@ -107,10 +107,13 @@ soocare/
 │  └─ mascots.js       # ★ 마스코트 정의/동작 (이미지·문구·클릭 동작)
 ├─ icons/              # SooCare 아이콘 (svg · 192 · 512 · maskable · apple-touch)
 ├─ manifest.json       # PWA (start_url/scope: './' — 저장소 이름 대소문자와 무관)
-├─ sw.js               # 서비스워커 (캐시 이름 soocare-v28)
+├─ sw.js               # 서비스워커 (캐시 이름 soocare-v29)
 ├─ Code.gs             # 구글 시트 백엔드
 ├─ preview.html        # 390×844 미리보기 (자동 클릭 스크립트)
-└─ robots.txt
+├─ favicon.ico         # 파비콘 (16·32·48·64)
+├─ og-image.png        # 공유 미리보기 1200×630
+├─ robots.txt          # 검색 허용 (admin.html 만 제외)
+└─ sitemap.xml
 ```
 
 > `manifest.json` 의 `id`/`start_url`/`scope` 는 **`./`(상대경로)**입니다. 그래서 `https://soocare.kr/`
@@ -134,7 +137,7 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages -f 'source[branch]=main' -f 'so
 배포 주소: `https://soocare.kr/` — 루트에 `CNAME` 파일(`soocare.kr`)이 있어 GitHub Pages가 이 도메인으로 서빙합니다.
 (`https://cnddmlek-hash.github.io/SooCare/` 는 커스텀 도메인으로 리다이렉트)
 
-수정 후에는 `sw.js` 의 `CACHE = 'soocare-v28'` 숫자를 올려 주세요(예: `v29`). 그래야 기기에 저장된
+수정 후에는 `sw.js` 의 `CACHE = 'soocare-v29'` 숫자를 올려 주세요(예: `v30`). 그래야 기기에 저장된
 옛 화면이 아니라 새 화면이 뜹니다.
 
 ---
@@ -143,5 +146,5 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages -f 'source[branch]=main' -f 'so
 
 - 이 사이트는 **예약 데모(프로토타입)**입니다. 실제 예약 확정·결제는 이루어지지 않습니다.
 - 제휴 클리닉·픽업 요금은 확정 전이며, 화면에도 그렇게 안내됩니다.
-- 검색 노출을 막아 두었습니다(`<meta name="robots" content="noindex,nofollow">`, `robots.txt`).
-  공개 검색에 노출하려면 두 곳을 풀어 주세요.
+- 검색 노출은 열어 두었습니다(`index.html` 의 `index,follow` + `robots.txt` Allow + `sitemap.xml`, canonical `https://soocare.kr/`).
+  관리자 화면(`admin.html`)만 `noindex` 와 `robots.txt` Disallow 로 제외합니다.

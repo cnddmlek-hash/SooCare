@@ -49,7 +49,7 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages \
 ## 참고
 
 - `.nojekyll` 포함 (Jekyll 처리 없이 정적 파일 그대로 서빙)
-- `robots.txt` + `noindex` 로 검색 노출 차단 (데모)
-- 서비스 워커 캐시 버전: `sw.js` 의 `soocare-v20` (수정 배포 시 `v21`, `v22` … 으로 올리기)
+- `robots.txt` + `index.html` `canonical`/`sitemap.xml` 로 검색 노출 허용 (관리자 화면만 `noindex`)
+- 서비스 워커 캐시 버전: `sw.js` 의 `soocare-v29` (수정 배포 시 `v30`, `v31` … 으로 올리기)
 - `admin.html`·`admin.js`·`admin.css` 는 서비스워커 캐시에서 제외(항상 최신)
 - `manifest.json` 의 `start_url`/`scope` 는 상대경로 `./` — 저장소 이름의 대소문자가 바뀌어도 그대로 동작합니다.
