@@ -29,7 +29,8 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages \
 
 ## 4. 확인
 
-- https://cnddmlek-hash.github.io/SooCare/
+- **https://soocare.kr/** (커스텀 도메인 — 루트 `CNAME` 파일이 `soocare.kr`)
+- https://cnddmlek-hash.github.io/SooCare/ → 커스텀 도메인으로 301
 - 언어별: `?lang=ko` · `?lang=ja` · `?lang=zh` · `?lang=en`
 - 바로가기: `#book` · `#my` · `#info` · `#care` · `#route` · `#rooms`
 - 시트 연동: `?api=<Apps Script /exec URL>` 로도 바로 설정 가능

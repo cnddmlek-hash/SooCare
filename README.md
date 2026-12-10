@@ -3,7 +3,8 @@
 **Busan Dental · Beauty & Stay** — 부산 제휴 치과·피부 클리닉 상담과 양산 호텔 스테이를 한 번에 예약하는
 **소개 홈페이지 + 6단계 예약 PWA**입니다.
 
-- 배포: GitHub Pages — `https://cnddmlek-hash.github.io/SooCare/` (repo `cnddmlek-hash/SooCare`)
+- 배포: **`https://soocare.kr/`** (커스텀 도메인) — GitHub Pages, repo `cnddmlek-hash/SooCare`
+  · 저장소 주소 `https://cnddmlek-hash.github.io/SooCare/` 는 이제 커스텀 도메인으로 301 리다이렉트됩니다.
 - 언어: 한국어 / 日本語 / 中文(간체) / English — 상단 토글에서 즉시 전환
 - 통화: 언어에 따라 ¥JPY · ¥CNY · ₩KRW · $USD 참고 병기 (기준 통화 KRW)
 - 백엔드: Google 스프레드시트 + Apps Script(`Code.gs`) — URL만 넣으면 즉시 연동, 없으면 localStorage 데모
@@ -106,15 +107,15 @@ soocare/
 │  └─ mascots.js       # ★ 마스코트 정의/동작 (이미지·문구·클릭 동작)
 ├─ icons/              # SooCare 아이콘 (svg · 192 · 512 · maskable · apple-touch)
 ├─ manifest.json       # PWA (start_url/scope: './' — 저장소 이름 대소문자와 무관)
-├─ sw.js               # 서비스워커 (캐시 이름 soocare-v7)
+├─ sw.js               # 서비스워커 (캐시 이름 soocare-v28)
 ├─ Code.gs             # 구글 시트 백엔드
 ├─ preview.html        # 390×844 미리보기 (자동 클릭 스크립트)
 └─ robots.txt
 ```
 
-> `manifest.json` 의 `start_url`/`scope` 는 **`./`(상대경로)**입니다. GitHub Pages 주소가
-> `/SooCare/` 든 `/soocare/` 든, 로컬 테스트든 항상 그 위치 기준으로 맞아떨어지게 하기 위해서입니다.
-> 특정 경로로 고정하려면 `/SooCare/` 처럼 대소문자까지 실제 저장소명과 같게 적어 주세요.
+> `manifest.json` 의 `id`/`start_url`/`scope` 는 **`./`(상대경로)**입니다. 그래서 `https://soocare.kr/`
+> 루트에서도, 예전 `https://cnddmlek-hash.github.io/SooCare/` 서브패스에서도 같은 파일이 그 위치 기준으로
+> 맞아떨어집니다. 절대경로(`/SooCare/`)로 고정하면 루트 도메인에서 404가 납니다.
 
 ---
 
@@ -130,9 +131,10 @@ git push -u origin main
 gh api -X POST repos/cnddmlek-hash/SooCare/pages -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
-배포 주소: `https://cnddmlek-hash.github.io/SooCare/`
+배포 주소: `https://soocare.kr/` — 루트에 `CNAME` 파일(`soocare.kr`)이 있어 GitHub Pages가 이 도메인으로 서빙합니다.
+(`https://cnddmlek-hash.github.io/SooCare/` 는 커스텀 도메인으로 리다이렉트)
 
-수정 후에는 `sw.js` 의 `CACHE = 'soocare-v7'` 숫자를 올려 주세요(예: `v8`). 그래야 기기에 저장된
+수정 후에는 `sw.js` 의 `CACHE = 'soocare-v28'` 숫자를 올려 주세요(예: `v29`). 그래야 기기에 저장된
 옛 화면이 아니라 새 화면이 뜹니다.
 
 ---
