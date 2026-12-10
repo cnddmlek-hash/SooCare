@@ -32,6 +32,42 @@
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=BENIKEA+Yangsan+Hotel'
   };
 
+  /* ---------------- Contact channels ----------------
+     값의 단일 출처는 config.js 의 contact 입니다(없으면 아래 기본값).
+     빈 값은 화면에 버튼을 만들지 않습니다 — 채널이 준비되면 config.js 값만 채우면 됩니다. */
+  var CONTACT_DEFAULT = {
+    kakaoChannel: 'https://pf.kakao.com/_DcrxmX',
+    kakaoChat: 'https://pf.kakao.com/_DcrxmX/chat',
+    instagram: 'https://www.instagram.com/soocare.korea/',
+    line: '',
+    whatsapp: '',
+    wechat: '',
+    email: ''
+  };
+  var CONTACT = (function () {
+    var cfg = (window.SOO_CONFIG && window.SOO_CONFIG.contact) || {};
+    var out = {};
+    Object.keys(CONTACT_DEFAULT).forEach(function (k) {
+      var v = Object.prototype.hasOwnProperty.call(cfg, k) ? cfg[k] : CONTACT_DEFAULT[k];
+      out[k] = (typeof v === 'string') ? v.replace(/^\s+|\s+$/g, '') : '';
+    });
+    return out;
+  })();
+
+  /* 카카오톡은 채널 홈을 엽니다 — 1:1 채팅 바로가기(/chat)는 PC 웹에서
+     카카오 계정 로그인 화면으로 넘어가 카카오톡이 없는 해외 고객에게 막힙니다.
+     채널 홈에는 「채팅방」 버튼이 있어 모바일에서도 한 번 더 누르면 1:1 채팅이 열립니다. */
+  function kakaoUrl() { return CONTACT.kakaoChannel || CONTACT.kakaoChat; }
+  function contactRow(kind, href, icon, title, sub) {
+    if (!href) return '';
+    return '<a class="contact-link ' + kind + '" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+      '<span class="ico">' + icon + '</span>' +
+      '<span>' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+      '<span class="arrow">' + ICON.arrow + '</span></a>';
+  }
+  function kakaoRow(sub) { return contactRow('is-kakao', kakaoUrl(), ICON.kakao, t('contactKakao'), sub || t('contactKakaoSub')); }
+  function instaRow(sub) { return contactRow('is-insta', CONTACT.instagram, ICON.insta, t('contactInsta'), sub || t('contactInstaSub')); }
+
   /* ---------------- Icons ---------------- */
   var ICON = {
     tooth: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.6c-1.6-1.6-4-1.9-5.5-.6-1.6 1.4-1.7 3.6-1.2 6 .3 1.5.6 3.2.9 4.8.3 1.8.6 3.7 1.6 3.9 1.2.2 1.5-1.5 1.8-3.2.2-1.4.5-2.6 1.4-2.6s1.2 1.2 1.4 2.6c.3 1.7.6 3.4 1.8 3.2 1-.2 1.3-2.1 1.6-3.9.3-1.6.6-3.3.9-4.8.5-2.4.4-4.6-1.2-6C16 3.7 13.6 4 12 5.6z"/></svg>',
@@ -47,6 +83,8 @@
     pin: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.6 6.5-10.6a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></svg>',
     phone: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.4a11 11 0 0 0 5.1 5.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+    kakao: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-4.86 0-8.8 3.05-8.8 6.81 0 2.42 1.66 4.55 4.16 5.77-.16 1.24-.68 2.43-1.45 3.42-.14.18.02.43.24.38 1.72-.3 3.2-1.05 4.29-1.91.5.08 1.02.12 1.56.12 4.86 0 8.8-3.05 8.8-6.81S16.86 3.6 12 3.6z"/></svg>',
+    insta: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><path d="M16.9 7.1h.01"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
     empty: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>'
   };
@@ -358,6 +396,10 @@
       contactTitle: 'お問い合わせ',
       callHotel: 'ホテルに電話する', callHotelSub: '055-384-0093（韓国）',
       emailHotel: 'メールで問い合わせる', emailHotelSub: 'ysbenikeahotel@naver.com',
+      contactKakao: 'カカオトークで問い合わせる', contactKakaoSub: '1:1チャット・ご予約のご相談',
+      contactInsta: 'Instagram', contactInstaSub: '@soocare.korea・最新情報',
+      doneKakaoSub: '予約番号をお知らせいただくとスムーズです',
+      linkKakao: 'カカオトーク', linkInsta: 'Instagram',
       mapLink: '地図で見る',
       install: 'ホーム画面に追加',
       installHint: 'ブラウザのメニューから「ホーム画面に追加」を選ぶと、アプリのように使えます。',
@@ -537,6 +579,10 @@
       contactTitle: '联系方式',
       callHotel: '致电酒店', callHotelSub: '055-384-0093（韩国）',
       emailHotel: '邮件咨询', emailHotelSub: 'ysbenikeahotel@naver.com',
+      contactKakao: '通过 KakaoTalk 咨询', contactKakaoSub: '1:1 聊天・预约咨询',
+      contactInsta: 'Instagram', contactInstaSub: '@soocare.korea・最新动态',
+      doneKakaoSub: '附上预约编号会更快捷',
+      linkKakao: 'KakaoTalk 频道', linkInsta: 'Instagram',
       mapLink: '在地图中查看',
       install: '添加到主屏幕',
       installHint: '在浏览器菜单中选择「添加到主屏幕」，即可像应用一样使用。',
@@ -714,6 +760,10 @@
       contactTitle: 'Contact',
       callHotel: 'Call the hotel', callHotelSub: '055-384-0093 (Korea)',
       emailHotel: 'Email the hotel', emailHotelSub: 'ysbenikeahotel@naver.com',
+      contactKakao: 'Message us on KakaoTalk', contactKakaoSub: '1:1 chat · booking questions',
+      contactInsta: 'Instagram', contactInstaSub: '@soocare.korea · latest news',
+      doneKakaoSub: 'Include your booking number for a faster reply',
+      linkKakao: 'KakaoTalk', linkInsta: 'Instagram',
       mapLink: 'Open in Maps',
       install: 'Add to Home Screen',
       installHint: 'Choose “Add to Home Screen” from the browser menu to use it like an app.',
@@ -889,6 +939,10 @@
       contactTitle: '문의',
       callHotel: '호텔에 전화하기', callHotelSub: '055-384-0093 (한국)',
       emailHotel: '이메일 문의', emailHotelSub: 'ysbenikeahotel@naver.com',
+      contactKakao: '카카오톡 채널로 문의', contactKakaoSub: '1:1 채팅 · 예약·상담 문의',
+      contactInsta: '인스타그램', contactInstaSub: '@soocare.korea · 최신 소식',
+      doneKakaoSub: '예약번호를 함께 보내 주시면 빠릅니다',
+      linkKakao: '카카오톡 채널', linkInsta: '인스타그램',
       mapLink: '지도에서 보기',
       install: '홈 화면에 추가',
       installHint: '브라우저 메뉴에서 「홈 화면에 추가」를 선택하면 앱처럼 사용할 수 있습니다.',
@@ -1486,6 +1540,8 @@
       '<p class="hf-brand">' + esc(t('homeFootTag')) + '</p>' +
       '<p class="hf-note">' + esc(t('homeFootNote')) + '</p>' +
       '<div class="hf-links">' +
+        (kakaoUrl() ? '<a href="' + esc(kakaoUrl()) + '" target="_blank" rel="noopener">' + esc(t('linkKakao')) + '</a>' : '') +
+        (CONTACT.instagram ? '<a href="' + esc(CONTACT.instagram) + '" target="_blank" rel="noopener">' + esc(t('linkInsta')) + '</a>' : '') +
         '<button type="button" data-act="tab" data-tab="info">' + esc(t('homeFootInfo')) + '</button>' +
         '<button type="button" data-act="tab" data-tab="my">' + esc(t('tabMy')) + '</button>' +
         '<a href="' + HOTEL.mapUrl + '" target="_blank" rel="noopener">Google Maps</a>' +
@@ -1927,6 +1983,7 @@
       sumRow(t('totalLabel'), esc(priceMain(b.price.total)) + ' <small class="sum-sub">' + esc(priceSub(b.price.total)) + '</small>') +
       '</div>' +
       '<div class="note" style="margin-top:12px">' + ICON.info + '<span>' + esc(t('doneNote')) + '</span></div>' +
+      (kakaoUrl() ? '<div class="contact-box" style="margin-top:10px">' + kakaoRow(t('doneKakaoSub')) + '</div>' : '') +
       '</div>' +
       '<div class="actions">' +
       '<button type="button" class="btn btn-primary" data-act="tab" data-tab="my">' + esc(t('viewBooking')) + '</button>' +
@@ -2036,12 +2093,16 @@
       '<span class="ico">' + ICON.phone + '</span><span>' + esc(t('callHotel')) + '<small>' + esc(t('callHotelSub')) + '</small></span><span class="arrow">' + ICON.arrow + '</span></a>' +
       '<a class="contact-link" href="mailto:' + HOTEL.email + '">' +
       '<span class="ico">' + ICON.mail + '</span><span>' + esc(t('emailHotel')) + '<small>' + esc(t('emailHotelSub')) + '</small></span><span class="arrow">' + ICON.arrow + '</span></a>' +
+      kakaoRow() + instaRow() +
       '</div>' +
       '<button type="button" class="btn btn-ghost" style="margin-top:10px" id="installBtn" data-act="install" hidden>' + esc(t('install')) + '</button>' +
       '</section>' +
 
       '<div class="footer">' + esc(t('footerNote')) +
-      '<div class="links"><button type="button" data-act="admin">' + esc(t('adminLink')) + '</button>' +
+      '<div class="links">' +
+      (kakaoUrl() ? '<a href="' + esc(kakaoUrl()) + '" target="_blank" rel="noopener">' + esc(t('linkKakao')) + '</a>' : '') +
+      (CONTACT.instagram ? '<a href="' + esc(CONTACT.instagram) + '" target="_blank" rel="noopener">' + esc(t('linkInsta')) + '</a>' : '') +
+      '<button type="button" data-act="admin">' + esc(t('adminLink')) + '</button>' +
       '<a href="' + HOTEL.mapUrl + '" target="_blank" rel="noopener" style="font-size:10.5px;color:#6d7b8b">Google Maps</a></div>' +
       '</div>';
   }

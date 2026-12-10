@@ -15,5 +15,22 @@
 window.SOO_CONFIG = {
   api: 'https://script.google.com/macros/s/AKfycbz34gfyC3DObShWeSCjio0zSxmL2XV3B0AEpBXInSTclfLTR4N3p8F6mn96p8_WPEtT_A/exec',
   apiNote: '',
-  updatedAt: '2026-12-09'
+  updatedAt: '2026-12-09',
+
+  /* 문의 채널 — 사이트의 「문의」 카드·예약 완료 화면·푸터에 그대로 나타납니다.
+     값을 채우면 그 채널이 바로 노출되고, 빈 값('')은 표시되지 않습니다.
+     - kakaoChannel : 카카오톡 채널 홈 (누구나 열리는 주소 — 이 링크를 씁니다)
+     - kakaoChat    : 1:1 채팅 바로가기 (PC 웹에서는 카카오 로그인 화면으로 넘어가므로 기본 링크로 쓰지 않음)
+     - instagram    : 인스타그램 프로필
+     - line / whatsapp / wechat / email : 추후 확보되면 주소만 입력 */
+  contact: {
+    kakaoChannel: 'https://pf.kakao.com/_DcrxmX',
+    kakaoChat: 'https://pf.kakao.com/_DcrxmX/chat',
+    instagram: 'https://www.instagram.com/soocare.korea/',
+    line: '',
+    whatsapp: '',
+    wechat: '',
+    email: ''
+  },
+  contactUpdatedAt: '2026-12-10'
 };

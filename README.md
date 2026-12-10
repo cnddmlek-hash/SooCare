@@ -47,6 +47,11 @@
 - 임시 테스트는 `?api=https://script.google.com/.../exec` 로만 덮어쓸 수 있습니다(저장 안 함).
 - 배포 순서는 **`apps-script-instructions.md`** 참고.
 
+### 문의 채널(카카오톡·인스타그램)도 `config.js` 한 곳
+- `config.js` 의 `contact` 에 주소를 넣으면 「호텔정보 → 문의」 카드, **예약 완료 화면**, 푸터에 그대로 나타납니다.
+- 카카오톡은 **채널 홈**(`kakaoChannel`, `https://pf.kakao.com/_DcrxmX`)을 씁니다. 1:1 채팅 바로가기(`/chat`)는 PC 웹에서 카카오 로그인 화면으로 넘어가 카카오톡이 없는 해외 고객이 막히기 때문입니다(모바일에서는 채널 홈의 「채팅방」 버튼으로 1:1 채팅이 열립니다).
+- LINE·WhatsApp·WeChat·대표 이메일(`line`·`whatsapp`·`wechat`·`email`)은 **빈 값이면 버튼이 생기지 않고**, 준비되면 주소만 채우면 됩니다.
+
 ---
 
 ## 2. 마스코트 교체 방법 (한 파일만 고치면 끝)
