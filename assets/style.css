@@ -2556,3 +2556,141 @@ html[lang="zh"] .sum-row.small .sum-value{ font-weight:400; }
   background:rgba(255,251,247,.66);
   background:color-mix(in srgb, var(--bg) 66%, transparent);
 }
+
+/* ============================================================
+   Language theme — full page (hero 아래 섹션까지)
+   ja 벚꽃 연분홍 · zh 홍등 레드/골드 · ko/en 단청 청록/쪽빛
+   파일 맨 끝에서 하드코딩 색을 덮는다. 캐릭터(mascots)는 제외.
+   ============================================================ */
+html[data-lang="ja"]{
+  --th-page-1:#fff6f8; --th-page-2:#ffe9f0;
+  --th-sec-1:#ffe0eb; --th-sec-2:#fff0f5;
+  --th-card:#fffafd; --th-card-2:#fff2f6;
+  --th-line:#f3c3d2; --th-accent:#d96b84; --th-accent-deep:#b04a63;
+  --th-accent-soft:#ffe3ec; --th-dot:rgba(217,107,132,.16);
+  --th-band-1:#f6a8bb; --th-band-2:#e57f95; --th-band-3:#cf5f7a;
+  --th-bar:rgba(255,246,248,.88); --th-tab:#c49aa6;
+}
+html[data-lang="zh"]{
+  --th-page-1:#fff9ee; --th-page-2:#fdeccf;
+  --th-sec-1:#f9dfba; --th-sec-2:#fdf0d8;
+  --th-card:#fffaf0; --th-card-2:#fdf1dc;
+  --th-line:#e8c795; --th-accent:#c94f3d; --th-accent-deep:#9e3524;
+  --th-accent-soft:#fbe3c2; --th-dot:rgba(201,79,61,.15);
+  --th-band-1:#e8a34e; --th-band-2:#d96a3f; --th-band-3:#b83e2a;
+  --th-bar:rgba(255,249,238,.88); --th-tab:#c2a37e;
+}
+html[data-lang="ko"], html[data-lang="en"]{
+  --th-page-1:#f5f9f4; --th-page-2:#e2efe9;
+  --th-sec-1:#d3e9de; --th-sec-2:#e9f3f0;
+  --th-card:#fbfffc; --th-card-2:#edf6f1;
+  --th-line:#a9cfbf; --th-accent:#1f7a6d; --th-accent-deep:#14594f;
+  --th-accent-soft:#d9ece4; --th-dot:rgba(31,122,109,.16);
+  --th-band-1:#3d9a8a; --th-band-2:#22776b; --th-band-3:#2c4f7c;
+  --th-bar:rgba(245,249,244,.88); --th-tab:#93aca2;
+}
+
+/* 페이지 전체 배경 */
+body{ background:var(--th-page-2); background-color:var(--th-page-2); }
+.app{
+  background-color:var(--th-page-1);
+  background-image:
+    radial-gradient(circle, var(--th-dot) 1.6px, transparent 1.7px),
+    linear-gradient(180deg, var(--th-page-1) 0%, var(--th-page-2) 100%);
+  background-size:26px 26px, 100% 100%;
+}
+
+/* 상단바 · 언어 토글 · 탭바 · 하단 액션바 */
+.topbar{ background:var(--th-bar); border-bottom:1px solid var(--th-line); }
+.lang-toggle{ background:var(--th-accent-soft); }
+.lang-toggle button{ color:var(--th-tab); }
+.lang-toggle button.is-on{ color:var(--th-accent-deep); }
+.brand-mark, .brand-eyebrow{ color:var(--th-accent); }
+.tabbar{ background:var(--th-bar); border-top:1px solid var(--th-line); }
+.tab{ color:var(--th-tab); }
+.tab.is-on{ color:var(--th-accent-deep); }
+.actions{ background:var(--th-bar); border-top:1px solid var(--th-line); }
+
+/* 히어로 칩·눈썹 라벨 */
+.hh-eyebrow, .hero-eyebrow{
+  background:var(--th-card); border-color:var(--th-line); color:var(--th-accent-deep);
+}
+.hh-chips .chip, .chip{
+  background:var(--th-card); border-color:var(--th-line); color:var(--ink-2);
+}
+.hh-chips .chip:last-child{
+  background:var(--th-accent-soft); border-color:var(--th-line); color:var(--th-accent-deep);
+}
+.btn-hero2{ background:var(--th-card); border-color:var(--th-line); color:var(--th-accent-deep); }
+
+/* 아래 섹션 전체를 테마 패널로 */
+.home-sec{
+  margin:26px 14px 0; padding-bottom:30px;
+  border:1px solid var(--th-line); border-radius:34px;
+  background:
+    radial-gradient(circle, var(--th-dot) 1.6px, transparent 1.7px),
+    linear-gradient(165deg, var(--th-sec-1) 0%, var(--th-sec-2) 58%, var(--th-page-1) 130%);
+  background-size:24px 24px, 100% 100%;
+  box-shadow:0 24px 44px -34px var(--th-accent);
+}
+.home-sec:nth-of-type(even){
+  background:
+    radial-gradient(circle, var(--th-dot) 1.6px, transparent 1.7px),
+    linear-gradient(195deg, var(--th-sec-2) 0%, var(--th-sec-1) 90%);
+  background-size:24px 24px, 100% 100%;
+}
+@media (min-width:900px){ .home-sec{ margin:34px 28px 0; } }
+.sec-eyebrow, #care .sec-eyebrow, #route .sec-eyebrow, #rooms .sec-eyebrow{
+  background:var(--th-card); border-color:var(--th-line); color:var(--th-accent-deep);
+}
+.sec-title{ color:var(--ink); }
+.sec-note{ color:var(--th-accent-deep); }
+
+/* THREE CARES 카드 */
+.care-card, .care-card[data-care="dental"], .care-card[data-care="beauty"], .care-card[data-care="stay"]{
+  background:linear-gradient(165deg, var(--th-card-2) 0%, var(--th-card) 64%);
+  border-color:var(--th-line);
+}
+.cc-icon{ background:var(--th-accent-soft); color:var(--th-accent-deep); }
+.cc-kicker{ color:var(--th-accent); }
+.cc-btn{ color:var(--th-accent-deep); }
+
+/* ROUTE */
+.route-line{
+  background:linear-gradient(160deg, var(--th-card-2), var(--th-card));
+  border-color:var(--th-line);
+}
+.route-line li, .rl-branch{ background:var(--th-card); border-color:var(--th-line); }
+.rl-ico, .rl-branch .rl-ico{ background:var(--th-accent-soft); color:var(--th-accent-deep); }
+.rl-time{ background:var(--th-accent-soft); color:var(--th-accent-deep); }
+.rl-time::before, .rl-time::after{ background:var(--th-accent); }
+.rl-mid::before{ background:var(--th-accent-soft); }
+
+/* STAY 객실 미리보기 */
+.room-tease{ background:var(--th-card); border-color:var(--th-line); color:var(--ink-2); }
+.rt-art{ background:linear-gradient(160deg, var(--th-sec-2), var(--th-sec-1)); }
+
+/* 하단 밴드 · 푸터 */
+.home-band{
+  background:
+    radial-gradient(circle, rgba(255,255,255,.22) 1.6px, transparent 1.7px),
+    radial-gradient(70% 120% at 100% 0%, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(150deg, var(--th-band-1) 0%, var(--th-band-2) 52%, var(--th-band-3) 100%);
+  background-size:24px 24px, 100% 100%, 100% 100%;
+  box-shadow:0 28px 52px -34px var(--th-band-3);
+}
+.home-band .btn{ color:var(--th-accent-deep); }
+.home-foot{
+  margin-top:30px;
+  background:linear-gradient(180deg, transparent, var(--th-sec-1));
+}
+.hf-links button:hover, .hf-links a:hover{ color:var(--th-accent-deep); }
+
+/* 예약/내예약/정보 화면 카드도 같은 테마로 */
+.card, .bk, .ab-panel, .care, .room{
+  background-color:var(--th-card); border-color:var(--th-line);
+}
+.care.is-selected, .room.is-selected{ border-color:var(--th-accent); }
+.care-icon{ background:var(--th-accent-soft); color:var(--th-accent-deep); }
+.care-area, .room-rate{ color:var(--th-accent-deep); }
+.hero{ border-color:var(--th-line); }
