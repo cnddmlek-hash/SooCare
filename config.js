@@ -9,8 +9,7 @@
    - apiNote   : 관리자 화면에 보여 줄 메모(선택)
    - updatedAt : 주소를 마지막으로 바꾼 날짜(선택, 관리자 화면 표시용)
 
-   테스트용 임시 주소는 주소창에 ?api=https://script.google.com/.../exec 를
-   붙여 덮어쓸 수 있습니다. (저장되지 않고 그 탭에서만 적용)
+   링크 파라미터로 예약 전송처를 바꿀 수는 없습니다. (보안)
    ============================================================ */
 window.SOO_CONFIG = {
   api: 'https://script.google.com/macros/s/AKfycbz34gfyC3DObShWeSCjio0zSxmL2XV3B0AEpBXInSTclfLTR4N3p8F6mn96p8_WPEtT_A/exec',

@@ -228,25 +228,25 @@
       ja: {
         title: 'ホテル滞在・ヒーリングのみ',
         area: 'ベニキア・ヤンサン・ホテル',
-        desc: '治療を伴わない滞在プラン。静かな客室と梁山の落ち着いた環境で、ゆっくりお過ごしいただけます。',
+        desc: '治療を伴わない滞在プラン。静かな客室とヒーリングステイの落ち着いた環境で、ゆっくりお過ごしいただけます。',
         tags: ['滞在のみ', '空港送迎は手配可']
       },
       ko: {
         title: '호텔 숙박·힐링만',
         area: '베니키아 양산 호텔',
-        desc: '치료 없이 숙박만 하는 플랜. 조용한 객실과 양산의 한적한 환경에서 편히 쉬실 수 있습니다.',
+        desc: '치료 없이 숙박만 하는 플랜. 조용한 객실과 힐링 스테이의 한적한 환경에서 편히 쉬실 수 있습니다.',
         tags: ['숙박만', '공항 픽업 가능']
       },
       zh: {
         title: '仅酒店住宿·疗愈',
         area: '贝尼基亚梁山酒店',
-        desc: '不含治疗的住宿方案。安静客房与梁山闲适环境，让您充分休息。',
+        desc: '不含治疗的住宿方案。安静客房与疗愈住宿的闲适环境，让您充分休息。',
         tags: ['仅住宿', '可安排机场接送']
       },
       en: {
         title: 'Hotel stay & healing only',
         area: 'BENIKEA Yangsan Hotel',
-        desc: 'A stay without treatment. Quiet rooms and the calm of Yangsan to rest properly.',
+        desc: 'A stay without treatment. Quiet rooms and a calm healing stay to rest properly.',
         tags: ['Stay only', 'Airport transfer available']
       } }
   ];
@@ -260,7 +260,7 @@
       /* --- 紹介ホームページ --- */
       homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '治療も、美容も、癒しも。\n韓国で、ひとつの滞在で。',
-      homeHeroLead: '金海空港から約29分。梁山の静かなホテルを拠点に、釜山の提携歯科・皮膚科とご宿泊をまとめてご予約。',
+      homeHeroLead: '金海空港から約29分。静かなヒーリングステイを拠点に、釜山の提携歯科・皮膚科とご宿泊をまとめてご予約。',
       homeCtaMain: '予約をはじめる',
       homeCtaSub: '3つのケアを見る',
       homeCtaNote: '6ステップ・約1分',
@@ -293,7 +293,7 @@
       scrollHint: '下へスクロールして3つのケアを',
 
       heroTitle: '治療も、美容も、癒しも。\nひとつの滞在で。',
-      heroLead: '金海国際空港から車で約29分。梁山の静かなホテルを拠点に、釜山の提携歯科・皮膚科でのカウンセリングとご滞在を、まとめてご予約いただけます。',
+      heroLead: '金海国際空港から車で約29分。静かなヒーリングステイを拠点に、釜山の提携歯科・皮膚科でのカウンセリングとご滞在を、まとめてご予約いただけます。',
       chipAirport: '空港29分', chipDongnae: '東萊35分', chipNampo: '南浦42分', chipRooms: '全82室',
 
       clinicName: 'ウリミ歯科',
@@ -315,7 +315,7 @@
       s2Lead: '診療をご希望の方は、ご関心のある分野をお選びください。提携クリニックのご案内と、ホテルからの動線をあわせて表示します。',
       careDefaultNote: '治療のご希望がなければ「ホテル滞在・ヒーリングのみ」のままで進められます。',
       flowTitle: 'ホテルと提携先の動線',
-      flowAirport: '金海国際空港', flowHotel: 'ベニキア梁山', flowDongnae: '東萊 提携歯科', flowNampo: '南浦 提携クリニック',
+      flowAirport: '金海国際空港', flowHotel: 'ヒーリングステイ', flowDongnae: '東萊 提携歯科', flowNampo: '南浦 提携クリニック',
       flowAirportNote: '空港⇔ホテルは専用送迎を手配できます（別途・事前予約）。',
       flowClinicNote: 'ホテル⇔クリニック間の専用送迎もオプションで手配できます（別途）。所要時間は道路状況により前後します。',
       carePartnerNote: '提携先クリニックと送迎料金は現在調整中です。確定後に本アプリでご案内します。',
@@ -376,7 +376,7 @@
 
       infoTag: 'HOTEL INFORMATION',
       infoName: 'ベニキア・ヤンサン・ホテル',
-      infoTagline: '梁山で静かに整う、メディカルステイの拠点。',
+      infoTagline: '静かに整う、ヒーリングステイの拠点。',
       infoStars: '★★★ 3つ星・全82室',
       iCheckin: 'チェックイン', iCheckout: 'チェックアウト', iRooms: '客室数', iAirport: '空港から',
       iCheckinV: '15:00', iCheckoutV: '11:00', iRoomsV: '82室', iAirportV: '約29分',
@@ -392,7 +392,7 @@
       fac1: 'フィットネスセンター', fac2: 'ビジネスラウンジ', fac3: '宴会場・ウェディングホール',
       fac4: 'レストラン＆カフェ（2F）', fac5: '無料駐車場', fac6: '無料Wi-Fi',
       aboutTitle: 'SooCareについて',
-      aboutText: 'SooCareは、梁山のベニキア・ヤンサン・ホテルを拠点に、釜山の提携歯科・皮膚科クリニックでのカウンセリングとご滞在をまとめてご案内する統合ブランドです。提携先・料金・送迎の詳細は確定後に更新します。',
+      aboutText: 'SooCareは、ヒーリングステイを拠点に、釜山の提携歯科・皮膚科クリニックでのカウンセリングとご滞在をまとめてご案内する統合ブランドです。提携先・料金・送迎の詳細は確定後に更新します。',
       contactTitle: 'お問い合わせ',
       callHotel: 'ホテルに電話する', callHotelSub: '055-384-0093（韓国）',
       emailHotel: 'メールで問い合わせる', emailHotelSub: 'ysbenikeahotel@naver.com',
@@ -441,7 +441,7 @@
       /* --- 介绍首页 --- */
       homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '治疗、美容、疗愈，\n在韩国一次安排。',
-      homeHeroLead: '距金海机场约29分钟。以梁山静谧酒店为据点，一并预订釜山合作牙科、皮肤科与住宿。四种语言服务。',
+      homeHeroLead: '距金海机场约29分钟。以静谧的疗愈住宿为据点，一并预订釜山合作牙科、皮肤科与住宿。四种语言服务。',
       homeCtaMain: '开始预订',
       homeCtaSub: '查看三大护理',
       homeCtaNote: '6个步骤 · 约1分钟',
@@ -474,7 +474,7 @@
       scrollHint: '向下滑动查看三大护理',
 
       heroTitle: '治疗、美容与疗愈，\n一次住宿全部安排。',
-      heroLead: '距金海国际机场约29分钟车程。以梁山静谧的酒店为据点，可一并预约釜山合作牙科、皮肤科的咨询与住宿。',
+      heroLead: '距金海国际机场约29分钟车程。以静谧的疗愈住宿为据点，可一并预约釜山合作牙科、皮肤科的咨询与住宿。',
       chipAirport: '距机场29分', chipDongnae: '东莱35分', chipNampo: '南浦42分', chipRooms: '共82间',
 
       clinicName: '我们美牙科',
@@ -496,7 +496,7 @@
       s2Lead: '如需就诊，请选择您关注的领域。我们将同时显示合作诊所介绍及从酒店出发的交通动线。',
       careDefaultNote: '如不需要治疗，可保持「仅酒店住宿·疗愈」直接继续。',
       flowTitle: '酒店与合作机构的动线',
-      flowAirport: '金海机场', flowHotel: '贝尼基亚梁山', flowDongnae: '东莱合作牙科', flowNampo: '南浦合作诊所',
+      flowAirport: '金海机场', flowHotel: '疗愈住宿', flowDongnae: '东莱合作牙科', flowNampo: '南浦合作诊所',
       flowAirportNote: '可安排机场⇔酒店专车接送（另计·需预约）。',
       flowClinicNote: '酒店⇔诊所专车接送也可作为选项安排（另计）。所需时间受路况影响。',
       carePartnerNote: '合作诊所及接送费用正在协调中，确定后将在本应用中说明。',
@@ -559,7 +559,7 @@
 
       infoTag: 'HOTEL INFORMATION',
       infoName: '贝尼基亚梁山酒店',
-      infoTagline: '在梁山静心调养的医疗住宿据点。',
+      infoTagline: '静心调养的疗愈住宿据点。',
       infoStars: '★★★ 三星级 · 共82间',
       iCheckin: '入住', iCheckout: '退房', iRooms: '客房数', iAirport: '距机场',
       iCheckinV: '15:00', iCheckoutV: '11:00', iRoomsV: '82间', iAirportV: '约29分钟',
@@ -575,7 +575,7 @@
       fac1: '健身中心', fac2: '商务休息室', fac3: '宴会厅·婚礼厅',
       fac4: '餐厅&咖啡厅（2F）', fac5: '免费停车', fac6: '免费Wi-Fi',
       aboutTitle: '关于 SooCare',
-      aboutText: 'SooCare 是以贝尼基亚梁山酒店为据点，将釜山合作牙科、皮肤科诊所的咨询与住宿一并安排的综合品牌。合作机构、费用及接送详情将在确定后更新。',
+      aboutText: 'SooCare 是以疗愈住宿为据点，将釜山合作牙科、皮肤科诊所的咨询与住宿一并安排的综合品牌。合作机构、费用及接送详情将在确定后更新。',
       contactTitle: '联系方式',
       callHotel: '致电酒店', callHotelSub: '055-384-0093（韩国）',
       emailHotel: '邮件咨询', emailHotelSub: 'ysbenikeahotel@naver.com',
@@ -622,7 +622,7 @@
       /* --- Landing page --- */
       homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
       homeHeroTitle: 'Treatment, beauty\n& rest in Korea.',
-      homeHeroLead: '29 min from Gimhae Airport. Stay in quiet Yangsan and book partner dental and skin care in Busan.',
+      homeHeroLead: '29 min from Gimhae Airport. Enjoy a quiet healing stay and book partner dental and skin care in Busan.',
       homeCtaMain: 'Start booking',
       homeCtaSub: 'See the three cares',
       homeCtaNote: '6 steps · about 1 minute',
@@ -655,7 +655,7 @@
       scrollHint: 'Scroll for the three cares',
 
       heroTitle: 'Treatment, beauty and rest.\nOne stay in Korea.',
-      heroLead: 'About 29 minutes by car from Gimhae International Airport. Based at a quiet hotel in Yangsan, book a consultation at a partner dental or skin clinic in Busan together with your stay.',
+      heroLead: 'About 29 minutes by car from Gimhae International Airport. Based at a quiet healing stay, book a consultation at a partner dental or skin clinic in Busan together with your stay.',
       chipAirport: '29 min from airport', chipDongnae: 'Dongnae 35 min', chipNampo: 'Nampo 42 min', chipRooms: '82 rooms',
 
       clinicName: 'Woorimi Dental',
@@ -677,7 +677,7 @@
       s2Lead: 'If you would like treatment, choose the area you are interested in. We show the partner clinic and the route from the hotel.',
       careDefaultNote: 'If you do not need treatment, simply continue with “Hotel stay only”.',
       flowTitle: 'Hotel ↔ partner route',
-      flowAirport: 'Gimhae Airport', flowHotel: 'BENIKEA Yangsan', flowDongnae: 'Dongnae partner dental', flowNampo: 'Nampo partner clinic',
+      flowAirport: 'Gimhae Airport', flowHotel: 'Healing stay', flowDongnae: 'Dongnae partner dental', flowNampo: 'Nampo partner clinic',
       flowAirportNote: 'A private airport ⇔ hotel transfer can be arranged (extra, in advance).',
       flowClinicNote: 'A private hotel ⇔ clinic transfer is also available as an option (extra). Times vary with traffic.',
       carePartnerNote: 'Partner clinics and transfer rates are being finalized and will be updated here.',
@@ -740,7 +740,7 @@
 
       infoTag: 'HOTEL INFORMATION',
       infoName: 'BENIKEA Yangsan Hotel',
-      infoTagline: 'A quiet base in Yangsan for your medical stay.',
+      infoTagline: 'A quiet healing-stay base for your medical trip.',
       infoStars: '★★★ 3-star · 82 rooms',
       iCheckin: 'Check-in', iCheckout: 'Check-out', iRooms: 'Rooms', iAirport: 'From airport',
       iCheckinV: '15:00', iCheckoutV: '11:00', iRoomsV: '82', iAirportV: '~29 min',
@@ -756,7 +756,7 @@
       fac1: 'Fitness center', fac2: 'Business lounge', fac3: 'Banquet & wedding hall',
       fac4: 'Restaurant & cafe (2F)', fac5: 'Free parking', fac6: 'Free Wi-Fi',
       aboutTitle: 'About SooCare',
-      aboutText: 'SooCare is the integrated brand that arranges consultations at partner dental and skin clinics in Busan together with a stay at BENIKEA Yangsan Hotel. Partners, rates and transfers will be updated once finalized.',
+      aboutText: 'SooCare is the integrated brand that arranges consultations at partner dental and skin clinics in Busan together with a healing stay. Partners, rates and transfers will be updated once finalized.',
       contactTitle: 'Contact',
       callHotel: 'Call the hotel', callHotelSub: '055-384-0093 (Korea)',
       emailHotel: 'Email the hotel', emailHotelSub: 'ysbenikeahotel@naver.com',
@@ -803,7 +803,7 @@
       /* --- 소개 홈페이지 --- */
       homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '치료도, 미용도, 힐링도\n한국에서, 한 번의 숙박으로',
-      homeHeroLead: '김해공항에서 29분, 양산의 조용한 호텔에서. 부산 제휴 치과·피부 상담과 숙박을 한 번에.',
+      homeHeroLead: '김해공항에서 29분, 조용한 힐링 스테이에서. 부산 제휴 치과·피부 상담과 숙박을 한 번에.',
       homeCtaMain: '예약 시작하기',
       homeCtaSub: '3대 케어 보기',
       homeCtaNote: '6단계 · 약 1분',
@@ -836,7 +836,7 @@
       scrollHint: '아래로 내려 3대 케어를 확인하세요',
 
       heroTitle: '치료도, 미용도, 힐링도.\n한 번의 숙박으로.',
-      heroLead: '김해공항에서 차로 약 29분. 양산의 조용한 호텔을 거점으로 부산 제휴 치과·피부과 상담과 숙박을 한 번에 예약하실 수 있습니다.',
+      heroLead: '김해공항에서 차로 약 29분. 조용한 힐링 스테이를 거점으로 부산 제휴 치과·피부과 상담과 숙박을 한 번에 예약하실 수 있습니다.',
       chipAirport: '공항 29분', chipDongnae: '동래 35분', chipNampo: '남포 42분', chipRooms: '전체 82실',
 
       clinicName: '우리미치과',
@@ -858,7 +858,7 @@
       s2Lead: '진료를 원하시면 관심 분야를 선택해 주세요. 제휴 클리닉 안내와 호텔에서의 이동 동선을 함께 보여드립니다.',
       careDefaultNote: '치료를 원하지 않으시면 「호텔 숙박·힐링만」으로 그대로 진행하셔도 됩니다.',
       flowTitle: '호텔과 제휴 클리닉 동선',
-      flowAirport: '김해공항', flowHotel: '베니키아 양산', flowDongnae: '동래 제휴 치과', flowNampo: '남포 제휴 클리닉',
+      flowAirport: '김해공항', flowHotel: '힐링 스테이', flowDongnae: '동래 제휴 치과', flowNampo: '남포 제휴 클리닉',
       flowAirportNote: '공항⇔호텔 전용 픽업을 예약할 수 있습니다(별도·사전 예약).',
       flowClinicNote: '호텔⇔클리닉 전용 픽업도 옵션으로 예약할 수 있습니다(별도). 소요 시간은 도로 상황에 따라 달라질 수 있습니다.',
       carePartnerNote: '제휴 클리닉과 픽업 요금은 현재 조정 중입니다. 확정 후 앱에서 안내합니다.',
@@ -919,7 +919,7 @@
 
       infoTag: 'HOTEL INFORMATION',
       infoName: '베니키아 양산 호텔',
-      infoTagline: '양산에서 조용히 정돈되는 메디컬 스테이의 거점.',
+      infoTagline: '조용히 정돈되는 힐링 스테이의 거점.',
       infoStars: '★★★ 3성급 · 전체 82실',
       iCheckin: '체크인', iCheckout: '체크아웃', iRooms: '객실 수', iAirport: '공항에서',
       iCheckinV: '15:00', iCheckoutV: '11:00', iRoomsV: '82실', iAirportV: '약 29분',
@@ -935,7 +935,7 @@
       fac1: '피트니스센터', fac2: '비즈니스 라운지', fac3: '연회장·웨딩홀',
       fac4: '레스토랑&카페 (2F)', fac5: '무료 주차', fac6: '무료 Wi-Fi',
       aboutTitle: 'SooCare 소개',
-      aboutText: 'SooCare는 베니키아 양산 호텔을 거점으로 부산의 제휴 치과·피부과 클리닉 상담과 숙박을 함께 안내하는 통합 브랜드입니다. 제휴처·요금·픽업 상세는 확정 후 업데이트합니다.',
+      aboutText: 'SooCare는 힐링 스테이를 거점으로 부산의 제휴 치과·피부과 클리닉 상담과 숙박을 함께 안내하는 통합 브랜드입니다. 제휴처·요금·픽업 상세는 확정 후 업데이트합니다.',
       contactTitle: '문의',
       callHotel: '호텔에 전화하기', callHotelSub: '055-384-0093 (한국)',
       emailHotel: '이메일 문의', emailHotelSub: 'ysbenikeahotel@naver.com',
@@ -1073,13 +1073,12 @@
   function adminList() { return remote.bookings || bookings; }
 
   /* 백엔드 주소의 단일 출처는 config.js (= 사이트 공통).
-     ?api= 는 저장하지 않는 테스트용 임시 덮어쓰기입니다. */
-  var apiOverride = '';
+     링크 파라미터로 예약 전송처를 바꿀 수 없도록 덮어쓰기는 허용하지 않습니다. */
   function configApi() {
     var cfg = window.SOO_CONFIG || {};
     return String(cfg.api || '').trim();
   }
-  function apiUrl() { return apiOverride || configApi(); }
+  function apiUrl() { return configApi(); }
 
   /* ---------------- Helpers ---------------- */
   function t(k) {
@@ -1225,6 +1224,8 @@
   /* ---------------- Render: shell ---------------- */
   function render() {
     document.documentElement.lang = state.lang;
+    document.documentElement.dataset.lang = state.lang;
+    document.body.dataset.lang = state.lang;
     var bn = document.getElementById('brandName');
     if (bn) bn.textContent = t('appTitle');
 
@@ -1454,7 +1455,6 @@
 
     var art =
       '<div class="hh-art" aria-hidden="true">' +
-        '<div class="hh-blob"></div>' +
         '<span class="petal p1"></span><span class="petal p2"></span><span class="petal p3"></span><span class="petal p4"></span>' +
         '<span class="hh-spark hh-s1">✦</span><span class="hh-spark hh-s2">✦</span><span class="hh-spark hh-s3">✦</span>' +
       '</div>';
@@ -2787,8 +2787,6 @@
       if (!state.guest.msgId) state.guest.messenger = DEFAULT_MSG[qlang];
       try { localStorage.setItem(LS.lang, qlang); } catch (e2) {}
     }
-    var qapi = qp.get('api');
-    if (qapi && /^https:\/\/script\.google\.com\//.test(qapi)) apiOverride = qapi;
     var h = String(location.hash || '').replace('#', '');
     if (h === 'admin') { location.replace('./admin.html'); return; }
     if (h === 'book' || h === 'my' || h === 'info') state.view = h;
