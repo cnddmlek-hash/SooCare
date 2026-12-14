@@ -250,6 +250,18 @@ html[data-lang="ko"] .sakura, html[data-lang="en"] .sakura{
 @media (min-width: 900px){
   .sakura{ height:clamp(760px, 96dvh, 980px); background-position:center 12%; }
 }
+/* zh 홍등은 양쪽 모서리에 있어 cover 로는 모바일에서 잘린다.
+   가로 폭에 맞춰(contain) 깔아 홍등이 보이게 하고, 데스크톱은 cover 유지. */
+html[data-lang="zh"] .sakura{
+  background-size:cover, 100% auto;
+  background-position:center top, center top;
+}
+@media (min-width: 900px){
+  html[data-lang="zh"] .sakura{
+    background-size:cover;
+    background-position:center 12%;
+  }
+}
 .wrap{ padding:0 14px; }
 
 /* ---------------- Tab bar ---------------- */
