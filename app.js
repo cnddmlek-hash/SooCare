@@ -10,8 +10,7 @@
   var KRW_PER_100JPY = 950;            // 参考レート: 100円 ≒ 950원
   var EXTRA_ADULT_FEE = 15000;         // 基準人数超過 1名1泊
   var BREAKFAST_ADULT = 16500;
-  var BREAKFAST_TEEN = 11500;          // 8〜13歳
-  var BREAKFAST_CHILD = 8500;          // 3〜7歳
+  // 儿童费用（住宿・早餐）统一为「酒店咨询」— 不在本页计算，取消费用数字
   var MAX_ROOMS = 5;
 
   var LS = {
@@ -307,7 +306,7 @@
       nightsUnit: '泊', nightsLabel: 'ご宿泊', guests: 'ご人数', extraGuests: '追加人数',
       adults: '大人', adultsSub: '13歳以上',
       children: '子ども', childrenSub: '0〜12歳',
-      childFeeNote: 'お子様は8歳以上1名1泊 ₩15,000、8歳未満は無料（現地精算）。',
+      childFeeNote: 'お子様の料金はホテルへお問い合わせください（合計には含まれません）。',
       roomLimitNote: '1予約につき最大5室まで承ります。本アプリでは1室ずつご予約ください。',
       timeNote: 'チェックイン 15:00 / チェックアウト 11:00',
 
@@ -339,7 +338,7 @@
       breakfastTitle: '朝食（2F レストラン）',
       breakfastShort: '朝食', transferShort: '空港送迎', clinicShort: 'クリニック送迎',
       breakfastSub: 'ビュッフェ　平日 06:30–09:00 / 週末 07:30–09:30',
-      breakfastChildNote: '8〜13歳 ₩11,500、3〜7歳 ₩8,500、2歳以下無料（現地精算）。',
+      breakfastChildNote: 'お子様の朝食代はホテルへお問い合わせください（合計には含まれません）。',
       optionFeeNote: '送迎はホテル手配後の別途精算です。',
 
       s5Title: 'お客様情報',
@@ -488,7 +487,7 @@
       nightsUnit: '晚', nightsLabel: '住宿', guests: '人数', extraGuests: '追加人数',
       adults: '成人', adultsSub: '13岁以上',
       children: '儿童', childrenSub: '0～12岁',
-      childFeeNote: '儿童8岁以上每人每晚 ₩15,000，8岁以下免费（现场支付）。',
+      childFeeNote: '儿童费用请咨询酒店（不含在合计内）。',
       roomLimitNote: '每个预订最多5间客房。本应用请逐间预订。',
       timeNote: '入住 15:00 / 退房 11:00',
 
@@ -522,7 +521,7 @@
       breakfastSub: '自助餐　平日 06:30–09:00 / 周末 07:30–09:30',
       breakfastPrice: '¥85 / 每人每晚',
       breakfastAdd: '添加早餐',
-      breakfastChildNote: '8～13岁 ₩11,500，3～7岁 ₩8,500，2岁以下免费（现场支付）。',
+      breakfastChildNote: '儿童早餐费用请咨询酒店（不含在合计内）。',
       optionFeeNote: '接送费用由酒店安排后另行结算。',
 
       s5Title: '住客信息',
@@ -669,7 +668,7 @@
       nightsUnit: 'night(s)', nightsLabel: 'Nights', guests: 'Guests', extraGuests: 'Extra guests',
       adults: 'Adults', adultsSub: '13 and over',
       children: 'Children', childrenSub: '0–12',
-      childFeeNote: 'Children 8+ are ₩15,000 per person per night; under 8 free (pay at the hotel).',
+      childFeeNote: "Children's rates are advised by the hotel (not included in the total).",
       roomLimitNote: 'Up to 5 rooms per booking. Please book one room at a time in this app.',
       timeNote: 'Check-in 15:00 / Check-out 11:00',
 
@@ -703,7 +702,7 @@
       breakfastSub: 'Buffet  Weekdays 06:30–09:00 / Weekends 07:30–09:30',
       breakfastPrice: '$12 USD / night',
       breakfastAdd: 'Add breakfast',
-      breakfastChildNote: '8–13 ₩11,500, 3–7 ₩8,500, under 2 free (pay at the hotel).',
+      breakfastChildNote: "Children's breakfast rates are advised by the hotel (not included in the total).",
       optionFeeNote: 'Transfer fees are settled separately after hotel arrangement.',
 
       s5Title: 'Guest details',
@@ -850,7 +849,7 @@
       nightsUnit: '박', nightsLabel: '숙박', guests: '인원', extraGuests: '추가 인원',
       adults: '성인', adultsSub: '13세 이상',
       children: '아동', childrenSub: '0~12세',
-      childFeeNote: '아동은 8세 이상 1인 1박 ₩15,000, 8세 미만 무료(현장 결제).',
+      childFeeNote: '아동 요금은 호텔에 별도 문의(합계 미포함).',
       roomLimitNote: '예약 1건당 최대 5실까지 가능합니다. 이 앱에서는 한 실씩 예약해 주세요.',
       timeNote: '체크인 15:00 / 체크아웃 11:00',
 
@@ -882,7 +881,7 @@
       breakfastTitle: '조식 (2F 레스토랑)',
       breakfastShort: '조식', transferShort: '공항 픽업', clinicShort: '클리닉 픽업',
       breakfastSub: '뷔페 평일 06:30–09:00 / 주말 07:30–09:30',
-      breakfastChildNote: '8~13세 ₩11,500, 3~7세 ₩8,500, 2세 이하 무료(현장 결제).',
+      breakfastChildNote: '아동 조식 요금은 호텔에 별도 문의(합계 미포함).',
       optionFeeNote: '픽업 요금은 호텔에서 배차를 확인한 뒤 따로 정산합니다.',
 
       s5Title: '예약자 정보',
