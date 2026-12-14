@@ -1053,7 +1053,9 @@
     room: null,
     filter: 'all',
     opt: { airport: 'none', clinic: 'none', breakfast: false },
-    guest: { name: '', kana: '', messenger: 'LINE', msgId: '', email: '', phone: '', arrival: '', requests: '' },
+    /* 메신저 기본값은 화면 언어에 맞춘다(한국어=KakaoTalk·일본어=LINE·중국어=WeChat·영어=WhatsApp).
+       비워 두면 아래에서 DEFAULT_MSG[state.lang] 로 채워진다. */
+    guest: { name: '', kana: '', messenger: '', msgId: '', email: '', phone: '', arrival: '', requests: '' },
     agree: false,
     completed: null,
     sending: false,
@@ -2344,6 +2346,7 @@
     var d = loadJSON(LS.draft, null);
     if (!d || !d.guest || !d.guest.name) return;
     state.guest = d.guest;
+    if (!state.guest.messenger) state.guest.messenger = DEFAULT_MSG[state.lang] || 'LINE';
     if (d.checkin) state.checkin = d.checkin;
     if (d.checkout) state.checkout = d.checkout;
     if (d.adults) state.adults = d.adults;
