@@ -2720,3 +2720,37 @@ body{ background:var(--th-page-2); background-color:var(--th-page-2); }
 .care-icon{ background:var(--th-accent-soft); color:var(--th-accent-deep); }
 .care-area, .room-rate{ color:var(--th-accent-deep); }
 .hero{ border-color:var(--th-line); }
+
+/* ============================================================
+   언어 배경 PC 경계 수정 (미리보기)
+   - 위쪽 장식(벚꽃·홍등·기와)이 잘리지 않게 항상 top 기준
+   - PC 넓은 화면: 배경을 더 넓게 깔고 좌우 가장자리를
+     마스크로 흐리게 녹여 세로 경계선이 보이지 않게 한다
+   ============================================================ */
+.sakura{
+  background-position:center top, center top;
+}
+@media (min-width:601px){
+  .sakura{
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+    mask-composite:intersect;
+  }
+}
+@media (min-width:900px){
+  .sakura{
+    height:clamp(760px, 96dvh, 980px);
+    background-size:cover, min(100%, 1600px) auto;
+    background-position:center top, center top;
+  }
+}
+@media (min-width:1400px){
+  .sakura{
+    background-size:cover, min(100%, 1760px) auto;
+  }
+}
