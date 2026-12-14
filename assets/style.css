@@ -2754,3 +2754,23 @@ body{ background:var(--th-page-2); background-color:var(--th-page-2); }
     background-size:cover, min(100%, 1760px) auto;
   }
 }
+
+/* 언어 배경 잔여 경계·헤더 잘림 수정
+   - 배경 시작을 상단 헤더 아래로 내려 벚꽃·홍등 윗부분이 가려지지 않게
+   - PC에서 이미지 가장자리(화면 폭의 약 4% 지점)가 마스크 불투명 구간에
+     걸려 얇은 띠로 보이던 것을, 가장자리 구간을 완전히 투명하게 해 없앤다 */
+.sakura{
+  top:var(--topbar-h, 58px);
+}
+@media (min-width:900px){
+  .sakura{
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0, transparent 5%, #000 18%, #000 82%, transparent 95%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0, transparent 5%, #000 18%, #000 82%, transparent 95%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+    mask-composite:intersect;
+  }
+}
