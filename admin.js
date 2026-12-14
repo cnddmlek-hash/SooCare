@@ -494,8 +494,8 @@
         '<time>' + esc(timeShort(b.createdAt)) + '</time>' +
         '</div>' +
         '<h3>' + esc(b.guest.name) + (b.guest.kana ? '<small>' + esc(b.guest.kana) + '</small>' : '') + '</h3>' +
-        '<p class="line">' + esc(dShort(b.checkin)) + '–' + esc(dShort(b.checkout)) + ' · ' + (b.nights || 0) + '박 · 성인' + (b.adults || 0) +
-        (b.children ? ' 아동' + b.children : '') + ' · ' + esc(room) + '</p>' +
+        '<p class="line">' + esc(dShort(b.checkin)) + '–' + esc(dShort(b.checkout)) + ' · ' + (b.nights || 0) + '박 · 성인 ' + (b.adults || 0) +
+        (b.children ? ' · 아동 ' + b.children : '') + ' · ' + esc(room) + '</p>' +
         '<p class="line muted">' + esc(careKo) + '</p>' +
         '<div class="foot">' +
         '<span class="money">' + money(b.price.total) + '</span>' +

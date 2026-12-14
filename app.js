@@ -2169,8 +2169,8 @@
     var r = b.room ? (b.room.name.ko || b.room.name.ja) : '—';
     var care = b.care ? (b.care.title.ko || b.care.title.ja) : '—';
     var st = b.status || 'new';
-    var opts = [b.opt.airport !== 'none' ? '공항:' + ({ round: '왕복', pickup: '도착', drop: '출발' }[b.opt.airport] || b.opt.airport) : '',
-      b.opt.clinic !== 'none' ? '클리닉:' + ({ round: '왕복', one: '편도' }[b.opt.clinic] || b.opt.clinic) : '',
+    var opts = [b.opt.airport !== 'none' ? '공항 ' + ({ round: '왕복', pickup: '도착', drop: '출발' }[b.opt.airport] || b.opt.airport) : '',
+      b.opt.clinic !== 'none' ? '클리닉 ' + ({ round: '왕복', one: '편도' }[b.opt.clinic] || b.opt.clinic) : '',
       b.opt.breakfast ? '조식' : ''].filter(Boolean).join(' · ') || '—';
 
     return '<div class="admin-card">' +
@@ -2178,7 +2178,7 @@
       '<span class="status status-' + st + '">' + (A['s' + cap(st)] || st) + '</span>' +
       '<span class="date">' + fmtDateTime(b.createdAt) + '</span></div>' +
       '<div class="who">' + esc(b.guest.name) + ' <span style="font-weight:500;color:#6d7b8b;font-size:11px">' + esc(b.guest.kana) + '</span></div>' +
-      '<div class="what">' + fmtDateShort(b.checkin) + '–' + fmtDateShort(b.checkout) + ' · ' + b.nights + '박 · 성인' + b.adults + '/아동' + b.children + ' · ' + esc(r) + '</div>' +
+      '<div class="what">' + fmtDateShort(b.checkin) + '–' + fmtDateShort(b.checkout) + ' · ' + b.nights + '박 · 성인 ' + b.adults + ' · 아동 ' + b.children + ' · ' + esc(r) + '</div>' +
       '<div class="what">' + esc(care) + '</div>' +
       '<div class="money">' + krw(b.price.total) + '</div>' +
       '<select data-act="admstatus" data-no="' + esc(b.no) + '" aria-label="' + A.statusLabel + '">' +
