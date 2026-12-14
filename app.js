@@ -159,8 +159,8 @@
       ko: {
         title: '치과 심미·임플란트 케어',
         area: '부산 동래·남포 제휴 치과',
-        desc: '상담과 치료 계획 상담. 심미 치료·임플란트·미백 등 원하시는 분야에 맞춰 제휴 치과를 안내합니다.',
-        tags: ['일본어 상담', '호텔⇔클리닉 픽업']
+        desc: '상담부터 치료 계획까지 함께 봅니다. 심미 치료·임플란트·미백 등 원하시는 분야에 맞춰 제휴 치과를 소개해 드립니다.',
+        tags: ['한국어 상담', '호텔⇔클리닉 픽업']
       },
       zh: {
         title: '牙科 美学·种植护理',
@@ -184,8 +184,8 @@
       ko: {
         title: '안면 미용·피부 케어',
         area: '부산 동래·남포 제휴 클리닉',
-        desc: '레이저·필러 등 미용 피부 상담. 다운타임을 고려한 일정으로 호텔 숙박과 함께 안내합니다.',
-        tags: ['일본어 상담', '호텔⇔클리닉 픽업']
+        desc: '레이저·필러 등 미용 피부 상담. 회복 기간(다운타임)을 고려한 일정으로 호텔 숙박과 함께 안내해 드립니다.',
+        tags: ['한국어 상담', '호텔⇔클리닉 픽업']
       },
       zh: {
         title: '面部美容·皮肤护理',
@@ -209,8 +209,8 @@
       ko: {
         title: '종합 케어 (치과 + 피부)',
         area: '부산 동래·남포 제휴 클리닉',
-        desc: '한 번의 숙박으로 두 곳의 제휴 클리닉을 방문하는 일정을 제안합니다. 진료 시간과 이동을 고려해 구성합니다.',
-        tags: ['일본어 상담', '2곳·픽업 지원']
+        desc: '한 번의 숙박으로 두 곳의 제휴 클리닉을 방문하는 일정을 제안합니다. 진료 시간과 이동 시간을 고려해 동선을 짭니다.',
+        tags: ['한국어 상담', '2곳·픽업 지원']
       },
       zh: {
         title: '综合护理（牙科＋皮肤）',
@@ -234,7 +234,7 @@
       ko: {
         title: '호텔 숙박·힐링만',
         area: '베니키아 양산 호텔',
-        desc: '치료 없이 숙박만 하는 플랜. 조용한 객실과 힐링 스테이의 한적한 환경에서 편히 쉬실 수 있습니다.',
+        desc: '치료 없이 숙박만 하는 플랜. 조용한 객실에서 편히 쉬실 수 있습니다.',
         tags: ['숙박만', '공항 픽업 가능']
       },
       zh: {
@@ -802,8 +802,8 @@
 
       /* --- 소개 홈페이지 --- */
       homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
-      homeHeroTitle: '치료도, 미용도, 힐링도\n한국에서, 한 번의 숙박으로',
-      homeHeroLead: '김해공항에서 29분, 조용한 힐링 스테이에서. 부산 제휴 치과·피부 상담과 숙박을 한 번에.',
+      homeHeroTitle: '치료도, 미용도, 힐링도\n한국에서 한 번의 숙박으로.',
+      homeHeroLead: '김해공항에서 29분. 조용한 힐링 스테이를 거점으로 부산 제휴 치과·피부 상담과 숙박을 한 번에.',
       homeCtaMain: '예약 시작하기',
       homeCtaSub: '3대 케어 보기',
       homeCtaNote: '6단계 · 약 1분',
@@ -831,7 +831,7 @@
       homeBandTitle: '지금, SooCare로 예약하세요',
       homeBandLead: '상담은 4개 국어로, 예약은 6단계면 끝납니다.',
       homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
-      homeFootNote: '제휴처·요금은 예약 후 확정해 안내해 드립니다.',
+      homeFootNote: '제휴처·요금은 예약 후 확정해서 안내해 드립니다.',
       homeFootInfo: '호텔 정보', homeFootAdmin: '관리자 모드',
       scrollHint: '아래로 내려 3대 케어를 확인하세요',
 
@@ -841,7 +841,7 @@
 
       clinicName: '우리미치과',
       clinicWhere: '부산 동래구 충렬대로 248 인촌빌딩 3층 · 공항→병원 31분 · 병원→호텔 35분',
-      clinicHours: '진료시간 · 예약 확정 후 안내',
+      clinicHours: '진료 시간 · 예약 확정 후 안내',
 
       st1: '일정', st2: '케어', st3: '객실', st4: '옵션', st5: '예약자', st6: '확인',
 
@@ -851,51 +851,51 @@
       adults: '성인', adultsSub: '13세 이상',
       children: '아동', childrenSub: '0~12세',
       childFeeNote: '아동은 8세 이상 1인 1박 ₩15,000, 8세 미만 무료(현장 결제).',
-      roomLimitNote: '1예약당 최대 5실까지 가능합니다. 이 앱에서는 1실씩 예약해 주세요.',
+      roomLimitNote: '예약 1건당 최대 5실까지 가능합니다. 이 앱에서는 한 실씩 예약해 주세요.',
       timeNote: '체크인 15:00 / 체크아웃 11:00',
 
-      s2Title: '희망 케어·패키지',
-      s2Lead: '진료를 원하시면 관심 분야를 선택해 주세요. 제휴 클리닉 안내와 호텔에서의 이동 동선을 함께 보여드립니다.',
-      careDefaultNote: '치료를 원하지 않으시면 「호텔 숙박·힐링만」으로 그대로 진행하셔도 됩니다.',
+      s2Title: '케어·패키지 선택',
+      s2Lead: '진료를 원하시면 관심 분야를 선택해 주세요. 제휴 클리닉 안내와 호텔에서 클리닉까지 오가는 동선도 함께 보여드립니다.',
+      careDefaultNote: '치료를 원하지 않으시면 「호텔 숙박·힐링만」을 고르고 그대로 진행하셔도 됩니다.',
       flowTitle: '호텔과 제휴 클리닉 동선',
       flowAirport: '김해공항', flowHotel: '힐링 스테이', flowDongnae: '동래 제휴 치과', flowNampo: '남포 제휴 클리닉',
-      flowAirportNote: '공항⇔호텔 전용 픽업을 예약할 수 있습니다(별도·사전 예약).',
-      flowClinicNote: '호텔⇔클리닉 전용 픽업도 옵션으로 예약할 수 있습니다(별도). 소요 시간은 도로 상황에 따라 달라질 수 있습니다.',
-      carePartnerNote: '제휴 클리닉과 픽업 요금은 현재 조정 중입니다. 확정 후 앱에서 안내합니다.',
+      flowAirportNote: '공항⇔호텔 전용 픽업도 예약할 수 있습니다(별도 요금·사전 예약).',
+      flowClinicNote: '호텔⇔클리닉 전용 픽업도 옵션으로 예약할 수 있습니다(별도 요금). 소요 시간은 도로 상황에 따라 달라질 수 있습니다.',
+      carePartnerNote: '제휴 클리닉과 픽업 요금은 현재 조정 중입니다. 확정되면 앱에서 안내해 드립니다.',
 
       s3Title: '객실 타입',
       s3Lead: '인원에 맞는 객실을 선택해 주세요. 요금은 세금·봉사료 포함 1박 기준 참고 요금입니다.',
       fAll: '전체', fStandard: '스탠다드', fDeluxe: '디럭스', fSuite: '스위트',
       capacity: '기준 {n}인 (최대 {m}인)',
-      perNight: '/ 1박', fromRate: '~',
+      perNight: ' / 1박', fromRate: '~',
       best: '추천', over: '정원 초과',
       roomNote: '표시 요금은 참고이며 실제 객실·요금은 호텔에 문의해 주세요.',
 
       s4Title: '옵션',
       transferTitle: '공항 픽업 (김해공항 PUS)',
       transferNone: '없음', transferRound: '왕복', transferPickup: '도착 시', transferDrop: '출발 시',
-      transferSub: '호텔이 수배 후 요금을 안내합니다 (합계 미포함)',
+      transferSub: '호텔에서 배차를 확인한 뒤 요금을 알려드립니다 (합계 미포함)',
       clinicTransferTitle: '호텔⇔제휴 클리닉 전용 픽업',
       clinicNone: '없음', clinicRound: '왕복', clinicOne: '편도',
-      clinicTransferSub: '케어 선택 시에만 가능 (별도)',
-      clinicOff: '「숙박만」에서는 선택할 수 없습니다',
+      clinicTransferSub: '케어를 선택했을 때만 고를 수 있습니다 (별도 요금)',
+      clinicOff: '「숙박만」을 고르면 선택할 수 없습니다',
       breakfastTitle: '조식 (2F 레스토랑)',
       breakfastShort: '조식', transferShort: '공항 픽업', clinicShort: '클리닉 픽업',
       breakfastSub: '뷔페 평일 06:30–09:00 / 주말 07:30–09:30',
       breakfastChildNote: '8~13세 ₩11,500, 3~7세 ₩8,500, 2세 이하 무료(현장 결제).',
-      optionFeeNote: '픽업 요금은 호텔 수배 후 별도 정산입니다.',
+      optionFeeNote: '픽업 요금은 호텔에서 배차를 확인한 뒤 따로 정산합니다.',
 
       s5Title: '예약자 정보',
-      nameLabel: '이름', namePh: '예) 야마다 타로',
-      kanaLabel: '후리가나 / 영문명', kanaPh: '예) ヤマダ タロウ / YAMADA TARO',
+      nameLabel: '이름', namePh: '예) 홍길동',
+      kanaLabel: '영문명 / 후리가나', kanaPh: '예) HONG GILDONG / ホン・ギルドン',
       emailLabel: '이메일', emailPh: 'example@mail.com',
       lineLabel: 'LINE ID', linePh: '예) taro_y',
       contactRule: '사용하시는 메신저 ID 또는 이메일 중 하나는 꼭 입력해 주세요.',
       phoneLabel: '연락처', phonePh: '예) +81 90 1234 5678',
       arrivalLabel: '도착 예정 시간', arrivalUndecided: '미정',
-      requestsLabel: '요청사항', requestsPh: '예) 고층 희망, 공항 픽업 시간 협의 등',
-      consentLabel: '개인정보 처리에 동의합니다',
-      consentNote: '입력하신 내용은 예약 수배 목적으로만 사용합니다.',
+      requestsLabel: '요청사항', requestsPh: '예) 고층 요청, 공항 픽업 시간 조정 등',
+      consentLabel: '개인정보 수집·이용에 동의합니다',
+      consentNote: '입력하신 내용은 예약 진행 목적으로만 사용합니다.',
 
       s6Title: '예약 내용 확인',
       secStay: '일정', secCare: '케어', secRoom: '객실', secOptions: '옵션', secGuest: '예약자', secPrice: '요금',
@@ -903,7 +903,7 @@
       nightValue: '{n}박',
       totalLabel: '합계 (세금 포함·참고)',
       submit: '이 내용으로 예약 신청',
-      submitNote: '전송 후 예약번호가 발급됩니다. 내용을 확인한 뒤 호텔에서 연락드립니다.',
+      submitNote: '보내시면 예약번호가 발급되고, 내용을 확인한 뒤 호텔에서 연락드립니다.',
 
       doneTitle: '예약이 접수되었습니다',
       doneSub: '예약 내용을 이 기기에 저장했습니다. 호텔의 확인을 기다려 주세요.',
@@ -933,9 +933,9 @@
       accNote: '소요 시간은 참고치입니다.',
       facilitiesTitle: '부대시설',
       fac1: '피트니스센터', fac2: '비즈니스 라운지', fac3: '연회장·웨딩홀',
-      fac4: '레스토랑&카페 (2F)', fac5: '무료 주차', fac6: '무료 Wi-Fi',
+      fac4: '레스토랑·카페 (2F)', fac5: '무료 주차', fac6: '무료 Wi-Fi',
       aboutTitle: 'SooCare 소개',
-      aboutText: 'SooCare는 힐링 스테이를 거점으로 부산의 제휴 치과·피부과 클리닉 상담과 숙박을 함께 안내하는 통합 브랜드입니다. 제휴처·요금·픽업 상세는 확정 후 업데이트합니다.',
+      aboutText: 'SooCare는 힐링 스테이를 거점으로 부산의 제휴 치과·피부과 클리닉 상담과 숙박을 함께 안내하는 통합 브랜드입니다. 제휴처·요금·픽업 상세는 확정되는 대로 업데이트합니다.',
       contactTitle: '문의',
       callHotel: '호텔에 전화하기', callHotelSub: '055-384-0093 (한국)',
       emailHotel: '이메일 문의', emailHotelSub: 'ysbenikeahotel@naver.com',
@@ -956,16 +956,16 @@
 
       next: '다음', back: '이전', edit: '변경',
       toastRoomPick: '객실을 선택해 주세요',
-      toastCarePick: '희망 케어를 선택해 주세요',
+      toastCarePick: '받으실 케어를 선택해 주세요',
       toastDates: '체크아웃 날짜는 체크인 이후로 선택해 주세요',
       toastRoomReset: '인원이 정원을 넘어 객실을 다시 선택해 주세요',
       toastSaved: '저장했습니다',
       errName: '이름을 입력해 주세요',
-      errKana: '후리가나/영문명을 입력해 주세요',
-      errContact: '이메일 또는 LINE ID를 입력해 주세요',
+      errKana: '영문명 또는 후리가나를 입력해 주세요',
+      errContact: '메신저 ID 또는 이메일을 입력해 주세요',
       errEmail: '이메일 형식을 확인해 주세요',
       errPhone: '연락처를 입력해 주세요',
-      errConsent: '개인정보 처리 동의가 필요합니다',
+      errConsent: '개인정보 수집·이용 동의가 필요합니다',
       yenNote: '엔화 표시는 참고(1엔=9.5원). 결제는 원화 기준입니다.',
       krwRef: '참고',
       reqTag: '필수', optTag: '선택', recTag: '추천',
@@ -1915,7 +1915,7 @@
       '<button type="button" class="sum-edit" data-act="step" data-n="5">' + esc(t('edit')) + '</button></div>' +
       '<div class="sum">' +
       sumRow(t('nameLabel'), esc(state.guest.name) + ' / ' + esc(state.guest.kana)) +
-      sumRow(t('contact'), esc(contactText(state.guest))) +
+      sumRow(t('msgLabel'), esc(contactText(state.guest))) +
       sumRow(t('phoneLabel'), esc(state.guest.phone || '—')) +
       sumRow(t('arrivalLabel'), esc(state.guest.arrival || t('arrivalUndecided'))) +
       (state.guest.requests ? sumRow(t('requestsLabel'), nl2br(state.guest.requests)) : '') +
