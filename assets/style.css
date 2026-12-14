@@ -250,16 +250,30 @@ html[data-lang="ko"] .sakura, html[data-lang="en"] .sakura{
 @media (min-width: 900px){
   .sakura{ height:clamp(760px, 96dvh, 980px); background-position:center 12%; }
 }
-/* zh 홍등은 양쪽 모서리에 있어 cover 로는 모바일에서 잘린다.
-   가로 폭에 맞춰(contain) 깔아 홍등이 보이게 하고, 데스크톱은 cover 유지. */
-html[data-lang="zh"] .sakura{
+/* 언어 배경 반응형: 모서리 장식(벚꽃 가지·홍등·기와 처마)이
+   폰·태블릿·PC 어느 화면에서도 잘리지 않게 가로 폭 기준으로 깐다.
+   cover 는 세로로 긴 화면에서 양쪽을 잘라내므로 쓰지 않는다. */
+.sakura{
   background-size:cover, 100% auto;
   background-position:center top, center top;
 }
+@media (min-width: 601px){
+  /* 태블릿: 폭 상한을 둬 장식이 과하게 커지지 않게 */
+  .sakura{
+    background-size:cover, min(100%, 860px) auto;
+    background-position:center top, center top;
+  }
+}
 @media (min-width: 900px){
-  html[data-lang="zh"] .sakura{
-    background-size:cover;
-    background-position:center 12%;
+  /* PC: 가운데 정렬 + 폭 상한, 양옆은 배경색으로 자연스럽게 */
+  .sakura{
+    background-size:cover, min(100%, 1100px) auto;
+    background-position:center top, center top;
+  }
+}
+@media (min-width: 1400px){
+  .sakura{
+    background-size:cover, min(100%, 1240px) auto;
   }
 }
 .wrap{ padding:0 14px; }
