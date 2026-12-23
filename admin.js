@@ -11,6 +11,7 @@
     { id: 'dental', ko: '치과 심미·임플란트 케어', ja: '歯科 審美・インプラントケア' },
     { id: 'beauty', ko: '안면 미용·피부 케어', ja: '顔面美容・皮膚ケア' },
     { id: 'combined', ko: '종합 케어 (치과 + 피부)', ja: '総合ケア（歯科＋皮膚）' },
+    { id: 'advice', ko: '상담 후 결정', ja: 'カウンセリング後に決定' },
     { id: 'stay', ko: '호텔 숙박·힐링만', ja: 'ホテル滞在・ヒーリングのみ' }
   ];
 
@@ -36,7 +37,7 @@
   var STATUS_KO = { new: '신규', confirmed: '확인', fixed: '확정', cancel_requested: '취소요청', cancelled: '취소' };
 
   var SITE_KEYS = [
-    { id: 'clinicName', label: '병원 이름', hint: '예약 1단계 위 카드의 큰 제목' },
+    { id: 'clinicName', label: '병원 이름', hint: '예약 2단계에서 치과 케어를 선택했을 때 보여 주는 카드의 큰 제목' },
     { id: 'clinicWhere', label: '위치 · 이동 시간', hint: '주소와 공항/호텔 이동 시간' },
     { id: 'clinicHours', label: '진료시간 안내', hint: '진료 시간·휴진 안내' }
   ];

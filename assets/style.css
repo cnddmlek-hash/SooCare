@@ -667,6 +667,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{ opacity:.5; cursor:pointe
   background:var(--brand-soft);
   color:var(--brand);
 }
+.care-icon svg{ width:22px; height:22px; display:block; }
 .care.is-selected .care-icon{ background:var(--brand); color:#fff; }
 .care-body{ min-width:0; flex:1; }
 .care-title{
@@ -1795,6 +1796,48 @@ body.view-home{ --app-w:100%; }
 .mascot-show{ color:var(--brand); font-size:14px; }
 .mascot-hide:hover, .mascot-show:hover{ color:var(--brand-deep); }
 
+/* ============================================================
+   하단 구석 도크 — 본문 위를 돌아다니지 않고 오른쪽 아래 구석에
+   작게 모여 앉는다. 도크 바탕은 반투명 유리 알약이라 뒤 글자가
+   비쳐도 읽기 편하고, 캐릭터만 탭할 수 있다(레이어는 pointer-events:none).
+   ============================================================ */
+.mascot-dock{
+  position:absolute; right:10px;
+  bottom:calc(var(--tabbar-h) + var(--safe-b) + 10px);
+  display:flex; align-items:flex-end; gap:4px;
+  padding:4px 5px 3px 6px;
+  border-radius:999px;
+  background:rgba(255,253,251,.86);
+  border:1px solid rgba(200,120,110,.16);
+  box-shadow:0 12px 26px -20px rgba(190,120,100,.9);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  pointer-events:none;
+  max-width:calc(100vw - 20px);
+}
+.mascot-dock.is-solo{ gap:0; padding:4px; }
+.mascot-dock .mascot-wrap{
+  position:relative; left:auto; top:auto;
+  width:var(--sz, 34px); height:var(--sz, 34px);
+  transform:none !important;
+  flex:0 0 auto;
+  pointer-events:none;
+}
+.mascot-dock .mascot{ pointer-events:auto; }
+.mascot-dock .mascot::after{ inset:-2px; }
+.mascot-dock .mascot-crown{ top:-8px; width:15px; height:13px; margin-left:-7.5px; }
+.mascot-dock .mascot-hide,
+.mascot-dock .mascot-show{
+  position:relative; right:auto; bottom:auto;
+  flex:0 0 auto; width:20px; height:20px; font-size:12px;
+  align-self:center; box-shadow:none; z-index:2;
+}
+.mascot-dock .mascot-show{ width:26px; height:26px; }
+@media (min-width: 700px){
+  .mascot-dock{ gap:6px; padding:4px 6px 3px 7px; }
+  .mascot-dock .mascot::after{ inset:-3px; }
+  .mascot-dock .mascot-hide{ width:24px; height:24px; font-size:13px; }
+}
+
 @media (prefers-reduced-motion: reduce){
   .mascot, .mascot-hop, .mascot-bob, .mascot-flip, .hh-spark, .mascot .mo-eye{ animation:none !important; transition:none !important; }
   .mascot-bubble{ transition:none; }
@@ -2324,9 +2367,9 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
   .hf-lang{ font-size:12.5px; color:#a68f88; }
 }
 
-/* 아주 넓은 화면(1200px+) — 케어 카드 네 장을 한 줄에 나란히 */
+/* 아주 넓은 화면(1200px+) — 케어 카드 다섯 장을 한 줄에 나란히 */
 @media (min-width: 1200px){
-  body.view-book .step[data-step="2"] .care-list{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  body.view-book .step[data-step="2"] .care-list{ grid-template-columns:repeat(5,minmax(0,1fr)); }
   body.view-book .step[data-step="2"] .care{ padding:16px 15px; }
   body.view-book .step[data-step="2"] .care-desc{ font-size:13.5px; }
   body.view-book .step[data-step="2"] .care-title{ font-size:15px; }

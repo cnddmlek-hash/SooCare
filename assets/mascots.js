@@ -59,7 +59,7 @@
         ko: ['김해공항 도착 시간 알려 주세요', '통역은 제가 옆에서 할게요', '공항부터 호텔까지 모시고 갈게요'],
         ja: ['金海空港の到着時間を教えてください', '通訳は私がそばで担当します', '空港からホテルまでお連れします'],
         zh: ['请告诉我金海机场的到达时间', '翻译交给我来负责', '从机场到酒店都由我陪同'],
-        en: ['Tell me your arrival time at Gimhae', 'I’ll interpret for you in four languages', 'I’ll take you from the airport to the hotel']
+        en: ['Tell me your arrival time at Gimhae', 'I’ll support you in English all the way', 'I’ll take you from the airport to the hotel']
       },
       action: {
         type: 'scroll', target: 'route',
@@ -542,6 +542,8 @@
     nodes: {}, pos: {}, path: [], expr: {}, solo: false,
     reactIdx: {}, msgIdx: {},
     picker: false, hadSaved: false, assistNode: null, chipNode: null, panelNode: null,
+    /* 교체형 산책 레이어 → 하단 구석 고정 도크. 본문 위를 돌아다니지 않는다. */
+    docked: true, dockNode: null,
     raf: null, last: 0, dimAt: 0, boundsAt: 0, reduced: false,
     bubbleTimer: null, cycleTimer: null, introTimer: null, introDone: false
   };
@@ -584,14 +586,15 @@
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function dist(x1, y1, x2, y2) { return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)); }
 
-  /* 화면 폭에 따른 캐릭터 배율 — 모바일은 1, 넓은 화면에서는 키운다.
-     MASCOTS 의 size(모바일 기준 px)에 이 배율을 곱해 실제 크기로 쓴다.
-     700~1099px 구간은 1.32 → 1.72 로 부드럽게 이어지고, 1100px 이상은 1.72 로 고정. */
+  /* 화면 폭에 따른 캐릭터 배율 — 하단 구석 도크에 작게 모여 앉는 크기.
+     MASCOTS 의 size(기준 px)에 이 배율을 곱해 실제 크기로 쓴다.
+     모바일은 30px 안팎(왼쪽 담당 비서 칩과 겹치지 않는 폭), 넓은 화면은 조금 더 크게. */
   function sizeScale() {
     var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-    if (vw >= 1100) return 1.72;
-    if (vw >= 700) return 1.32 + (vw - 700) * (1.72 - 1.32) / 400;
-    return 1;
+    if (vw >= 1100) return 0.95;
+    if (vw >= 700) return 0.80;
+    if (vw >= 390) return 0.54;   /* 30~31px — 왼쪽 담당 비서 칩과 겹치지 않는 폭 */
+    return 0.50;
   }
   function applySize() {
     var s = sizeScale();
@@ -600,6 +603,34 @@
       if (!m._base) m._base = m.size;
       m.size = Math.max(8, Math.round(m._base * s));
     }
+  }
+
+  /* 도크를 탭바(그리고 예약 화면의 '다음' 버튼 막대) 바로 위 오른쪽 구석에 고정한다.
+     오른쪽 끝은 앱 카드의 오른쪽 선에 맞춘다. */
+  function placeDock() {
+    var dock = st.dockNode;
+    if (!dock) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    var bottom = 10;
+    var tb = document.querySelector('.tabbar');
+    if (tb) {
+      var tr = tb.getBoundingClientRect();
+      if (tr.height > 0 && tr.bottom > 0) bottom = Math.max(bottom, Math.round(vh - tr.top + 8));
+    }
+    var act = document.querySelector('.actions');
+    if (act) {
+      var ar = act.getBoundingClientRect();
+      if (ar.height > 0 && ar.top > 0 && ar.top < vh) bottom = Math.max(bottom, Math.round(vh - ar.top + 8));
+    }
+    var right = 10;
+    var app = document.getElementById('app');
+    if (app) {
+      var apr = app.getBoundingClientRect();
+      if (apr.width > 0) right = Math.max(10, Math.round(vw - apr.right + 10));
+    }
+    dock.style.bottom = bottom + 'px';
+    dock.style.right = right + 'px';
   }
 
   function bounds() {
@@ -759,6 +790,13 @@
 
     st.root.classList.toggle('is-solo', st.solo);
 
+    /* 하단 구석 도크(오른쪽 아래 고정) */
+    var dock = document.createElement('div');
+    dock.className = 'mascot-dock' + (st.solo ? ' is-solo' : '');
+    st.dockNode = dock;
+    st.root.appendChild(dock);
+    placeDock();
+
     if (st.hidden) {
       if (st.solo) return;   // 예약 화면에서 숨김 상태면 아무것도 그리지 않는다
       var show = document.createElement('button');
@@ -767,7 +805,7 @@
       show.setAttribute('data-act', 'mascot-show');
       show.setAttribute('aria-label', '마스코트 다시 보기');
       show.innerHTML = '<span aria-hidden="true">✦</span>';
-      st.root.appendChild(show);
+      dock.appendChild(show);
       return;
     }
 
@@ -782,6 +820,7 @@
       wrap.style.setProperty('--sz', m.size + 'px');
       wrap.style.setProperty('--d', (m.start[0] * 3) + 's');
       wrap.style.setProperty('--tint', m.color || '#f5a3b6');
+      if (st.docked) wrap.classList.add('is-edge-r');   /* 말풍선이 화면 밖으로 나가지 않게 오른쪽 정렬 */
 
       var btn = document.createElement('div');
       btn.className = 'mascot';
@@ -846,7 +885,7 @@
 
       wrap.appendChild(btn);
       wrap.appendChild(bub);
-      st.root.appendChild(wrap);
+      dock.appendChild(wrap);
 
       st.nodes[m.id] = {
         wrap: wrap, mascot: btn, hop: hop, flip: flip, art: face,
@@ -861,7 +900,7 @@
       hide.setAttribute('data-act', 'mascot-hide');
       hide.setAttribute('aria-label', '마스코트 숨기기');
       hide.innerHTML = '×';
-      st.root.appendChild(hide);
+      dock.appendChild(hide);
       buildAssistant();          // 현재 담당 비서 칩 + 교체 패널
     } else {
       /* 예약·확인 화면(solo)에서는 칩을 그리지 않는다 — body 에 붙은 이전 칩도 같이 걷어낸다 */
@@ -1369,6 +1408,7 @@
   }
 
   function paint() {
+    if (st.docked) return;   /* 도크 모드는 CSS 가 자리를 잡는다 */
     var vw = window.innerWidth || 360;
     for (var id in st.pos) {
       var node = st.nodes[id];
@@ -1444,6 +1484,7 @@
   }
 
   function start() {
+    if (st.docked) return;   /* 도크 모드: 걷기 루프를 돌리지 않는다 */
     if (st.reduced || st.raf || !st.active) return;
     st.last = 0;
     st.raf = requestAnimationFrame(loop);
@@ -1502,6 +1543,7 @@
   /* ---------------- 자동 말풍선 ---------------- */
   function cycle() {
     clearTimeout(st.cycleTimer);
+    if (st.docked) return;   /* 도크 모드: 자동 말풍선 없이 차분하게 */
     if (st.hidden || !st.mounted || st.solo) return;
     var wait = rand(9000, 15000);
     st.cycleTimer = setTimeout(function () {
@@ -1548,6 +1590,14 @@
       p.reactUntil = nowMs() + r.ms;
     }
     setExpr(id, r.expr);
+    if (st.docked) {
+      /* 도크 모드: 걷기 루프가 없으므로 리액션이 끝나면 기본 표정으로 돌아온다 */
+      clearTimeout(node && node.reactTimer);
+      if (node) node.reactTimer = setTimeout(function () {
+        if (node.bubble && node.bubble.classList.contains('is-on')) return;
+        setExpr(id, 'idle');
+      }, r.ms + 80);
+    }
     if (st.solo) return;          // 예약 화면: 몸짓 + 표정만, 화면 이동 없음
     showBubble(id, nextText(m));
   }
@@ -1586,9 +1636,12 @@
       injectStyle();
       build();
       reform();
-      staticLayout();          // 시작은 글자를 피해 흩어진 자리에서
-      if (!st.reduced) beginWalk();
-      paint();
+      placeDock();
+      if (!st.docked) {
+        staticLayout();          // 시작은 글자를 피해 흩어진 자리에서
+        if (!st.reduced) beginWalk();
+        paint();
+      }
       cycle();
 
       try {
@@ -1621,6 +1674,8 @@
           p.tx = clamp(p.tx, b.l, Math.max(b.l, b.r - m.size));
           p.ty = clamp(p.ty, b.t, Math.max(b.t, b.b - m.size));
         }
+        placeDock();
+        if (st.docked) return;
         paint();
         if (st.reduced) staticLayout();
       }, { passive: true });
@@ -1631,7 +1686,7 @@
       var next = lang(l);
       if (next === st.lang) return;
       st.lang = next;
-      if (st.mounted) { build(); paint(); }
+      if (st.mounted) { build(); placeDock(); paint(); }
     },
 
     /* 예약·예약확인·호텔정보 화면: 대장 한 마리만, 조용히. */
@@ -1652,6 +1707,7 @@
       }
       hideAllBubbles();
       build();
+      placeDock();
       paint();
       if (!st.hidden) cycle();
     },
@@ -1661,14 +1717,16 @@
       st.hidden = !!v;
       try { localStorage.setItem(LS_HIDDEN, st.hidden ? '1' : '0'); } catch (e) {}
       build();
+      placeDock();
       paint();
       if (!st.hidden) cycle();
     },
     isHidden: function () { return st.hidden; },
 
-    /* 홈 화면일 때만 움직인다. */
+    /* 화면이 그려질 때마다 호출된다 — 도크 위치를 다시 맞추고, 첫 방문 안내를 띄운다. */
     setActive: function (v) {
       var on = !!v;
+      placeDock();
       if (on === st.active) { if (on) start(); return; }
       st.active = on;
       if (on) {
@@ -1697,6 +1755,7 @@
       }
     },
     isActive: function () { return st.active; },
+    place: placeDock,
 
     /* 탭: 그 마스코트가 담당 비서가 되고, 누를 때마다 표정·몸짓·대사가 순환한다. */
     tap: doTap,

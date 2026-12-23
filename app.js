@@ -84,6 +84,7 @@
     mail: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
     kakao: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3.6c-4.86 0-8.8 3.05-8.8 6.81 0 2.42 1.66 4.55 4.16 5.77-.16 1.24-.68 2.43-1.45 3.42-.14.18.02.43.24.38 1.72-.3 3.2-1.05 4.29-1.91.5.08 1.02.12 1.56.12 4.86 0 8.8-3.05 8.8-6.81S16.86 3.6 12 3.6z"/></svg>',
     insta: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><path d="M16.9 7.1h.01"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9.5L4 19.5z"/><path d="M8 10h8M8 13h5"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
     empty: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>'
   };
@@ -202,26 +203,51 @@
       ja: {
         title: '総合ケア（歯科＋皮膚）',
         area: '釜山 東萊・南浦 提携クリニック',
-        desc: '1回の滞在で2つの提携先をまわるスケジュールをご提案。診療時間と移動を考えて組み立てます。',
-        tags: ['日本語カウンセリング', '2院・送迎手配']
+        desc: '1回のご滞在で歯科と皮膚のケアをまとめて受けられるスケジュールをご提案。診療時間と移動を考えて組み立てます。',
+        tags: ['日本語カウンセリング', '送迎手配']
       },
       ko: {
         title: '종합 케어 (치과 + 피부)',
         area: '부산 동래·남포 제휴 클리닉',
-        desc: '한 번의 숙박으로 두 곳의 제휴 클리닉을 방문하는 일정을 제안합니다. 진료 시간과 이동 시간을 고려해 동선을 짭니다.',
-        tags: ['한국어 상담', '2곳·픽업 지원']
+        desc: '한 번의 숙박으로 치과와 피부 케어를 함께 받는 일정을 제안합니다. 진료 시간과 이동 시간을 고려해 동선을 짭니다.',
+        tags: ['한국어 상담', '픽업 지원']
       },
       zh: {
         title: '综合护理（牙科＋皮肤）',
         area: '釜山 东莱·南浦 合作诊所',
-        desc: '建议一次住宿安排两家合作机构。将结合诊疗时间与移动路线规划。',
-        tags: ['中文咨询', '两院·接送安排']
+        desc: '建议在一次住宿中同时安排牙科与皮肤护理的行程。将结合诊疗时间与移动路线规划。',
+        tags: ['中文咨询', '接送安排']
       },
       en: {
         title: 'Combined care (dental + skin)',
         area: 'Partner clinics, Dongnae · Nampo',
-        desc: 'A schedule covering both partners in one stay, planned around treatment times and travel.',
-        tags: ['English support', 'Two clinics · transfers']
+        desc: 'A combined dental and skin care schedule in one stay, planned around treatment times and travel.',
+        tags: ['English support', 'Transfers available']
+      } },
+    { id: 'advice', icon: 'info',
+      ja: {
+        title: 'カウンセリング後に決定',
+        area: 'ご予算・ご希望に合わせてご提案',
+        desc: 'どの施術が合うかまだ決められない方は、まずカウンセリングから。ご予算とご希望を伺って、ぴったりのクリニックと日程をご提案します。',
+        tags: ['日本語カウンセリング', 'ホテル⇔クリニック送迎']
+      },
+      ko: {
+        title: '상담 후 결정',
+        area: '예산과 성향에 맞춘 맞춤 안내',
+        desc: '어떤 시술이 맞을지 아직 정하지 못하셨다면 상담부터. 예산과 성향을 살펴 맞는 병원과 일정을 제안해 드립니다.',
+        tags: ['한국어 상담', '호텔⇔클리닉 픽업']
+      },
+      zh: {
+        title: '咨询后再决定',
+        area: '根据预算与需求定制推荐',
+        desc: '还不确定哪种治疗适合自己？先从咨询开始。我们会根据您的预算与需求，为您推荐合适的医院与行程。',
+        tags: ['中文咨询', '酒店⇔诊所接送']
+      },
+      en: {
+        title: 'Decide after consultation',
+        area: 'Tailored to your budget & needs',
+        desc: 'Not sure which treatment fits you yet? Start with a consultation. We will match a clinic and schedule to your budget and needs.',
+        tags: ['English support', 'Hotel ↔ clinic transfer']
       } },
     { id: 'stay', icon: 'leaf',
       ja: {
@@ -263,13 +289,13 @@
       homeCtaMain: '予約をはじめる',
       homeCtaSub: '3つのケアを見る',
       homeCtaNote: '6ステップ・約1分',
-      homeTrust1: '空港29分', homeTrust2: '提携2院', homeTrust3: '4言語対応', homeTrust4: 'ホテル⇔クリニック送迎',
+      homeTrust1: '空港29分', homeTrust2: 'オーダーメイド提案', homeTrust3: '日本語で相談可能', homeTrust4: 'ホテル⇔クリニック送迎',
       badgeAirport: '空港',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: '3つのケア、ひとつのスケジュール',
       homeCareLead: '必要な分だけ選んで、ひとつの滞在に。',
       homeCareDental: '歯科 審美・インプラント',
-      homeCareDentalDesc: 'カウンセリングから治療計画まで、母語で。',
+      homeCareDentalDesc: 'カウンセリングから治療計画まで、日本語で。',
       homeCareBeauty: '顔面美容・皮膚ケア',
       homeCareBeautyDesc: 'レーザー・フィラー相談、ダウンタイムも考えて。',
       homeCareStay: 'ヒーリングステイ',
@@ -285,7 +311,7 @@
       homeRoomsLead: 'スタンダードからファミリースイートまで。施術後もゆっくり休める静かな客室です。',
       homeRoomsBtn: '客室を見る',
       homeBandTitle: 'いま、SooCareで予約する',
-      homeBandLead: 'ご相談は4言語で。予約は6ステップで完了します。',
+      homeBandLead: 'ご相談は日本語で。予約は6ステップで完了します。',
       homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: '提携先・料金は確定後にご案内します。',
       homeFootInfo: 'ホテル情報', homeFootAdmin: 'スタッフ用',
@@ -311,8 +337,8 @@
       timeNote: 'チェックイン 15:00 / チェックアウト 11:00',
 
       s2Title: 'ご希望のケア・パッケージ',
-      s2Lead: '診療をご希望の方は、ご関心のある分野をお選びください。提携クリニックのご案内と、ホテルからの動線をあわせて表示します。',
-      careDefaultNote: '治療のご希望がなければ「ホテル滞在・ヒーリングのみ」のままで進められます。',
+      s2Lead: 'ご希望のケアを自由にお選びください。まだ決められない方は「カウンセリング後に決定」を。ご予算とご希望に合わせて、提携クリニックとホテルからの動線をご案内します。',
+      careDefaultNote: '1つお選びください。治療をご希望でなければ「ホテル滞在・ヒーリングのみ」、まだお迷いなら「カウンセリング後に決定」がおすすめです。',
       flowTitle: 'ホテルと提携先の動線',
       flowAirport: '金海国際空港', flowHotel: 'ヒーリングステイ', flowDongnae: '東萊 提携歯科', flowNampo: '南浦 提携クリニック',
       flowAirportNote: '空港⇔ホテルは専用送迎を手配できます（別途・事前予約）。',
@@ -440,17 +466,17 @@
       /* --- 介绍首页 --- */
       homeHeroEyebrow: 'KOREA · DENTAL / BEAUTY / STAY',
       homeHeroTitle: '治疗、美容、疗愈，\n在韩国一次安排。',
-      homeHeroLead: '距金海机场约29分钟。以静谧的疗愈住宿为据点，一并预订釜山合作牙科、皮肤科与住宿。四种语言服务。',
+      homeHeroLead: '距金海机场约29分钟。以静谧的疗愈住宿为据点，一并预订釜山合作牙科、皮肤科与住宿。支持中文咨询。',
       homeCtaMain: '开始预订',
       homeCtaSub: '查看三大护理',
       homeCtaNote: '6个步骤 · 约1分钟',
-      homeTrust1: '距机场29分', homeTrust2: '合作诊所2家', homeTrust3: '四种语言', homeTrust4: '酒店⇔诊所接送',
+      homeTrust1: '距机场29分', homeTrust2: '定制医院推荐', homeTrust3: '支持中文咨询', homeTrust4: '酒店⇔诊所接送',
       badgeAirport: '机场',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: '三大护理，一个行程',
       homeCareLead: '按需选择，一次住宿完成。',
       homeCareDental: '牙科 美学·种植',
-      homeCareDentalDesc: '从咨询到治疗计划，用母语沟通。',
+      homeCareDentalDesc: '从咨询到治疗计划，用中文沟通。',
       homeCareBeauty: '面部美容·皮肤护理',
       homeCareBeautyDesc: '激光、填充咨询，兼顾恢复期。',
       homeCareStay: '疗愈住宿',
@@ -466,7 +492,7 @@
       homeRoomsLead: '从标准间到家庭套房，术后也能安心休息的安静客房。',
       homeRoomsBtn: '查看客房',
       homeBandTitle: '现在，用 SooCare 预订',
-      homeBandLead: '四种语言咨询，六个步骤完成预订。',
+      homeBandLead: '中文贴心咨询，六个步骤完成预订。',
       homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: '合作机构与费用将在预订后与您确认。',
       homeFootInfo: '酒店信息', homeFootAdmin: '员工用',
@@ -492,8 +518,8 @@
       timeNote: '入住 15:00 / 退房 11:00',
 
       s2Title: '希望的项目·套餐',
-      s2Lead: '如需就诊，请选择您关注的领域。我们将同时显示合作诊所介绍及从酒店出发的交通动线。',
-      careDefaultNote: '如不需要治疗，可保持「仅酒店住宿·疗愈」直接继续。',
+      s2Lead: '请自由选择您需要的护理。还拿不定主意的话，可选「咨询后再决定」。我们会根据您的预算与需求，推荐合适的合作诊所和从酒店出发的路线。',
+      careDefaultNote: '请选择一项。不需要治疗可选「仅酒店住宿·疗愈」；还在犹豫的话，推荐选「咨询后再决定」。',
       flowTitle: '酒店与合作机构的动线',
       flowAirport: '金海机场', flowHotel: '疗愈住宿', flowDongnae: '东莱合作牙科', flowNampo: '南浦合作诊所',
       flowAirportNote: '可安排机场⇔酒店专车接送（另计·需预约）。',
@@ -625,13 +651,13 @@
       homeCtaMain: 'Start booking',
       homeCtaSub: 'See the three cares',
       homeCtaNote: '6 steps · about 1 minute',
-      homeTrust1: '29 min airport', homeTrust2: '2 clinics', homeTrust3: '4 languages', homeTrust4: 'Hotel ↔ clinic transfer',
+      homeTrust1: '29 min airport', homeTrust2: 'Custom Matching', homeTrust3: 'English Support Available', homeTrust4: 'Hotel ↔ clinic transfer',
       badgeAirport: 'airport',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: 'Three cares, one schedule',
       homeCareLead: 'Pick only what you need, in one stay.',
       homeCareDental: 'Dental aesthetics & implants',
-      homeCareDentalDesc: 'From consultation to treatment plan, in your language.',
+      homeCareDentalDesc: 'From consultation to treatment plan, in English.',
       homeCareBeauty: 'Facial aesthetics & skin',
       homeCareBeautyDesc: 'Laser and filler advice, planned around downtime.',
       homeCareStay: 'Healing stay',
@@ -647,7 +673,7 @@
       homeRoomsLead: 'From standard to family suite — quiet rooms to rest properly after treatment.',
       homeRoomsBtn: 'See rooms',
       homeBandTitle: 'Book with SooCare today',
-      homeBandLead: 'Four languages for your questions. Six steps to book.',
+      homeBandLead: 'English support for your questions. Six steps to book.',
       homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: 'Partners and rates are confirmed with you after booking.',
       homeFootInfo: 'Hotel info', homeFootAdmin: 'Staff',
@@ -673,8 +699,8 @@
       timeNote: 'Check-in 15:00 / Check-out 11:00',
 
       s2Title: 'Care & package',
-      s2Lead: 'If you would like treatment, choose the area you are interested in. We show the partner clinic and the route from the hotel.',
-      careDefaultNote: 'If you do not need treatment, simply continue with “Hotel stay only”.',
+      s2Lead: 'Choose any care you like. Not sure yet? Pick “Decide after consultation” and we will match a clinic to your budget and needs, together with the route from the hotel.',
+      careDefaultNote: 'Please choose one. If you do not need treatment, choose “Hotel stay only”; if you are still unsure, “Decide after consultation” is a good option.',
       flowTitle: 'Hotel ↔ partner route',
       flowAirport: 'Gimhae Airport', flowHotel: 'Healing stay', flowDongnae: 'Dongnae partner dental', flowNampo: 'Nampo partner clinic',
       flowAirportNote: 'A private airport ⇔ hotel transfer can be arranged (extra, in advance).',
@@ -806,13 +832,13 @@
       homeCtaMain: '예약 시작하기',
       homeCtaSub: '3대 케어 보기',
       homeCtaNote: '6단계 · 약 1분',
-      homeTrust1: '공항 29분', homeTrust2: '클리닉 2곳', homeTrust3: '4개 국어 상담', homeTrust4: '호텔⇔클리닉 픽업',
+      homeTrust1: '공항 29분', homeTrust2: '맞춤형 병원 추천', homeTrust3: '한국어 상담 가능', homeTrust4: '호텔⇔클리닉 픽업',
       badgeAirport: '공항',
       homeCareEyebrow: 'THREE CARES',
       homeCareTitle: '세 가지 케어, 하나의 일정',
       homeCareLead: '필요한 만큼만 골라 담아, 한 번의 숙박으로.',
       homeCareDental: '치과 심미·임플란트',
-      homeCareDentalDesc: '상담부터 치료 계획까지, 편한 언어로.',
+      homeCareDentalDesc: '상담부터 치료 계획까지, 한국어로.',
       homeCareBeauty: '안면 미용·피부',
       homeCareBeautyDesc: '레이저·필러 상담, 회복 일정까지 맞춰서.',
       homeCareStay: '힐링 스테이',
@@ -828,7 +854,7 @@
       homeRoomsLead: '스탠다드부터 패밀리 스위트까지. 시술 후 편히 쉬실 수 있는 조용한 객실입니다.',
       homeRoomsBtn: '객실 보기',
       homeBandTitle: '지금, SooCare로 예약하세요',
-      homeBandLead: '상담은 4개 국어로, 예약은 6단계면 끝납니다.',
+      homeBandLead: '상담은 한국어로, 예약은 6단계면 끝납니다.',
       homeFootTag: 'SooCare — Korea Dental, Beauty & Stay',
       homeFootNote: '제휴처·요금은 예약 후 확정해서 안내해 드립니다.',
       homeFootInfo: '호텔 정보', homeFootAdmin: '관리자 모드',
@@ -854,8 +880,8 @@
       timeNote: '체크인 15:00 / 체크아웃 11:00',
 
       s2Title: '케어·패키지 선택',
-      s2Lead: '진료를 원하시면 관심 분야를 선택해 주세요. 제휴 클리닉 안내와 호텔에서 클리닉까지 오가는 동선도 함께 보여드립니다.',
-      careDefaultNote: '치료를 원하지 않으시면 「호텔 숙박·힐링만」을 고르고 그대로 진행하셔도 됩니다.',
+      s2Lead: '원하는 케어를 자유롭게 선택해 주세요. 아직 정하지 못하셨다면 「상담 후 결정」을 골라 주세요. 예산과 성향에 맞는 제휴 클리닉과 호텔에서 오가는 동선을 함께 안내해 드립니다.',
+      careDefaultNote: '하나만 선택해 주세요. 치료를 원하지 않으시면 「호텔 숙박·힐링만」, 아직 고민 중이시면 「상담 후 결정」을 골라 주세요.',
       flowTitle: '호텔과 제휴 클리닉 동선',
       flowAirport: '김해공항', flowHotel: '힐링 스테이', flowDongnae: '동래 제휴 치과', flowNampo: '남포 제휴 클리닉',
       flowAirportNote: '공항⇔호텔 전용 픽업도 예약할 수 있습니다(별도 요금·사전 예약).',
@@ -1048,7 +1074,7 @@
     checkout: addDays(todayISO(), 1),
     adults: 2,
     children: 0,
-    care: 'stay',
+    care: null,               /* 기본 선택 없음 — 2단계에서 사용자가 직접 고른다 */
     room: null,
     filter: 'all',
     opt: { airport: 'none', clinic: 'none', breakfast: false },
@@ -1430,8 +1456,10 @@
   }
 
   function goBook(care) {
-    if (care) state.care = care;
-    if (state.care === 'stay') state.opt.clinic = 'none';
+    /* '예약 시작하기'처럼 케어를 지정하지 않고 들어오면 미선택 상태로 연다 —
+       특정 케어(치과 등)가 미리 선택된 채로 시작하지 않게 한다. */
+    state.care = care || null;
+    if (!state.care || state.care === 'stay') state.opt.clinic = 'none';
     state.completed = null;
     state.view = 'book';
     state.step = 1;
@@ -1470,8 +1498,8 @@
       '<p class="hh-lead">' + esc(t('homeHeroLead')) + '</p>' +
       '<div class="hh-chips">' +
         '<span class="chip">' + ICON.plane + ' ' + esc(t('homeTrust1')) + '</span>' +
-        '<span class="chip">' + ICON.tooth + ' ' + esc(t('homeTrust2')) + '</span>' +
-        '<span class="chip">' + ICON.sparkle + ' ' + esc(t('homeTrust3')) + '</span>' +
+        '<span class="chip">' + ICON.sparkle + ' ' + esc(t('homeTrust2')) + '</span>' +
+        '<span class="chip">' + ICON.chat + ' ' + esc(t('homeTrust3')) + '</span>' +
       '</div>' +
       '<div class="hh-cta">' +
         '<button type="button" class="btn btn-primary btn-hero" data-act="startbook">' + esc(t('homeCtaMain')) + ' ' + ICON.arrow + '</button>' +
@@ -1578,7 +1606,8 @@
         '<b>' + esc(t('prepTitle')) + '</b>' +
         '<span>' + esc(t('prepBody')) + '</span></div>';
     }
-    if (state.step === 1) html += renderClinicCard();
+    /* 특정 치과 안내 카드는 1단계에서 먼저 보여 주지 않는다 —
+       2단계에서 치과 케어를 직접 고른 경우에만 보여 준다. */
     html += '<div class="step" data-step="' + state.step + '">' + stepBody() + '</div>';
     html += renderActions();
     if (state.step >= 3) {
@@ -1587,7 +1616,7 @@
     return html;
   }
 
-  /* 예약 1단계 상단 — 제휴 치과 3줄 안내 (문서 확인 값만) */
+  /* 2단계에서 치과 케어를 선택했을 때만 보여 주는 제휴 치과 안내 (문서 확인 값만) */
   function renderClinicCard() {
     return '<aside class="clinic-card" aria-label="' + esc(t('clinicName')) + '">' +
       '<p class="clinic-name">' + esc(t('clinicName')) + '</p>' +
@@ -1674,26 +1703,35 @@
         '</span></button>';
     }).join('');
 
+    /* 선택한 케어에 맞는 동선만 보여 준다 (치과 선택 시에만 동래 치과 줄, 미용 선택 시에만 남포 줄) */
+    var showClinicCard = (state.care === 'dental' || state.care === 'combined');
     return '<section class="card">' +
       '<div class="card-head"><h2 class="h2"><span class="num">2</span>' + esc(t('s2Title')) + '</h2></div>' +
       '<p class="sub" style="margin:-6px 0 12px">' + esc(t('s2Lead')) + '</p>' +
       '<div class="care-list">' + cards + '</div>' +
       '<div class="note" style="margin-top:12px">' + ICON.info + '<span>' + esc(t('careDefaultNote')) + '</span></div>' +
-      '</section>' + flowCard();
+      '</section>' + (showClinicCard ? renderClinicCard() : '') + flowCard();
   }
 
   function flowCard() {
-    var showClinic = state.care !== 'stay';
+    var c = state.care;
+    var needDental = (c === 'dental' || c === 'combined');
+    var needBeauty = (c === 'beauty' || c === 'combined');
+    var showClinic = needDental || needBeauty || c === 'advice';
     var rows = '<div class="flow-row"><span class="flow-node">' + esc(t('flowAirport')) + '</span>' +
       '<span class="flow-line"></span><span class="flow-time">29 min</span>' +
       '<span class="flow-node">' + esc(t('flowHotel')) + '</span></div>';
     if (showClinic) {
-      rows += '<div class="flow-row"><span class="flow-node">' + esc(t('flowHotel')) + '</span>' +
-        '<span class="flow-line"></span><span class="flow-time">35 min</span>' +
-        '<span class="flow-node">' + esc(t('flowDongnae')) + '</span></div>';
-      rows += '<div class="flow-row"><span class="flow-node">' + esc(t('flowHotel')) + '</span>' +
-        '<span class="flow-line"></span><span class="flow-time">42 min</span>' +
-        '<span class="flow-node">' + esc(t('flowNampo')) + '</span></div>';
+      if (c === 'advice' || needDental) {
+        rows += '<div class="flow-row"><span class="flow-node">' + esc(t('flowHotel')) + '</span>' +
+          '<span class="flow-line"></span><span class="flow-time">35 min</span>' +
+          '<span class="flow-node">' + esc(t('flowDongnae')) + '</span></div>';
+      }
+      if (c === 'advice' || needBeauty) {
+        rows += '<div class="flow-row"><span class="flow-node">' + esc(t('flowHotel')) + '</span>' +
+          '<span class="flow-line"></span><span class="flow-time">42 min</span>' +
+          '<span class="flow-node">' + esc(t('flowNampo')) + '</span></div>';
+      }
     }
     return '<section class="flow">' +
       '<p class="flow-title">' + ICON.route + ' ' + esc(t('flowTitle')) + '</p>' +
@@ -2215,6 +2253,9 @@
         return;
       }
     }
+    if (state.step === 2) {
+      if (!state.care) { showToast(t('toastCarePick')); return; }
+    }
     if (state.step === 3) {
       if (!state.room) { showToast(t('toastRoomPick')); return; }
       if (!roomFits(roomObj())) { showToast(t('toastRoomReset')); return; }
@@ -2627,6 +2668,8 @@
     if (act === 'new') {
       state.completed = null;
       state.step = 1;
+      state.care = null;
+      state.opt.clinic = 'none';
       state.guest = { name: '', kana: '', messenger: DEFAULT_MSG[state.lang] || 'LINE', msgId: '', email: '', phone: '', arrival: '', requests: '' };
       state.agree = false;
       state.errors = {};
