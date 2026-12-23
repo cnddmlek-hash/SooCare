@@ -1907,6 +1907,10 @@ html[lang="zh"] .hh-title{ font-size:clamp(24px,7.6vw,33px); line-height:1.38; l
 }
 /* 스크롤 뒤 글자와 겹칠 자리밖에 없을 때 — 잠시 비켜 숨는다(글자를 가리지 않게) */
 .assistant.is-over-text{ opacity:0; pointer-events:none; }
+/* 모바일에서 마스코트 말풍선이 떠 있는 동안 — 칩이 말풍선 글자를 가리지 않게 잠시 숨김 */
+@media (max-width: 699px){
+  .assistant.is-silent{ opacity:0; pointer-events:none; }
+}
 .ab-chip{
   display:inline-flex; align-items:center; gap:6px;
   padding:6px 9px 6px 8px; border-radius:999px;

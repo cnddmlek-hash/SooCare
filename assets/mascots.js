@@ -693,6 +693,17 @@
     hold.id = null;
   }
 
+  /* 말풍선이 떠 있는 동안은 모바일 담당 비서 칩을 잠시 숨김 — 칩이 말풍선 글자를 가리지 않게 */
+  function syncAssistantSilent() {
+    if (!st.assistNode) return;
+    var any = false;
+    for (var id in st.nodes) {
+      var n = st.nodes[id];
+      if (n && n.bubble && n.bubble.classList.contains('is-on')) { any = true; break; }
+    }
+    st.assistNode.classList.toggle('is-silent', any);
+  }
+
   function hideBubble(id) {
     clearTimeout(st.bubbleTimer);
     var node = st.nodes[id];
@@ -700,6 +711,7 @@
     if (node && node.bubbleX) node.bubbleX.hidden = true;
     if (node && node.wrap) node.wrap.classList.remove('is-talking');
     if (!hold.id || hold.id === id) releaseHold();
+    syncAssistantSilent();
   }
   function hideAllBubbles() {
     for (var id in st.nodes) {
@@ -708,6 +720,7 @@
       if (st.nodes[id].wrap) st.nodes[id].wrap.classList.remove('is-talking');
     }
     releaseHold();
+    syncAssistantSilent();
   }
 
   /* 자동 말풍선은 제목·버튼을 덮는 자리에서는 잠시 미룬다. */
@@ -743,12 +756,14 @@
     }
     node.wrap.classList.add('is-talking');
     node.bubble.classList.add('is-on');
+    syncAssistantSilent();
     if (st.pos[id]) { hold.id = id; st.pos[id].rest = 1e9; }
     clearTimeout(st.bubbleTimer);
     st.bubbleTimer = setTimeout(function () {
       node.bubble.classList.remove('is-on');
       node.wrap.classList.remove('is-talking');
       releaseHold();
+      syncAssistantSilent();
     }, holdMs || 6200);
   }
 
