@@ -112,7 +112,7 @@ soocare/
 │  └─ mascots.js       # ★ 마스코트 정의/동작 (이미지·문구·클릭 동작)
 ├─ icons/              # SooCare 아이콘 (svg · 192 · 512 · maskable · apple-touch)
 ├─ manifest.json       # PWA (start_url/scope: './' — 저장소 이름 대소문자와 무관)
-├─ sw.js               # 서비스워커 (캐시 이름 soocare-v45)
+├─ sw.js               # 서비스워커 (캐시 이름 soocare-v46)
 ├─ Code.gs             # 구글 시트 백엔드
 ├─ preview.html        # 390×844 미리보기 (자동 클릭 스크립트)
 ├─ favicon.ico         # 파비콘 (16·32·48·64)
@@ -142,7 +142,7 @@ gh api -X POST repos/cnddmlek-hash/SooCare/pages -f 'source[branch]=main' -f 'so
 배포 주소: `https://soocare.kr/` — 루트에 `CNAME` 파일(`soocare.kr`)이 있어 GitHub Pages가 이 도메인으로 서빙합니다.
 (`https://cnddmlek-hash.github.io/SooCare/` 는 커스텀 도메인으로 리다이렉트)
 
-수정 후에는 `sw.js` 의 `CACHE = 'soocare-v45'` 숫자를 올려 주세요(예: `v46`). 그래야 기기에 저장된
+수정 후에는 `sw.js` 의 `CACHE = 'soocare-v46'` 숫자를 올려 주세요(예: `v47`). 그래야 기기에 저장된
 옛 화면이 아니라 새 화면이 뜹니다.
 
 ---
